@@ -1,0 +1,57 @@
+# Virtuelle Python-Umgebung
+.venv/
+venv/
+env/
+
+# Python-Zwischenspeicher
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Vertrauliche Konfiguration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Datenbanken und pers?nliche Daten
+instance/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Kassenbons und Dokumente
+uploads/
+receipts/
+exports/
+backups/
+
+# Protokolldateien
+logs/
+*.log
+
+# Testdateien und Testberichte
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Entwicklungsumgebung
+.vscode/
+.idea/
+
+# Betriebssystem
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Tempor?re Dateien
+*.tmp
+*.bak
