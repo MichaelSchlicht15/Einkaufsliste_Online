@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Anmeldung | Einkaufsliste Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+        <h1>Einkaufsliste Online</h1>
+        <p>Michael Schlicht</p>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <div class="auth-symbol">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="48"
+                     height="48"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <path d="m10 17 5-5-5-5"/>
+                    <path d="M15 12H3"/>
+
+                </svg>
+
+            </div>
+
+            <h2>Anmelden</h2>
+
+            <p class="auth-description">
+                Melde dich bei deiner digitalen Einkaufsliste an.
+            </p>
+
+            <!-- Systemmeldungen -->
+
+            {% with meldungen = get_flashed_messages(with_categories=true) %}
+
+                {% for kategorie, meldung in meldungen %}
+
+                    <div class="message message-{{ kategorie }}"
+                         role="status">
+
+                        {{ meldung }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+            <!-- Fehlermeldungen -->
+
+            {% if fehler %}
+
+                <div class="message message-error"
+                     role="alert">
+
+                    <ul>
+                        {% for meldung in fehler %}
+                            <li>{{ meldung }}</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+
+            {% endif %}
+
+            <!-- Anmeldeformular -->
+
+            <form method="POST"
+                  action="{{ url_for('auth.login') }}"
+                  class="auth-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        E-Mail-Adresse *
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           value="{{ formular.email }}"
+                           placeholder="name@beispiel.de"
+                           maxlength="255"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="passwort">
+                        Passwort *
+                    </label>
+
+                    <input type="password"
+                           id="passwort"
+                           name="passwort"
+                           placeholder="Passwort eingeben"
+                           minlength="12"
+                           maxlength="128"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+                <button type="submit"
+                        class="btn-primary">
+
+                    Anmelden
+
+                </button>
+
+                <p class="required-info">
+                    * Pflichtfelder
+                </p>
+
+            </form>
+
+            <!-- Navigation -->
+
+            <div class="auth-navigation">
+
+                <p>Noch kein Benutzerkonto?</p>
+
+                <p>
+                    <a href="{{ url_for('auth.register') }}">
+                        Jetzt registrieren
+                    </a>
+                </p>
+
+                <p>
+                    <a href="{{ url_for('index') }}">
+                        Zurück zur Startseite
+                    </a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+        <p>Einkaufsliste Online | Michael Schlicht</p>
+    </footer>
+
+</body>
+
+</html>

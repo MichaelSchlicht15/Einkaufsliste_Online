@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Registrierung | Einkaufsliste Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+
+        <h1>Einkaufsliste Online</h1>
+
+        <p>Michael Schlicht</p>
+
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <!-- Registrierungssymbol -->
+
+            <div class="auth-symbol">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="48"
+                     height="48"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+
+                    <circle cx="9" cy="7" r="4"/>
+
+                    <path d="M19 8v6"/>
+
+                    <path d="M22 11h-6"/>
+
+                </svg>
+
+            </div>
+
+            <h2>Benutzerkonto erstellen</h2>
+
+            <p class="auth-description">
+                Registriere dich für deine digitale Einkaufsliste.
+            </p>
+
+            <!-- Systemmeldungen -->
+
+            {% with meldungen = get_flashed_messages(with_categories=true) %}
+
+                {% for kategorie, meldung in meldungen %}
+
+                    <div class="message message-{{ kategorie }}"
+                         role="status">
+
+                        {{ meldung }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+            <!-- Fehlermeldungen -->
+
+            {% if fehler %}
+
+                <div class="message message-error"
+                     role="alert">
+
+                    <ul>
+
+                        {% for meldung in fehler %}
+
+                            <li>{{ meldung }}</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            {% endif %}
+
+            <!-- Registrierungsformular -->
+
+            <form method="POST"
+                  action="{{ url_for('auth.register') }}"
+                  class="auth-form">
+
+                <!-- CSRF-Sicherheitsschutz -->
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <!-- Vorname -->
+
+                <div class="form-group">
+
+                    <label for="vorname">
+                        Vorname *
+                    </label>
+
+                    <input type="text"
+                           id="vorname"
+                           name="vorname"
+                           value="{{ formular.vorname }}"
+                           placeholder="Vorname eingeben"
+                           maxlength="100"
+                           autocomplete="given-name"
+                           required>
+
+                </div>
+
+                <!-- Nachname -->
+
+                <div class="form-group">
+
+                    <label for="nachname">
+                        Nachname *
+                    </label>
+
+                    <input type="text"
+                           id="nachname"
+                           name="nachname"
+                           value="{{ formular.nachname }}"
+                           placeholder="Nachname eingeben"
+                           maxlength="100"
+                           autocomplete="family-name"
+                           required>
+
+                </div>
+
+                <!-- E-Mail-Adresse -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        E-Mail-Adresse *
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           value="{{ formular.email }}"
+                           placeholder="name@beispiel.de"
+                           maxlength="255"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <!-- Passwort -->
+
+                <div class="form-group">
+
+                    <label for="passwort">
+                        Passwort *
+                    </label>
+
+                    <input type="password"
+                           id="passwort"
+                           name="passwort"
+                           placeholder="Mindestens 12 Zeichen"
+                           minlength="12"
+                           maxlength="128"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <!-- Passwort wiederholen -->
+
+                <div class="form-group">
+
+                    <label for="passwort_wiederholung">
+                        Passwort wiederholen *
+                    </label>
+
+                    <input type="password"
+                           id="passwort_wiederholung"
+                           name="passwort_wiederholung"
+                           placeholder="Passwort erneut eingeben"
+                           minlength="12"
+                           maxlength="128"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+                <!-- Registrierungsbutton -->
+
+                <button type="submit"
+                        class="btn-primary">
+
+                    Benutzerkonto erstellen
+
+                </button>
+
+                <p class="required-info">
+                    * Pflichtfelder
+                </p>
+
+            </form>
+
+            <!-- Navigation -->
+
+            <div class="auth-navigation">
+
+                <p>Du hast bereits ein Benutzerkonto?</p>
+
+                <p>
+
+                    <a href="{{ url_for('auth.login') }}">
+                        Jetzt anmelden
+                    </a>
+
+                </p>
+
+                <p>
+
+                    <a href="{{ url_for('index') }}">
+                        Zurück zur Startseite
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-footer">
+
+        <p>Einkaufsliste Online | Michael Schlicht</p>
+
+    </footer>
+
+</body>
+
+</html>

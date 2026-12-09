@@ -1,0 +1,510 @@
+
+/* ============================================================
+   Einkaufsliste Online
+   Michael Schlicht
+   Zentrales Stylesheet
+   ============================================================ */
+
+
+/* ============================================================
+   1. Farbdefinitionen
+   ============================================================ */
+
+:root {
+    --background: #121212;
+    --card: #202020;
+    --input: #141414;
+    --primary: #ed790c;
+    --primary-hover: #ff922b;
+    --text: #ffffff;
+    --secondary: #aaaaaa;
+    --border: #383838;
+    --success: #4caf50;
+    --error: #ef5350;
+}
+
+
+/* ============================================================
+   2. Allgemeine Einstellungen
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.auth-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+/* ============================================================
+   3. Kopfbereich
+   ============================================================ */
+
+.auth-header {
+    text-align: center;
+    padding: 35px 20px 20px;
+}
+
+.auth-header h1 {
+    margin: 0 0 10px;
+    color: var(--primary);
+    font-size: 38px;
+}
+
+.auth-header p {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 20px;
+}
+
+
+/* ============================================================
+   4. Hauptbereich und Karten
+   ============================================================ */
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex: 1;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 30px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.auth-symbol {
+    display: flex;
+    justify-content: center;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.auth-card h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+    text-align: center;
+}
+
+.auth-description {
+    margin: 0 0 28px;
+    color: var(--secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* ============================================================
+   5. Formulare und Eingabefelder
+   ============================================================ */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #444444;
+    border-radius: 7px;
+    background-color: var(--input);
+    color: var(--text);
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #888888;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(237, 121, 12, 0.15);
+}
+
+.btn-primary {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 20px;
+    background-color: var(--primary);
+    color: var(--background);
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-primary:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.required-info {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   6. Systemmeldungen
+   ============================================================ */
+
+.message {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.message-success {
+    color: #81c784;
+    background-color: rgba(76, 175, 80, 0.12);
+    border: 1px solid var(--success);
+}
+
+.message-error {
+    color: #ff8a80;
+    background-color: rgba(239, 83, 80, 0.12);
+    border: 1px solid var(--error);
+}
+
+.message ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.message li + li {
+    margin-top: 6px;
+}
+
+
+/* ============================================================
+   7. Navigation
+   ============================================================ */
+
+.auth-navigation {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-navigation p {
+    margin: 10px 0;
+    color: var(--secondary);
+}
+
+.auth-navigation a {
+    color: var(--primary);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-navigation a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.auth-navigation a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+
+/* ============================================================
+   8. Öffentliche Startseite
+   ============================================================ */
+
+.home-card {
+    max-width: 460px;
+}
+
+.home-card h2 {
+    overflow-wrap: anywhere;
+}
+
+.home-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.home-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 20px;
+    border: 1px solid var(--primary);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.home-button-primary {
+    background-color: var(--primary);
+    color: var(--background);
+}
+
+.home-button-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.home-button-secondary {
+    background-color: transparent;
+    color: var(--primary);
+}
+
+.home-button-secondary:hover {
+    background-color: rgba(237, 121, 12, 0.12);
+    color: var(--primary-hover);
+}
+
+.home-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   9. Persönlicher Benutzerbereich
+   ============================================================ */
+
+.home-login-status {
+    margin: 15px 0 25px;
+    color: var(--success);
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.home-functions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.home-function {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 72px;
+    padding: 15px;
+    background-color: #292929;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+}
+
+.home-function-icon {
+    flex-shrink: 0;
+    width: 38px;
+    color: var(--primary);
+    font-size: 28px;
+    text-align: center;
+}
+
+.home-function-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-function-text h3 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.home-function-text p {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   10. Benutzerabmeldung
+   ============================================================ */
+
+.home-logout {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.logout-form {
+    width: 100%;
+    margin: 0;
+}
+
+.logout-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.logout-button svg {
+    flex-shrink: 0;
+}
+
+.logout-button:hover {
+    background-color: rgba(237, 121, 12, 0.12);
+    color: var(--primary-hover);
+}
+
+.logout-button:active {
+    background-color: rgba(237, 121, 12, 0.22);
+}
+
+.logout-button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   11. Fußbereich
+   ============================================================ */
+
+.auth-footer {
+    padding: 20px;
+    text-align: center;
+    color: var(--secondary);
+    font-size: 12px;
+}
+
+.auth-footer p {
+    margin: 0;
+}
+
+
+/* ============================================================
+   12. Mobile Darstellung
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .auth-header {
+        padding: 25px 15px 15px;
+    }
+
+    .auth-header h1 {
+        font-size: 28px;
+    }
+
+    .auth-header p {
+        font-size: 17px;
+    }
+
+    .auth-container {
+        padding: 15px;
+    }
+
+    .auth-card {
+        padding: 22px;
+    }
+
+    .auth-card h2 {
+        font-size: 22px;
+    }
+
+    .home-function {
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .home-function-icon {
+        width: 32px;
+        font-size: 25px;
+    }
+
+    .home-function-text h3 {
+        font-size: 15px;
+    }
+
+    .home-button {
+        font-size: 15px;
+    }
+
+    .home-logout {
+        margin-top: 20px;
+        padding-top: 18px;
+    }
+
+    .logout-button {
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+}
+
+
+/* ============================================================
+   13. Barrierearme Darstellung
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        transition: none !important;
+    }
+
+}

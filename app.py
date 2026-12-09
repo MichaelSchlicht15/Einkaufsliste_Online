@@ -1,6 +1,7 @@
+
 import sqlite3
 
-from flask import Flask
+from flask import Flask, render_template
 from sqlalchemy import event
 from sqlalchemy.engine import Engine
 
@@ -8,62 +9,85 @@ from config import Config
 from extensions import db, migrate, login_manager, csrf
 
 import models
+
 from models import Benutzer
+from routes.auth import auth_bp
 
 
 # ============================================================
-# SQLITE - FREMD SCHLUESSEL AKTIVIEREN
+# Einkaufsliste Online
+# Michael Schlicht
+# Zentrale Flask-Anwendung
+# ============================================================
+
+
+# ============================================================
+# 1. SQLite-Fremdschluessel aktivieren
 # ============================================================
 
 @event.listens_for(Engine, "connect")
-def activate_sqlite_foreign_keys(dbapi_connection, connection_record):
+def activate_sqlite_foreign_keys(
+    dbapi_connection,
+    connection_record
+):
 
     if isinstance(dbapi_connection, sqlite3.Connection):
 
         cursor = dbapi_connection.cursor()
+
         cursor.execute("PRAGMA foreign_keys=ON")
+
         cursor.close()
 
 
 # ============================================================
-# FLASK-ANWENDUNG ERSTELLEN
+# 2. Flask-Anwendung erstellen
 # ============================================================
 
 def create_app():
 
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        instance_path=str(Config.DATABASE_PATH.parent)
+    )
 
-    # Konfiguration laden
     app.config.from_object(Config)
 
-    # Sicherheitsschluessel pruefen
+
+    # Sicherheitskonfiguration ueberpruefen
+
     if not app.config.get("SECRET_KEY"):
+
         raise RuntimeError(
-            "Kein SECRET_KEY vorhanden. Bitte .env pruefen."
+            "Kein SECRET_KEY vorhanden. "
+            "Bitte vertraulichen Datenspeicher pruefen."
         )
 
-    # Benoetigte Ordner erstellen
-    Config.DATABASE_PATH.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
 
-    Config.UPLOAD_FOLDER.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    # Benoetigte Verzeichnisse erstellen
 
-    Config.RECEIPT_FOLDER.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    ordner = [
+        Config.DATA_DIR,
+        Config.DATABASE_PATH.parent,
+        Config.UPLOAD_FOLDER,
+        Config.RECEIPT_FOLDER,
+        Config.EXPORT_FOLDER,
+        Config.BACKUP_FOLDER,
+        Config.LOG_FOLDER
+    ]
 
-    Config.EXPORT_FOLDER.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    for pfad in ordner:
 
-    # Flask-Erweiterungen initialisieren
+        pfad.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+
+    # ========================================================
+    # 3. Erweiterungen initialisieren
+    # ========================================================
+
     db.init_app(app)
 
     migrate.init_app(
@@ -76,102 +100,78 @@ def create_app():
 
     csrf.init_app(app)
 
-    # Benutzer aus der Datenbank laden
+
+    # ========================================================
+    # 4. Flask-Login konfigurieren
+    # ========================================================
+
+    login_manager.login_view = "auth.login"
+
+    login_manager.login_message = (
+        "Bitte melde dich an, um diese Seite aufzurufen."
+    )
+
+    login_manager.login_message_category = "error"
+
+    login_manager.session_protection = "strong"
+
+
+    # ========================================================
+    # 5. Benutzer aus der Datenbank laden
+    # ========================================================
+
     @login_manager.user_loader
     def load_user(user_id):
 
         try:
-            return db.session.get(Benutzer, int(user_id))
+
+            benutzer = db.session.get(
+                Benutzer,
+                int(user_id)
+            )
+
+            if benutzer is None:
+                return None
+
+            if not benutzer.aktiv:
+                return None
+
+            return benutzer
 
         except (ValueError, TypeError):
+
             return None
 
-    # Vorlaeufige Startseite
+
+    # ========================================================
+    # 6. Blueprints registrieren
+    # ========================================================
+
+    app.register_blueprint(auth_bp)
+
+
+    # ========================================================
+    # 7. Startseite
+    # ========================================================
+
     @app.route("/")
     def index():
 
-        return """
-        <!DOCTYPE html>
-        <html lang="de">
+        return render_template("index.html")
 
-        <head>
-            <meta charset="UTF-8">
-            <meta name="viewport"
-                  content="width=device-width, initial-scale=1.0">
-
-            <title>Einkaufsliste Online</title>
-
-            <style>
-
-                body {
-                    background-color: #121212;
-                    color: white;
-                    font-family: Arial, sans-serif;
-                    text-align: center;
-                    padding: 60px 20px;
-                }
-
-                h1 {
-                    color: #ed790c;
-                    font-size: 42px;
-                }
-
-                h2 {
-                    color: white;
-                    font-weight: normal;
-                }
-
-                .status {
-                    color: #4caf50;
-                    font-size: 20px;
-                    margin-top: 40px;
-                }
-
-                .info {
-                    color: #aaaaaa;
-                    font-size: 16px;
-                    margin-top: 15px;
-                }
-
-            </style>
-
-        </head>
-
-        <body>
-
-            <h1>Einkaufsliste Online</h1>
-
-            <h2>Michael Schlicht</h2>
-
-            <p class="status">
-                Flask-Webserver funktioniert.
-            </p>
-
-            <p class="status">
-                Datenbankmodelle erfolgreich eingebunden.
-            </p>
-
-            <p class="info">
-                Entwicklungsphase 6.3 - Datenbankaufbau
-            </p>
-
-        </body>
-
-        </html>
-        """
 
     return app
 
 
 # ============================================================
-# ANWENDUNG INITIALISIEREN
+# 8. Anwendung initialisieren
 # ============================================================
 
 app = create_app()
 
 
 # ============================================================
-# LOKALEN WEBSERVER STARTEN
+# 9. Lokalen Entwicklungsserver starten
 # ============================================================
 
 if __name__ == "__main__":
