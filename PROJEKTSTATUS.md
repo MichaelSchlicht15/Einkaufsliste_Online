@@ -14,10 +14,10 @@
 
 | Projektphase | Fortschritt |
 |---|---:|
-| Phase 6 | 27,0 % |
-| Phase 6.4 | 44,4 % |
+| Phase 6 | Neuberechnung ausstehend |
+| Phase 6.4 | Neuberechnung ausstehend |
 | Phase 6.4.4 - Login | 100 % |
-| Phase 6.4.5 - Logout | 66,7 % |
+| Phase 6.4.5 - Logout | 100 % |
 
 ## 3. Implementierte Funktionen
 
@@ -39,18 +39,33 @@
 
 ### Logout
 
-- 6 von 10 Tests bestanden
-- Abschliessende Freigabe ausstehend
+- 10 von 10 Funktionstests bestanden
+- CSRF-Schutz erfolgreich geprueft
+- Browser-Zurueck-Funktion geprueft
+- Erneute Anmeldung erfolgreich
+- Mobile Darstellung in Browser-Simulation geprueft
+- Test auf einem echten Smartphone noch ausstehend
+- Freigabe erteilt am 09.12.2026
 
-## 5. Naechste Arbeitsschritte
+## 5. Datenbank und Testdatenbereinigung
 
-1. Projektdokumentation sichern.
+- Datenbanksicherung erfolgreich erstellt
+- Dateigroesse der Sicherung: 188416 Bytes
+- Integritaetspruefung bestanden
+- Datenbankabhaengigkeiten geprueft
+- Testbenutzer erfolgreich entfernt
+- Verbleibende Benutzer: 0
+- Fremdschluesselfehler: 0
+- Datenbank technisch intakt
+
+## 6. Naechste Arbeitsschritte
+
+1. Aktualisierte Projektdokumentation sichern.
 2. Git-Commit erstellen.
 3. Aenderungen auf GitHub uebertragen.
-4. Verbleibende Logout-Tests durchfuehren.
-5. Phase 6.4.5 abschliessen und freigeben.
-6. Benutzerverwaltung weiterentwickeln.
+4. Gesamtprojektfortschritt neu berechnen.
+5. Benutzerverwaltung weiterentwickeln.
 
-## 6. Kostenuebersicht
+## 7. Kostenuebersicht
 
 Bisherige Zusatzkosten: 0,00 EUR.
