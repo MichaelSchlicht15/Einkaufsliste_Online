@@ -14,9 +14,14 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+            defer></script>
+
 </head>
 
 <body class="auth-page">
+
+    <!-- Kopfbereich -->
 
     <header class="auth-header">
 
@@ -26,9 +31,12 @@
 
     </header>
 
+    <!-- Hauptbereich -->
+
     <main class="auth-container">
 
-        <section class="auth-card">
+        <section class="auth-card"
+                 aria-labelledby="register-title">
 
             <!-- Registrierungssymbol -->
 
@@ -57,7 +65,9 @@
 
             </div>
 
-            <h2>Benutzerkonto erstellen</h2>
+            <h2 id="register-title">
+                Benutzerkonto erstellen
+            </h2>
 
             <p class="auth-description">
                 Registriere dich für deine digitale Einkaufsliste.
@@ -70,7 +80,7 @@
                 {% for kategorie, meldung in meldungen %}
 
                     <div class="message message-{{ kategorie }}"
-                         role="status">
+                         role="{{ 'alert' if kategorie == 'error' else 'status' }}">
 
                         {{ meldung }}
 
@@ -80,12 +90,16 @@
 
             {% endwith %}
 
-            <!-- Fehlermeldungen -->
+            <!-- Serverseitige Fehlermeldungen -->
 
             {% if fehler %}
 
                 <div class="message message-error"
                      role="alert">
+
+                    <strong>
+                        Bitte überprüfe deine Eingaben.
+                    </strong>
 
                     <ul>
 
@@ -105,9 +119,10 @@
 
             <form method="POST"
                   action="{{ url_for('auth.register') }}"
-                  class="auth-form">
+                  class="auth-form"
+                  id="register-form">
 
-                <!-- CSRF-Sicherheitsschutz -->
+                <!-- CSRF-Schutz -->
 
                 <input type="hidden"
                        name="csrf_token"
@@ -166,6 +181,8 @@
                            placeholder="name@beispiel.de"
                            maxlength="255"
                            autocomplete="email"
+                           autocapitalize="none"
+                           spellcheck="false"
                            required>
 
                 </div>
@@ -178,14 +195,83 @@
                         Passwort *
                     </label>
 
-                    <input type="password"
-                           id="passwort"
-                           name="passwort"
-                           placeholder="Mindestens 12 Zeichen"
-                           minlength="12"
-                           maxlength="128"
-                           autocomplete="new-password"
-                           required>
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="passwort"
+                               name="passwort"
+                               placeholder="Passwort eingeben"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               aria-describedby="password-requirements"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-password-toggle="passwort"
+                                aria-controls="passwort"
+                                aria-label="Passwort anzeigen"
+                                title="Passwort anzeigen"
+                                hidden>
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="22"
+                                 height="22"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+
+                                <circle cx="12"
+                                        cy="12"
+                                        r="3"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Passwortanforderungen -->
+
+                <div class="password-requirements"
+                     id="password-requirements">
+
+                    <h3>
+                        Passwortanforderungen
+                    </h3>
+
+                    <ul class="password-rules">
+
+                        <li id="password-length-rule">
+
+                            Mindestens 12 und maximal 128 Zeichen
+
+                        </li>
+
+                        <li id="password-match-rule">
+
+                            Beide Passwörter müssen übereinstimmen
+
+                        </li>
+
+                    </ul>
+
+                    <p class="password-counter"
+                       id="password-counter"
+                       hidden>
+
+                        0 Zeichen
+
+                    </p>
 
                 </div>
 
@@ -197,14 +283,55 @@
                         Passwort wiederholen *
                     </label>
 
-                    <input type="password"
-                           id="passwort_wiederholung"
-                           name="passwort_wiederholung"
-                           placeholder="Passwort erneut eingeben"
-                           minlength="12"
-                           maxlength="128"
-                           autocomplete="new-password"
-                           required>
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="passwort_wiederholung"
+                               name="passwort_wiederholung"
+                               placeholder="Passwort erneut eingeben"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               aria-describedby="password-match-rule password-match-feedback"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-password-toggle="passwort_wiederholung"
+                                aria-controls="passwort_wiederholung"
+                                aria-label="Passwortwiederholung anzeigen"
+                                title="Passwortwiederholung anzeigen"
+                                hidden>
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="22"
+                                 height="22"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+
+                                <circle cx="12"
+                                        cy="12"
+                                        r="3"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
+
+                    <!-- Live-Rückmeldung -->
+
+                    <p class="password-feedback"
+                       id="password-match-feedback"
+                       role="status"
+                       aria-live="polite"></p>
 
                 </div>
 
@@ -217,6 +344,8 @@
 
                 </button>
 
+                <!-- Pflichtfeldhinweis -->
+
                 <p class="required-info">
                     * Pflichtfelder
                 </p>
@@ -225,9 +354,12 @@
 
             <!-- Navigation -->
 
-            <div class="auth-navigation">
+            <nav class="auth-navigation"
+                 aria-label="Registrierungsnavigation">
 
-                <p>Du hast bereits ein Benutzerkonto?</p>
+                <p>
+                    Du hast bereits ein Benutzerkonto?
+                </p>
 
                 <p>
 
@@ -245,15 +377,19 @@
 
                 </p>
 
-            </div>
+            </nav>
 
         </section>
 
     </main>
 
+    <!-- Fußbereich -->
+
     <footer class="auth-footer">
 
-        <p>Einkaufsliste Online | Michael Schlicht</p>
+        <p>
+            Einkaufsliste Online | Michael Schlicht
+        </p>
 
     </footer>
 

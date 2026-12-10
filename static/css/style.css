@@ -3,6 +3,7 @@
    Einkaufsliste Online
    Michael Schlicht
    Zentrales Stylesheet
+   Phase 6.4.7 - Optimierung der Benutzeroberflaeche
    ============================================================ */
 
 
@@ -19,8 +20,11 @@
     --text: #ffffff;
     --secondary: #aaaaaa;
     --border: #383838;
+    --input-border: #777777;
     --success: #4caf50;
     --error: #ef5350;
+    --success-text: #81c784;
+    --error-text: #ff8a80;
 }
 
 
@@ -38,6 +42,11 @@ body {
     background-color: var(--background);
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+    font-family: inherit;
 }
 
 .auth-page {
@@ -84,6 +93,7 @@ body {
 .auth-card {
     width: 100%;
     max-width: 460px;
+    min-width: 0;
     padding: 30px;
     background-color: var(--card);
     border: 1px solid var(--border);
@@ -102,6 +112,7 @@ body {
     margin: 0 0 12px;
     font-size: 24px;
     text-align: center;
+    overflow-wrap: anywhere;
 }
 
 .auth-description {
@@ -127,6 +138,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
 }
 
 .form-group label {
@@ -136,9 +148,10 @@ body {
 
 .form-group input {
     width: 100%;
+    min-width: 0;
     min-height: 46px;
     padding: 12px 14px;
-    border: 1px solid #444444;
+    border: 1px solid var(--input-border);
     border-radius: 7px;
     background-color: var(--input);
     color: var(--text);
@@ -187,7 +200,152 @@ body {
 
 
 /* ============================================================
-   6. Systemmeldungen
+   6. Passwortfelder und Passwort-Sichtbarkeit
+   ============================================================ */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.password-wrapper > input {
+    width: 100%;
+    padding-right: 56px;
+}
+
+/* Ohne aktives Augensymbol bleibt die volle Breite nutzbar. */
+
+.password-wrapper:has(.password-toggle[hidden]) > input {
+    padding-right: 14px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 2px;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--primary);
+    cursor: pointer;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.password-toggle:hover {
+    color: var(--primary-hover);
+    background-color: rgba(237, 121, 12, 0.12);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -3px;
+}
+
+.password-toggle svg {
+    display: block;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.password-toggle[hidden] {
+    display: none;
+}
+
+
+/* ============================================================
+   7. Passwortanforderungen
+   ============================================================ */
+
+.password-requirements {
+    padding: 15px;
+    background-color: #292929;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.password-requirements h3 {
+    margin: 0 0 12px;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.password-rules {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.password-rules li {
+    margin-bottom: 6px;
+}
+
+.password-rules li:last-child {
+    margin-bottom: 0;
+}
+
+.password-rules li.is-valid {
+    color: var(--success-text);
+}
+
+.password-rules li.is-invalid {
+    color: var(--error-text);
+}
+
+.password-counter {
+    margin: 12px 0 0;
+    color: var(--secondary);
+    font-size: 12px;
+    text-align: right;
+}
+
+.password-counter.is-valid {
+    color: var(--success-text);
+}
+
+.password-counter.is-invalid {
+    color: var(--error-text);
+}
+
+.password-counter[hidden] {
+    display: none;
+}
+
+
+/* ============================================================
+   8. Live-Rueckmeldung zur Passwortwiederholung
+   ============================================================ */
+
+.password-feedback {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.password-feedback.is-valid {
+    color: var(--success-text);
+}
+
+.password-feedback.is-invalid {
+    color: var(--error-text);
+}
+
+
+/* ============================================================
+   9. Systemmeldungen
    ============================================================ */
 
 .message {
@@ -200,15 +358,20 @@ body {
 }
 
 .message-success {
-    color: #81c784;
+    color: var(--success-text);
     background-color: rgba(76, 175, 80, 0.12);
     border: 1px solid var(--success);
 }
 
 .message-error {
-    color: #ff8a80;
+    color: var(--error-text);
     background-color: rgba(239, 83, 80, 0.12);
     border: 1px solid var(--error);
+}
+
+.message strong {
+    display: block;
+    margin-bottom: 10px;
 }
 
 .message ul {
@@ -222,7 +385,7 @@ body {
 
 
 /* ============================================================
-   7. Navigation
+   10. Navigation
    ============================================================ */
 
 .auth-navigation {
@@ -256,7 +419,7 @@ body {
 
 
 /* ============================================================
-   8. Öffentliche Startseite
+   11. Oeffentliche Startseite
    ============================================================ */
 
 .home-card {
@@ -318,7 +481,7 @@ body {
 
 
 /* ============================================================
-   9. Persönlicher Benutzerbereich
+   12. Persoenlicher Benutzerbereich
    ============================================================ */
 
 .home-login-status {
@@ -376,7 +539,7 @@ body {
 
 
 /* ============================================================
-   10. Benutzerabmeldung
+   13. Benutzerabmeldung
    ============================================================ */
 
 .home-logout {
@@ -421,7 +584,7 @@ body {
 
 
 /* ============================================================
-   11. Fußbereich
+   14. Fussbereich
    ============================================================ */
 
 .auth-footer {
@@ -437,7 +600,7 @@ body {
 
 
 /* ============================================================
-   12. Mobile Darstellung
+   15. Mobile Darstellung
    ============================================================ */
 
 @media (max-width: 600px) {
@@ -464,6 +627,15 @@ body {
 
     .auth-card h2 {
         font-size: 22px;
+    }
+
+    .password-requirements {
+        padding: 12px;
+    }
+
+    .password-toggle {
+        width: 44px;
+        height: 44px;
     }
 
     .home-function {
@@ -498,7 +670,32 @@ body {
 
 
 /* ============================================================
-   13. Barrierearme Darstellung
+   16. Sehr kleine Bildschirme
+   ============================================================ */
+
+@media (max-width: 360px) {
+
+    .auth-container {
+        padding: 10px;
+    }
+
+    .auth-card {
+        padding: 16px;
+    }
+
+    .auth-header h1 {
+        font-size: 25px;
+    }
+
+    .password-requirements {
+        padding: 10px;
+    }
+
+}
+
+
+/* ============================================================
+   17. Barrierearme Darstellung
    ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {

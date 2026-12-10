@@ -3,6 +3,7 @@
 <html lang="de">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -12,18 +13,32 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+            defer></script>
+
 </head>
 
 <body class="auth-page">
 
+    <!-- Kopfbereich -->
+
     <header class="auth-header">
+
         <h1>Einkaufsliste Online</h1>
+
         <p>Michael Schlicht</p>
+
     </header>
+
+    <!-- Hauptbereich -->
 
     <main class="auth-container">
 
-        <section class="auth-card">
+        <section class="auth-card"
+                 aria-labelledby="login-title">
+
+            <!-- Anmeldesymbol -->
 
             <div class="auth-symbol">
 
@@ -39,17 +54,25 @@
                      aria-hidden="true">
 
                     <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+
                     <path d="m10 17 5-5-5-5"/>
+
                     <path d="M15 12H3"/>
 
                 </svg>
 
             </div>
 
-            <h2>Anmelden</h2>
+            <h2 id="login-title">
+
+                Anmelden
+
+            </h2>
 
             <p class="auth-description">
+
                 Melde dich bei deiner digitalen Einkaufsliste an.
+
             </p>
 
             <!-- Systemmeldungen -->
@@ -59,7 +82,7 @@
                 {% for kategorie, meldung in meldungen %}
 
                     <div class="message message-{{ kategorie }}"
-                         role="status">
+                         role="{{ 'alert' if kategorie == 'error' else 'status' }}">
 
                         {{ meldung }}
 
@@ -69,17 +92,27 @@
 
             {% endwith %}
 
-            <!-- Fehlermeldungen -->
+            <!-- Serverseitige Fehlermeldungen -->
 
             {% if fehler %}
 
                 <div class="message message-error"
                      role="alert">
 
+                    <strong>
+
+                        Die Anmeldung war nicht erfolgreich.
+
+                    </strong>
+
                     <ul>
+
                         {% for meldung in fehler %}
+
                             <li>{{ meldung }}</li>
+
                         {% endfor %}
+
                     </ul>
 
                 </div>
@@ -90,16 +123,23 @@
 
             <form method="POST"
                   action="{{ url_for('auth.login') }}"
-                  class="auth-form">
+                  class="auth-form"
+                  id="login-form">
+
+                <!-- CSRF-Schutz -->
 
                 <input type="hidden"
                        name="csrf_token"
                        value="{{ csrf_token() }}">
 
+                <!-- E-Mail-Adresse -->
+
                 <div class="form-group">
 
                     <label for="email">
+
                         E-Mail-Adresse *
+
                     </label>
 
                     <input type="email"
@@ -108,27 +148,68 @@
                            value="{{ formular.email }}"
                            placeholder="name@beispiel.de"
                            maxlength="255"
-                           autocomplete="email"
+                           autocomplete="username"
+                           autocapitalize="none"
+                           spellcheck="false"
                            required>
 
                 </div>
+
+                <!-- Passwort -->
 
                 <div class="form-group">
 
                     <label for="passwort">
+
                         Passwort *
+
                     </label>
 
-                    <input type="password"
-                           id="passwort"
-                           name="passwort"
-                           placeholder="Passwort eingeben"
-                           minlength="12"
-                           maxlength="128"
-                           autocomplete="current-password"
-                           required>
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="passwort"
+                               name="passwort"
+                               placeholder="Passwort eingeben"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                data-password-toggle="passwort"
+                                aria-controls="passwort"
+                                aria-label="Passwort anzeigen"
+                                title="Passwort anzeigen"
+                                hidden>
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="22"
+                                 height="22"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+
+                                <circle cx="12"
+                                        cy="12"
+                                        r="3"/>
+
+                            </svg>
+
+                        </button>
+
+                    </div>
 
                 </div>
+
+                <!-- Anmeldeschaltflaeche -->
 
                 <button type="submit"
                         class="btn-primary">
@@ -137,38 +218,63 @@
 
                 </button>
 
+                <!-- Pflichtfeldhinweis -->
+
                 <p class="required-info">
+
                     * Pflichtfelder
+
                 </p>
 
             </form>
 
             <!-- Navigation -->
 
-            <div class="auth-navigation">
-
-                <p>Noch kein Benutzerkonto?</p>
+            <nav class="auth-navigation"
+                 aria-label="Anmeldenavigation">
 
                 <p>
+
+                    Noch kein Benutzerkonto?
+
+                </p>
+
+                <p>
+
                     <a href="{{ url_for('auth.register') }}">
+
                         Jetzt registrieren
+
                     </a>
+
                 </p>
 
                 <p>
+
                     <a href="{{ url_for('index') }}">
+
                         Zurück zur Startseite
+
                     </a>
+
                 </p>
 
-            </div>
+            </nav>
 
         </section>
 
     </main>
 
+    <!-- Fussbereich -->
+
     <footer class="auth-footer">
-        <p>Einkaufsliste Online | Michael Schlicht</p>
+
+        <p>
+
+            Einkaufsliste Online | Michael Schlicht
+
+        </p>
+
     </footer>
 
 </body>

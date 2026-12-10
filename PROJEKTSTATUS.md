@@ -351,3 +351,228 @@ lokalen Entwicklungsstand.
 
 Die dokumentierten Anforderungen fuer den
 spaeteren Produktivbetrieb bleiben bestehen.
+
+## 20. Phase 6.4.7 - Optimierung der Benutzeroberflaeche
+
+Projekt: Einkaufsliste Online
+Projektverantwortlicher: Michael Schlicht
+Bearbeitungsdatum: 10.12.2026
+
+### 20.1 Zielsetzung
+
+Optimierung der vorhandenen Benutzeroberflaeche
+unter besonderer Beruecksichtigung von:
+
+- Benutzerfreundlichkeit
+- Einheitlicher Gestaltung
+- Responsiver Darstellung
+- Barrierearmer Bedienung
+- Passwortvalidierung
+- Datenschutz
+- Technischer Stabilitaet
+
+### 20.2 Technische Umsetzung
+
+Folgende Funktionen wurden umgesetzt
+beziehungsweise im Rahmen der Phase geprueft:
+
+- Einheitliches Schwarz-Orange-Design
+- Optimierte Login-Seite
+- Optimierte Registrierungsseite
+- Zentrale CSS-Farbdefinitionen
+- Responsives Layout
+- Passwortsichtbarkeit ueber Augensymbole
+- Getrennte Steuerung beider Passwortfelder
+- Dynamischer Passwortzeichenzaehler
+- Live-Validierung der Passwortlaenge
+- Live-Pruefung der Passwortuebereinstimmung
+- Unterstuetzung von Unicode-Zeichen
+- Tastaturnavigation
+- Optische Hervorhebung des aktiven Elements
+
+### 20.3 Geaenderte Programmdateien
+
+- static/css/style.css
+- static/js/script.js
+- templates/login.html
+- templates/register.html
+
+Die abschliessende Kontrolle aller geaenderten
+Dateien erfolgt vor der GitHub-Sicherung.
+
+### 20.4 Pruefergebnisse
+
+| Pruefbereich | Bestanden |
+|---|---:|
+| Vorheriger dokumentierter Projektstand | 81 von 81 |
+| Benutzeroberflaeche und Funktionspruefungen | 33 von 33 |
+| Passwortgrenzen und Unicode | 7 von 7 |
+| Tastaturnavigation und Fokus | 8 von 8 |
+| Passwortschutz bei Seitenwechsel | 7 von 7 |
+| Passwortspeicherung und Protokollierung | 6 von 6 |
+| Neue Pruefungen der Phase 6.4.7 | 61 von 61 |
+| Gesamter dokumentierter Pruefstand | 142 von 142 |
+
+Erfolgsquote: 100 Prozent
+
+Die Summe enthaelt auch wiederholte
+Funktions- und Sicherheitspruefungen.
+
+### 20.5 Passwortvalidierung und Unicode
+
+- 127 Zeichen: gueltig
+- 128 Zeichen: gueltig
+- 129 Zeichen: ungueltig
+- 12 Umlaute: gueltig
+- 11 Emojis: ungueltig
+- 12 Emojis: gueltig
+- Leeres Passwortfeld: neutraler Ausgangszustand
+
+Alle sieben clientseitigen Pruefungen bestanden.
+
+### 20.6 Tastaturnavigation und Fokus
+
+- Vorwaertsnavigation mit Tabulator
+- Rueckwaertsnavigation mit Umschalt und Tabulator
+- Optische Fokusanzeige
+- Erreichbarkeit der Augensymbole
+- Bedienung mit Enter
+- Bedienung mit Leertaste
+- Passwortinhalt bleibt unveraendert
+- Keine unbeabsichtigte Formularuebermittlung
+
+Alle acht Pruefungen bestanden.
+
+### 20.7 Passwortschutz bei Seitenwechsel
+
+- Normales Neuladen
+- Erzwungenes Neuladen
+- Wechsel zur Login-Seite
+- Browser-Zurueck-Funktion
+- Browser-Vorwaerts-Funktion
+- Zuruecksetzen der Passwortsichtbarkeit
+- Schliessen und erneutes Oeffnen eines Tabs
+
+Alle sieben Pruefungen bestanden.
+
+In den getesteten Szenarien wurden keine
+unbeabsichtigt erhaltenen Passworteingaben
+festgestellt.
+
+### 20.8 Passwortspeicherung und Protokollierung
+
+Folgende Pruefungen wurden erfolgreich durchgefuehrt:
+
+- Local Storage
+- Session Storage
+- JavaScript-lesbare Browser-Cookies
+- Browserkonsole
+- JavaScript-Quellcode
+- Serverseitige Quellcodepruefung
+
+Das verwendete Testpasswort wurde in den
+untersuchten Browserspeichern nicht gefunden.
+
+Die gezielte Quellcodepruefung ergab keine
+Hinweise auf eine explizite Passwortausgabe.
+
+Die Pruefung umfasste keine erneute Registrierung,
+keine tatsaechliche Passwortuebermittlung und
+keine erneute Kontrolle gespeicherter Passwort-Hashes.
+
+HttpOnly-Cookies und externe Passwortmanager
+waren nicht Bestandteil der Speicherpruefung.
+
+### 20.9 Analyse der Browserfehlermeldungen
+
+Bei der praktischen Browserpruefung wurden
+zunaechst externe Fehlermeldungen festgestellt.
+
+Folgende Browsererweiterungen wurden fuer
+eine Kontrollpruefung voruebergehend deaktiviert:
+
+- Avira Password Manager
+- Avira Safe Shopping
+- Bitcleaner Surfguard
+
+Ergebnis der anschliessenden Kontrollpruefung:
+
+- Sichtbare JavaScript-Fehlermeldungen: 0
+- Sichtbare Warnmeldungen: 0
+- Sichtbare Passwortausgaben: 0
+
+Die Fehlermeldungen standen nach dem Ergebnis
+der Kontrollpruefung im Zusammenhang mit
+den Browsererweiterungen.
+
+Eine Einzelzuordnung der Fehler zu bestimmten
+Erweiterungen wurde nicht durchgefuehrt.
+
+### 20.10 Entwicklungsumgebung und Einschraenkungen
+
+Die JavaScript-Pruefungen wurden im Browser
+Microsoft Edge durchgefuehrt.
+
+Node.js war nicht installiert.
+Eine separate Node.js-Syntaxpruefung
+wurde daher nicht durchgefuehrt.
+
+Die bestandenen lokalen Pruefungen stellen
+keine vollstaendige Sicherheitszertifizierung
+und keine Produktionsfreigabe dar.
+
+Die bereits dokumentierten Anforderungen
+fuer den spaeteren Onlinebetrieb bleiben bestehen.
+
+### 20.11 Datenbank und Kosten
+
+Im Rahmen der abschliessenden UI-Pruefungen
+wurden keine neuen Benutzerkonten erstellt.
+
+Aenderungen am Datenbankschema waren
+nicht Bestandteil dieser Phase.
+
+Die abschliessende Datenbankkontrolle wurde erfolgreich abgeschlossen.
+
+Zusaetzliche Entwicklungskosten: 0,00 EUR
+Bisherige Zusatzkosten gesamt: 0,00 EUR
+
+### 20.12 Abschlussstatus
+
+- Technische Umsetzung: abgeschlossen
+- Dokumentierte Funktionspruefungen: bestanden
+- Freigabe Schritt 6.5.1: erteilt
+- Freigabe Schritt 6.5.2: erteilt
+- Freigabe Schritt 6.5.3: erteilt
+- Freigabe Schritt 6.5.4: erteilt
+- Abschlussdokumentation: abgeschlossen
+- Abschliessende Git-Pruefung: bestanden
+- Abschliessende Datenbankpruefung: bestanden
+- Offizielle Phasenfreigabe: erteilt am 10.12.2026 durch Michael Schlicht
+- Git-Commit: ausstehend
+- GitHub-Sicherung: ausstehend
+
+Die Phase 6.4.7 gilt erst nach erfolgreicher
+Abschlussfreigabe und bestaetigter
+GitHub-Sicherung als vollstaendig abgeschlossen.
+
+### Ergebnisse der abschliessenden Kontrollen
+
+- Git-Formatierungspruefung: Exit-Code 0
+- Git-Geheimnismusterpruefung: 6 Dateien
+- Verdaechtige Muster: 0
+- Datenbanktabellen gesamt: 13
+- Fachliche Tabellen: 12
+- Registrierte Benutzer: 0
+- Fachliche Datensaetze: 0
+- Alembic-Versionsdatensaetze: 1
+- Datenbankintegritaet: OK
+- Fremdschluesselverletzungen: 0
+- Datenbankpruefung: Exit-Code 0
+- Zusaetzliche Entwicklungskosten: 0,00 EUR
+
+Die Datenbankpruefung erfolgte ausschliesslich
+im Lesemodus.
+
+Die automatisierte Geheimnismusterpruefung
+ersetzt keine vollstaendige Sicherheitsanalyse.

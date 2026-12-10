@@ -317,3 +317,189 @@ abgeschlossen.
 
 Die Freigabe gilt fuer die lokale
 Entwicklungsumgebung.
+
+## 17. Phase 6.4.7 - Optimierung der Benutzeroberflaeche
+
+Bearbeitungsdatum: 10.12.2026
+Projektverantwortlicher: Michael Schlicht
+
+### 17.1 Technische Neuerungen
+
+Die bestehende Benutzeroberflaeche wurde
+weiterentwickelt und optimiert.
+
+Umgesetzte Funktionen:
+
+- Einheitliches Schwarz-Orange-Design
+- Zentrale CSS-Farbdefinitionen
+- Optimierte Login-Seite
+- Optimierte Registrierungsseite
+- Responsives Layout
+- Verbesserte Benutzerfreundlichkeit
+- Passwortsichtbarkeit ueber Augensymbole
+- Separate Steuerung beider Passwortfelder
+- Dynamischer Passwortzeichenzaehler
+- Live-Validierung der Passwortanforderungen
+- Live-Pruefung der Passwortuebereinstimmung
+- Unterstuetzung von Unicode-Zeichen
+- Tastaturnavigation
+- Optische Fokusanzeige
+
+### 17.2 Passwortanforderungen
+
+- Mindestlaenge: 12 Zeichen
+- Maximallaenge: 128 Zeichen
+- Unterstuetzung von Umlauten
+- Unterstuetzung von Emojis
+- Uebereinstimmung beider Passwortfelder
+- Dynamische Anzeige der erfuellten Anforderungen
+- Sichtbare Rueckmeldung bei ungueltigen Eingaben
+
+Die genannten Funktionen wurden im Rahmen
+der clientseitigen Validierung geprueft.
+
+### 17.3 Geaenderte Programmdateien
+
+| Datei | Beschreibung |
+|---|---|
+| static/css/style.css | Gestaltung und responsives Layout |
+| static/js/script.js | Benutzerinteraktion und Live-Validierung |
+| templates/login.html | Optimierte Anmeldeseite |
+| templates/register.html | Optimierte Registrierungsseite |
+
+### 17.4 Testergebnisse
+
+| Pruefbereich | Bestanden |
+|---|---:|
+| Vorheriger dokumentierter Projektstand | 81 von 81 |
+| Benutzeroberflaeche und Funktionspruefungen | 33 von 33 |
+| Passwortgrenzen und Unicode | 7 von 7 |
+| Tastaturnavigation und Fokus | 8 von 8 |
+| Passwortschutz bei Seitenwechsel | 7 von 7 |
+| Passwortspeicherung und Protokollierung | 6 von 6 |
+| Neue Pruefungen der Phase 6.4.7 | 61 von 61 |
+| Gesamter dokumentierter Pruefstand | 142 von 142 |
+
+Erfolgsquote: 100 Prozent
+
+Die Gesamtsumme enthaelt auch wiederholte
+Funktions- und Sicherheitspruefungen.
+
+### 17.5 Datenschutz und Passwortschutz
+
+Folgende Bereiche wurden untersucht:
+
+- Local Storage
+- Session Storage
+- JavaScript-lesbare Browser-Cookies
+- Browserkonsole
+- JavaScript-Quellcode
+- Serverseitiger Quellcode
+- Passwortschutz bei Seitenwechseln
+- Passwortschutz beim Neuladen
+- Passwortschutz bei Browsernavigation
+
+In den untersuchten Browserspeichern
+wurde das Testpasswort nicht gefunden.
+
+Die gezielte Quellcodepruefung ergab
+keine Hinweise auf eine explizite
+Passwortausgabe.
+
+Eine erneute Passwortuebermittlung,
+die Kontrolle gespeicherter Passwort-Hashes
+und die Untersuchung von HttpOnly-Cookies
+waren nicht Bestandteil dieser Testreihe.
+
+### 17.6 Browserkompatibilitaet
+
+Die praktischen Pruefungen wurden mit
+Microsoft Edge durchgefuehrt.
+
+Zunaechst festgestellte Browserfehlermeldungen
+standen nach einer Kontrollpruefung im
+Zusammenhang mit Browsererweiterungen.
+
+Nach voruebergehender Deaktivierung
+der betreffenden Erweiterungen:
+
+- Sichtbare JavaScript-Fehlermeldungen: 0
+- Sichtbare Warnmeldungen: 0
+- Sichtbare Passwortausgaben: 0
+
+Die Zuordnung einzelner Fehlermeldungen
+zu bestimmten Erweiterungen wurde
+nicht separat untersucht.
+
+Node.js war nicht installiert.
+Die praktische JavaScript-Pruefung
+erfolgte im Browser.
+
+### 17.7 Datenbank und Kosten
+
+- Keine neuen Benutzerkonten bei den
+  abschliessenden UI-Pruefungen
+- Keine vorgesehenen Aenderungen am Datenbankschema
+- Abschliessende Datenbankpruefung: bestanden
+- Zusaetzliche Entwicklungskosten: 0,00 EUR
+- Bisherige Zusatzkosten gesamt: 0,00 EUR
+
+### 17.8 Einschraenkungen
+
+Die bestandenen lokalen Pruefungen
+stellen keine vollstaendige
+Sicherheitszertifizierung dar.
+
+Die Anwendung ist weiterhin
+in der Entwicklungsphase.
+
+Die bereits dokumentierten
+Sicherheitsanforderungen fuer den
+spaeteren Produktivbetrieb bleiben bestehen.
+
+Weitere browseruebergreifende Pruefungen
+und Tests auf echten mobilen Endgeraeten
+sind weiterhin erforderlich.
+
+### 17.9 Abschlussstatus
+
+- Technische Umsetzung: abgeschlossen
+- Dokumentierte Funktionspruefungen: bestanden
+- Freigabe Schritt 6.5.1: erteilt
+- Freigabe Schritt 6.5.2: erteilt
+- Freigabe Schritt 6.5.3: erteilt
+- Freigabe Schritt 6.5.4: erteilt
+- Abschlussdokumentation: abgeschlossen
+- Abschliessende Git-Pruefung: bestanden
+- Abschliessende Datenbankpruefung: bestanden
+- Offizielle Phasenfreigabe: erteilt am 10.12.2026 durch Michael Schlicht
+- Git-Commit: ausstehend
+- GitHub-Sicherung: ausstehend
+
+Die Phase 6.4.7 gilt erst nach erfolgreicher
+Abschlussfreigabe und bestaetigter
+GitHub-Sicherung als vollstaendig abgeschlossen.
+
+Weitere technische Informationen befinden
+sich in der PROJEKTSTATUS.md.
+
+### Ergebnisse der abschliessenden Kontrollen
+
+- Git-Formatierungspruefung: Exit-Code 0
+- Git-Geheimnismusterpruefung: 6 Dateien
+- Verdaechtige Muster: 0
+- Datenbanktabellen gesamt: 13
+- Fachliche Tabellen: 12
+- Registrierte Benutzer: 0
+- Fachliche Datensaetze: 0
+- Alembic-Versionsdatensaetze: 1
+- Datenbankintegritaet: OK
+- Fremdschluesselverletzungen: 0
+- Datenbankpruefung: Exit-Code 0
+- Zusaetzliche Entwicklungskosten: 0,00 EUR
+
+Die Datenbankpruefung erfolgte ausschliesslich
+im Lesemodus.
+
+Die automatisierte Geheimnismusterpruefung
+ersetzt keine vollstaendige Sicherheitsanalyse.
