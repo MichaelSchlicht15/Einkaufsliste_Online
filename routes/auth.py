@@ -36,7 +36,28 @@ auth_bp = Blueprint(
 
 
 # ============================================================
-# 1. Benutzerregistrierung
+# 1. Sichere Weiterleitungsziele
+# ============================================================
+
+def sicheres_weiterleitungsziel(ziel):
+
+    erlaubte_ziele = {
+        url_for("benutzerbereich"): "benutzerbereich"
+    }
+
+    if not isinstance(ziel, str):
+        return None
+
+    # Nur den Pfad beruecksichtigen.
+    # Zusaetzliche URL-Parameter werden nicht uebernommen.
+
+    pfad = ziel.split("?", 1)[0]
+
+    return erlaubte_ziele.get(pfad)
+
+
+# ============================================================
+# 2. Benutzerregistrierung
 # ============================================================
 
 @auth_bp.route("/register", methods=["GET", "POST"])
@@ -103,14 +124,38 @@ def register():
 
 
 # ============================================================
-# 2. Benutzeranmeldung
+# 3. Benutzeranmeldung
 # ============================================================
 
 @auth_bp.route("/login", methods=["GET", "POST"])
 def login():
 
+    # Urspruengliches Weiterleitungsziel speichern
+
+    if request.method == "GET":
+
+        ziel = sicheres_weiterleitungsziel(
+            request.args.get("next")
+        )
+
+        if ziel:
+            session["login_ziel"] = ziel
+
+        else:
+            session.pop("login_ziel", None)
+
+
+    # Bereits angemeldete Benutzer weiterleiten
+
     if current_user.is_authenticated:
+
+        ziel = session.pop("login_ziel", None)
+
+        if ziel == "benutzerbereich":
+            return redirect(url_for("benutzerbereich"))
+
         return redirect(url_for("index"))
+
 
     formular = {
         "email": ""
@@ -137,7 +182,16 @@ def login():
 
             benutzer = ergebnis["benutzer"]
 
+            # Sicheres Weiterleitungsziel vor dem
+            # Loeschen der Sitzung zwischenspeichern
+
+            ziel = session.get("login_ziel")
+
+            # Bisherige Sitzungsdaten entfernen
+
             session.clear()
+
+            # Neue Benutzersitzung erstellen
 
             anmeldung_erfolgreich = login_user(
                 benutzer,
@@ -151,6 +205,16 @@ def login():
                     "Du wurdest erfolgreich angemeldet.",
                     "success"
                 )
+
+                # Nur freigegebene interne Ziele verwenden
+
+                if ziel == "benutzerbereich":
+
+                    return redirect(
+                        url_for("benutzerbereich")
+                    )
+
+                # Standardweiterleitung zur Startseite
 
                 return redirect(url_for("index"))
 
@@ -170,7 +234,7 @@ def login():
 
 
 # ============================================================
-# 3. Benutzerabmeldung
+# 4. Benutzerabmeldung
 # ============================================================
 
 @auth_bp.route("/logout", methods=["POST"])

@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Benutzerbereich - Einkaufsliste Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="auth-page">
+
+    <!-- Kopfbereich -->
+
+    <header class="auth-header">
+
+        <h1>Einkaufsliste Online</h1>
+
+        <p>Michael Schlicht</p>
+
+    </header>
+
+
+    <!-- Hauptbereich -->
+
+    <main class="auth-container">
+
+        <section class="auth-card home-card">
+
+            <!-- Systemmeldungen -->
+
+            {% with meldungen = get_flashed_messages(with_categories=true) %}
+
+                {% for kategorie, meldung in meldungen %}
+
+                    <div class="message message-{{ kategorie }}"
+                         role="status">
+
+                        {{ meldung }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endwith %}
+
+
+            <!-- Einkaufskorb -->
+
+            <div class="auth-symbol">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="56"
+                     height="56"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="m15 11-1 9"/>
+                    <path d="m19 11-4-7"/>
+                    <path d="M2 11h20"/>
+                    <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.6-7.4"/>
+                    <path d="M4.5 15.5h15"/>
+                    <path d="m5 11 4-7"/>
+                    <path d="m9 11 1 9"/>
+
+                </svg>
+
+            </div>
+
+
+            <!-- Persönliche Begrüßung -->
+
+            <h2>Willkommen, {{ current_user.vorname }}!</h2>
+
+            <p class="home-login-status">
+                ✓ Erfolgreich angemeldet
+            </p>
+
+            <p class="auth-description">
+                Geschützter Benutzerbereich
+            </p>
+
+
+            <!-- Persönlicher Funktionsbereich -->
+
+            <div class="home-functions">
+
+                <!-- Einkaufslisten -->
+
+                <div class="home-function">
+
+                    <span class="home-function-icon"
+                          aria-hidden="true">
+                        📋
+                    </span>
+
+                    <div class="home-function-text">
+
+                        <h3>Meine Einkaufslisten</h3>
+
+                        <p>In Vorbereitung</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Haushaltsverwaltung -->
+
+                <div class="home-function">
+
+                    <span class="home-function-icon"
+                          aria-hidden="true">
+                        👥
+                    </span>
+
+                    <div class="home-function-text">
+
+                        <h3>Mein Haushalt</h3>
+
+                        <p>In Vorbereitung</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Artikelverwaltung -->
+
+                <div class="home-function">
+
+                    <span class="home-function-icon"
+                          aria-hidden="true">
+                        📦
+                    </span>
+
+                    <div class="home-function-text">
+
+                        <h3>Artikelverwaltung</h3>
+
+                        <p>In Vorbereitung</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Geschäfte und Angebote -->
+
+                <div class="home-function">
+
+                    <span class="home-function-icon"
+                          aria-hidden="true">
+                        🏪
+                    </span>
+
+                    <div class="home-function-text">
+
+                        <h3>Geschäfte und Angebote</h3>
+
+                        <p>In Vorbereitung</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Kassenbons -->
+
+                <div class="home-function">
+
+                    <span class="home-function-icon"
+                          aria-hidden="true">
+                        🧾
+                    </span>
+
+                    <div class="home-function-text">
+
+                        <h3>Kassenbons</h3>
+
+                        <p>In Vorbereitung</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Statistiken -->
+
+                <div class="home-function">
+
+                    <span class="home-function-icon"
+                          aria-hidden="true">
+                        📊
+                    </span>
+
+                    <div class="home-function-text">
+
+                        <h3>Statistiken und Auswertungen</h3>
+
+                        <p>In Vorbereitung</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Benutzereinstellungen -->
+
+                <div class="home-function">
+
+                    <span class="home-function-icon"
+                          aria-hidden="true">
+                        ⚙️
+                    </span>
+
+                    <div class="home-function-text">
+
+                        <h3>Benutzereinstellungen</h3>
+
+                        <p>In Vorbereitung</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Navigation -->
+
+            <div class="home-navigation">
+
+                <a href="{{ url_for('index') }}"
+                   class="home-button home-button-primary">
+
+                    Zur Startseite
+
+                </a>
+
+            </div>
+
+
+            <!-- Benutzerabmeldung -->
+
+            <div class="home-logout">
+
+                <form method="POST"
+                      action="{{ url_for('auth.logout') }}"
+                      class="logout-form">
+
+                    <!-- CSRF-Schutz -->
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="home-button home-button-secondary logout-button">
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="22"
+                             height="22"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-hidden="true">
+
+                            <path d="M10 17l5-5-5-5"/>
+                            <path d="M15 12H3"/>
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+
+                        </svg>
+
+                        <span>Abmelden</span>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Fußbereich -->
+
+    <footer class="auth-footer">
+
+        <p>Einkaufsliste Online | Michael Schlicht</p>
+
+    </footer>
+
+</body>
+
+</html>
