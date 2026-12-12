@@ -589,3 +589,538 @@ ersetzt keine vollstaendige Sicherheitsanalyse.
 
 Die abschliessende Dokumentation wird
 in einem separaten Dokumentationscommit gesichert.
+
+---
+
+## 21. Phase 6.4.8 - Funktions- und Sicherheitstests
+
+Dokumentationsstand: 12.12.2026
+
+Projektverantwortlicher: Michael Schlicht
+
+Die folgenden Angaben dokumentieren den aktuellen
+Entwicklungsstand der Phase 6.4.8.
+
+Fruehere Statusangaben in diesem Dokument
+bleiben als historische Entwicklungsnachweise erhalten.
+
+Der ausfuehrliche Testabschlussbericht befindet sich hier:
+
+[TESTABSCHLUSSBERICHT_6.4.8.md](TESTABSCHLUSSBERICHT_6.4.8.md)
+
+### 21.1 Zielsetzung
+
+Ziel der Phase 6.4.8 ist die systematische
+Ueberpruefung der implementierten Benutzerverwaltung
+und der zugehoerigen Sicherheitsmechanismen.
+
+Die Funktionen wurden einzeln sowie innerhalb
+vollstaendiger Benutzerablaeufe untersucht.
+
+Der Anwendungsquellcode wurde waehrend
+dieser Testphase nicht veraendert.
+
+Die Originaldatenbank blieb an den
+dokumentierten Kontrollzeitpunkten unveraendert.
+
+### 21.2 Gepruefter Entwicklungsstand
+
+| Merkmal | Ergebnis |
+|---|---|
+| Entwicklungsstand | Phase 6.4.7 abgeschlossen |
+| Git-Branch | main |
+| Python | 3.13.17 |
+| Flask | 3.1.3 |
+| Entwicklungsumgebung | Visual Studio Code |
+| Betriebssystem | Windows 11 |
+| Datenbank | SQLite |
+| Datenbankmigration | Alembic / Flask-Migrate |
+
+Gepruefter Git-Commit:
+
+`84b133629ec967aa6a0907633c0fe4bca07d20cc`
+
+Der Commit entspricht dem gesicherten
+Entwicklungsstand nach Abschluss der Phase 6.4.7.
+
+Die Dokumentation der Phase 6.4.8 wird
+in einem separaten Commit gesichert.
+
+### 21.3 Pruefstrategie
+
+Die Pruefungen wurden unter Verwendung
+folgender Methoden durchgefuehrt:
+
+- Automatisierte Python-unittest-Pruefungen
+- Flask-Testclient
+- Isolierte SQLite-Testdatenbanken
+- Fiktive Testbenutzer
+- Aktivierter CSRF-Schutz
+- Praktische Browserpruefungen in Microsoft Edge
+- Responsive Geraetesimulation
+- Lesende Datenbankpruefungen
+- SHA-256-Vergleiche
+- Git-Status- und Commit-Kontrollen
+
+Schreibende Funktionstests wurden ausschliesslich
+in isolierten Testumgebungen durchgefuehrt.
+
+Die verwendeten temporaeren Testdatenbanken
+wurden anschliessend entfernt.
+
+### 21.4 Gesamtergebnis des Pruefplans
+
+| Pruefbereich | Geplant | Bestanden | Zurueckgestellt |
+|---|---:|---:|---:|
+| Registrierung und Eingabevalidierung | 15 | 15 | 0 |
+| Passwortschutz und Hashverfahren | 10 | 10 | 0 |
+| Anmeldung und Abmeldung | 12 | 12 | 0 |
+| Zugriffsschutz und Sitzungsverwaltung | 12 | 12 | 0 |
+| CSRF-Schutz und manipulierte Eingaben | 12 | 12 | 0 |
+| Benutzeroberflaeche und Browserkompatibilitaet | 15 | 13 | 2 |
+| Uebergreifender Funktionstest | 8 | 8 | 0 |
+| Datenbank- und Datenschutzkontrolle | 10 | 10 | 0 |
+| Gesamt | 94 | 92 | 2 |
+
+Alle finalen Auswertungen der durchgefuehrten
+regulaeren Testfaelle waren erfolgreich.
+
+DB-09 meldete einen erfolgreichen Teststatus,
+obwohl keine Logdateien zur Inhaltspruefung
+vorhanden waren.
+
+Die beiden zurueckgestellten Browserpruefungen
+werden nicht als bestanden gewertet.
+
+### 21.5 Qualitaetskennzahlen
+
+| Kennzahl | Ergebnis |
+|---|---:|
+| Geplante regulaere Testfaelle | 94 |
+| Erfolgreiche regulaere Testfaelle | 92 |
+| Erfolgreiche automatisierte Testfaelle | 83 |
+| Erfolgreiche praktische Browserpruefungen | 9 |
+| Bestaetigte praktische Einzelkriterien | 88 |
+| Zurueckgestellte Browserpruefungen | 2 |
+| Pruefplanerfuellung | 97,9 % |
+| Erfolgsquote finaler regulaerer Testauswertungen | 100 % |
+| Zusaetzliche technische Abschlusskontrollen | 14 von 14 |
+| Kumulative erfolgreiche Projektpruefungen | 263 |
+
+Die kumulative Kennzahl von 263 enthaelt
+fruehere Projektpruefungen und Wiederholungspruefungen.
+
+Sie entspricht nicht der Anzahl unterschiedlicher
+regulaerer Testfaelle dieser Phase.
+
+Die 88 praktischen Einzelkriterien sind
+Bestandteil der neun praktischen Browserpruefungen.
+
+Die 14 zusaetzlichen technischen Abschlusskontrollen
+werden separat dokumentiert.
+
+Eine doppelte Anrechnung auf den regulaeren
+Pruefplan erfolgt nicht.
+
+### 21.6 Sicherheitspruefungen
+
+Die vorgesehenen Tests bestaetigten:
+
+- Serverseitige Eingabevalidierung
+- Ablehnung ungueltiger Registrierungen
+- Schutz vor doppelten E-Mail-Adressen
+- Passwortlaengen von 12 bis 128 Zeichen
+- Speicherung von Passwort-Hashes
+- Verwendung individueller Salts
+- Ablehnung falscher Zugangsdaten
+- Ablehnung inaktiver Benutzerkonten
+- Geschuetzte Anwendungsbereiche
+- Nicht permanente Benutzersitzungen
+- Inaktivitaetsgrenze von 1800 Sekunden
+- Maximale Sitzungsdauer von 43200 Sekunden
+- CSRF-Schutz bei Registrierung, Anmeldung und Abmeldung
+- Behandlung ausgewaehlter manipulierter Eingaben
+- HTML-Escaping der untersuchten Benutzerdaten
+- Schutz vor untersuchten externen Weiterleitungszielen
+- Ablehnung nicht erlaubter HTTP-Methoden
+- Browser-Cache-Schutz
+
+Das beobachtete Passwort-Hashverfahren
+verwendet scrypt mit N=32768, r=8 und p=1.
+
+Eine gesonderte Bewertung der Hashparameter
+fuer den spaeteren Produktivbetrieb bleibt erforderlich.
+
+Die bestandenen lokalen Sicherheitspruefungen
+ersetzen keinen vollstaendigen Penetrationstest.
+
+### 21.7 Benutzeroberflaeche und Browserkompatibilitaet
+
+| Pruefnummer | Pruefung | Ergebnis |
+|---|---|---|
+| UI-01 | Oeffentliche Seiten | Bestanden |
+| UI-02 | Statische Dateien | Bestanden |
+| UI-03 | Formularattribute | Bestanden |
+| UI-04 | Technische Barrierefreiheit | Bestanden |
+| UI-05 | Microsoft Edge | Bestanden |
+| UI-06 | Google Chrome | Zurueckgestellt |
+| UI-07 | Mozilla Firefox | Zurueckgestellt |
+| UI-08 | Desktop-Darstellung | Bestanden |
+| UI-09 | Tablet-Darstellung | Bestanden |
+| UI-10 | Smartphone-Darstellung | Bestanden |
+| UI-11 | Passwortsichtbarkeit | Bestanden |
+| UI-12 | Live-Passwortvalidierung | Bestanden |
+| UI-13 | Tastaturnavigation und Fokus | Bestanden |
+| UI-14 | Browsernavigation und Zugriffsschutz | Bestanden |
+| UI-15 | Neuladen und Cache | Bestanden |
+
+Gepruefte Bildschirmgroessen in der Geraetesimulation:
+
+- 1920 x 1080 Pixel
+- 1366 x 768 Pixel
+- 768 x 1024 Pixel
+- 1024 x 768 Pixel
+- 390 x 844 Pixel
+- 320 x 568 Pixel
+
+Die praktischen Browserpruefungen wurden durch
+den Projektverantwortlichen bestaetigt.
+
+Tests auf physischen mobilen Endgeraeten
+sowie eine vollstaendige Barrierefreiheitspruefung
+stehen weiterhin aus.
+
+### 21.8 Uebergreifende Funktionstests
+
+Alle acht vorgesehenen End-to-End-Pruefungen
+auf Anwendungsebene wurden bestanden.
+
+| Pruefnummer | Pruefszenario | Ergebnis |
+|---|---|---|
+| E2E-01 | Vollstaendiger Benutzerlebenszyklus | Bestanden |
+| E2E-02 | Fehlerhafte Registrierung und Korrektur | Bestanden |
+| E2E-03 | Schutz vor doppelter Registrierung | Bestanden |
+| E2E-04 | Getrennte Benutzersitzungen | Bestanden |
+| E2E-05 | Geschuetzter Aufruf und Weiterleitung | Bestanden |
+| E2E-06 | Sitzungsablauf und Wiederanmeldung | Bestanden |
+| E2E-07 | CSRF-Token-Wechsel und Abmeldung | Bestanden |
+| E2E-08 | Erneute Authentifizierung | Bestanden |
+
+- Testlaufzeit: 6,399 Sekunden
+- Fehler: 0
+- Fehlgeschlagene Testfaelle: 0
+- Uebersprungene Testfaelle: 0
+- Fiktive Testbenutzer: 9
+- Testdatenbankintegritaet: OK
+- Fremdschluesselverletzungen: 0
+- Testdatenbereinigung: erfolgreich
+- Exit-Code: 0
+
+Die E2E-Pruefungen wurden mit dem
+Flask-Testclient und nicht mit einer
+vollstaendigen Browserautomatisierung durchgefuehrt.
+
+### 21.9 Datenbank und Datenschutz
+
+Die abschliessende Datenbank- und Datenschutzkontrolle
+meldete zehn von zehn erfolgreichen Testauswertungen.
+
+| Merkmal | Ergebnis |
+|---|---|
+| Datenbanktabellen gesamt | 13 |
+| Fachliche Tabellen | 12 |
+| Fremdschluesseldefinitionen laut Pragma-Auswertung | 24 |
+| Fremdschluesselverletzungen | 0 |
+| Registrierte Benutzer | 0 |
+| Fachliche Datensaetze | 0 |
+| Alembic-Versionsdatensaetze | 1 |
+| Alembic-Revision | f7c4eff41ea3 |
+| Lokaler Migrations-Head | Uebereinstimmend |
+| Datenbankintegritaet | OK |
+| SQLite-Nebendateien | 0 |
+| Verbliebene temporaere Testobjekte | 0 |
+| Gepruefte Git-Dateien zum Testzeitpunkt | 26 |
+| Auffaellige Dateinamen | 0 |
+| Pruefbare Logdateien | 0 |
+
+Bestaetigter SHA-256-Pruefwert
+der Originaldatenbank:
+
+`9f39cd56e286c2271d0ab1fac17c2ee2dc85eb87d2ad6061a368c5cde65b86e2`
+
+Die Originaldatenbank befindet sich
+ausserhalb des Git-Repositorys.
+
+Die Datenbankstruktur enthaelt eine
+eindeutige Benutzer-ID als Primaerschluessel,
+eine verpflichtende eindeutige E-Mail-Adresse
+und ein verpflichtendes Passwort-Hash-Feld.
+
+Es waren keine pruefbaren Logdateien vorhanden.
+
+Daraus kann keine Aussage ueber die
+Datenschutzqualitaet einer aktiven
+Protokollierung abgeleitet werden.
+
+Die Datenbank- und Datenschutzkontrolle
+erfolgte ausschliesslich lesend.
+
+### 21.10 Abweichungen und Korrekturmassnahmen
+
+| Abweichung | Korrekturmassnahme | Status |
+|---|---|---|
+| Zusaetzlicher Testfall im Authentifizierungs-Erstlauf | Hilfsmethode umbenannt | Behoben |
+| Fehlerhafte JavaScript-Erwartung im UI-Erstlauf | Testerwartung angepasst | Behoben |
+| Unterbrochene automatische Testdatenbereinigung | Separate technische Kontrolle | Behoben |
+| Zwei verbliebene Browser-Testverzeichnisse | Freigegebene gezielte Bereinigung | Behoben |
+
+Der erste Authentifizierungs-Testlauf enthielt
+13 statt der vorgesehenen 12 Testfaelle.
+
+Der korrigierte Testlauf erreichte
+12 von 12 bestandenen Testfaellen.
+
+Der erste automatisierte UI-Testlauf erreichte
+drei von vier bestandenen Testfaellen.
+
+Der korrigierte Testlauf erreichte
+vier von vier bestandenen Testfaellen.
+
+Beim Beenden des Browser-Testservers
+trat Exit-Code -1 auf.
+
+Die anschliessende technische Kontrolle
+ergab zunaechst 13 von 14 bestandenen Kontrollen.
+
+Nach freigegebener Bereinigung beider
+Testverzeichnisse wurden 14 von 14
+technischen Abschlusskontrollen bestanden.
+
+Die Originaldatenbank und der Anwendungscode
+blieben unveraendert.
+
+### 21.11 Offene Anforderungen
+
+Fuer den spaeteren Produktivbetrieb
+bleiben insbesondere folgende Punkte offen:
+
+- Google Chrome und Mozilla Firefox
+- Tests auf physischen mobilen Endgeraeten
+- Vollstaendige Barrierefreiheitspruefung
+- Reale HTTPS- und TLS-Pruefungen
+- Bewertung der Passwort-Hashparameter
+- Weiterfuehrende Cookie- und Sitzungssicherheitspruefungen
+- Dynamische Pruefung exakter Sitzungszeitgrenzen
+- Pruefung abgelaufener und sitzungsfremder CSRF-Token
+- Schutz vor Brute-Force-Angriffen
+- Content Security Policy
+- Vollstaendiger Penetrationstest
+- Inhaltspruefung aktiver Logdateien
+- Vollstaendige Geheimnispruefung der Git-Historie
+- Fremdschluesseldurchsetzung bei schreibenden Verbindungen
+- Wiederherstellung aus Datensicherungen
+- Vollstaendige datenschutzrechtliche Bewertung
+- Produktionssicherheitspruefung
+- Dauerhafte Speicherung reproduzierbarer Testskripte
+- Archivierung der urspruenglichen Rohprotokolle
+- Kontrollierter Beendigungsmechanismus fuer Testserver
+
+Diese offenen Anforderungen stellen
+keine bestandenen Pruefungen dar.
+
+Die aktuelle Testphase stellt keine
+Produktionsfreigabe, vollstaendige
+Sicherheitszertifizierung oder DSGVO-Zertifizierung dar.
+
+### 21.12 Kostenuebersicht
+
+| Kostenposition | Zusatzkosten |
+|---|---:|
+| Automatisierte Funktionstests | 0,00 EUR |
+| Automatisierte Sicherheitstests | 0,00 EUR |
+| Praktische Browserpruefungen | 0,00 EUR |
+| Datenbankpruefungen | 0,00 EUR |
+| Testdatenbereinigung | 0,00 EUR |
+| Zusaetzliche Software | 0,00 EUR |
+| Zusatzkosten dieser Phase gesamt | 0,00 EUR |
+| Bisherige Zusatzkosten gesamt | 0,00 EUR |
+
+Bestehende Lizenzkosten und persoenlicher
+Zeitaufwand sind nicht Bestandteil
+dieser Zusatzkostenrechnung.
+
+### 21.13 Projektfortschritt und Freigabestatus
+
+| Arbeitsschritt | Status |
+|---|---|
+| 6.4.8.1 - Kontrolle des Ausgangszustands | Freigegeben |
+| 6.4.8.2 - Erstellung des Pruefplans | Freigegeben |
+| 6.4.8.3 - Registrierung und Eingabevalidierung | Freigegeben |
+| 6.4.8.4 - Passwortschutz und Hashverfahren | Freigegeben |
+| 6.4.8.5 - Anmeldung und Abmeldung | Freigegeben |
+| 6.4.8.6 - Zugriffsschutz und Sitzungsverwaltung | Freigegeben |
+| 6.4.8.7 - CSRF-Schutz und manipulierte Eingaben | Freigegeben |
+| 6.4.8.8 - Benutzeroberflaeche und Browserkompatibilitaet | Freigegeben mit Einschraenkungen |
+| 6.4.8.9 - Uebergreifender Funktionstest | Freigegeben |
+| 6.4.8.10 - Datenbank- und Datenschutzkontrolle | Freigegeben mit Einschraenkungen |
+| 6.4.8.11 - Abschlussdokumentation | Freigegeben |
+| 6.4.8.12 - Offizielle Phasenfreigabe | Freigegeben |
+| 6.4.9 - Entwicklungsstand auf GitHub sichern | Ausstehend |
+
+| Fortschrittskennzahl | Ergebnis |
+|---|---:|
+| Phase 6.4 - freigegebene Teilphasen | 8 von 9 |
+| Phase 6.4 - Fortschritt | 88,9 % |
+| Phase 6.4.8 - freigegebene Arbeitsschritte | 12 von 12 |
+| Phase 6.4.8 - Fortschritt | 100 % |
+| Regulaerer Pruefplan | 92 von 94 |
+| Pruefplanerfuellung | 97,9 % |
+
+### 21.14 Testnachweise und Abschlussbedingungen
+
+Die detaillierten Testnachweise werden
+im folgenden Bericht zusammengefasst:
+
+[TESTABSCHLUSSBERICHT_6.4.8.md](TESTABSCHLUSSBERICHT_6.4.8.md)
+
+Die Testergebnisse basieren auf den
+Terminalausgaben der ausgefuehrten
+Pruefskripte und den bestaetigten
+praktischen Browserpruefungen.
+
+Die automatisierten Testskripte und
+urspruenglichen Rohprotokolle wurden
+noch nicht vollstaendig und dauerhaft
+im Repository archiviert.
+
+Aktueller Abschlussstatus:
+
+- Regulaere durchgefuehrte Testfaelle: erfolgreich
+- Zurueckgestellte Browserpruefungen: 2
+- Technische Abschlusskontrollen: bestanden
+- Testdatenbereinigung: abgeschlossen
+- Originaldatenbank: unveraendert
+- Anwendungscode: unveraendert
+- Testabschlussbericht: erstellt
+- Abschlussdokumentation: freigegeben am 12.12.2026
+- Offizielle Freigabe Phase 6.4.8: erteilt am 12.12.2026
+- Git-Commit der Abschlussdokumentation: ausstehend
+- GitHub-Sicherung: ausstehend
+
+Die Phase 6.4.8 wurde nach Abschluss
+der Dokumentation ausdruecklich freigegeben.
+
+Die anschliessende GitHub-Sicherung
+erfolgt im Arbeitsschritt 6.4.9.
+
+---
+
+### 21.15 Offizielles Phasenfreigabeprotokoll
+
+Offizielle Entwicklungsfreigabe der Phase 6.4.8
+
+| Merkmal | Ergebnis |
+|---|---|
+| Freigabedatum | 12.12.2026 |
+| Projektverantwortlicher | Michael Schlicht |
+| Abschlussdokumentation 6.4.8.11 | Freigegeben |
+| Offizielle Phasenfreigabe 6.4.8.12 | Freigegeben |
+| Phase 6.4.8 | 12 von 12 Arbeitsschritten |
+| Fortschritt Phase 6.4.8 | 100 % |
+| Fortschritt Phase 6.4 | 88,9 % |
+| Freigegebene Teilphasen Phase 6.4 | 8 von 9 |
+| Regulaerer Pruefplan | 92 von 94 |
+| Pruefplanerfuellung | 97,9 % |
+| Automatisierte Testfaelle | 83 von 83 |
+| Praktische Browserpruefungen | 9 von 9 |
+| Praktische Einzelkriterien | 88 von 88 |
+| Technische Abschlusskontrollen | 14 von 14 |
+| Nachtraegliche Dokumentationskontrollen | 47 von 47 |
+| Abschliessende Dokumentationskontrollen | 205 von 205 |
+| Dokumentationskontrollen zusammen | 252 von 252 |
+| Kumulative erfolgreiche Projektpruefungen | 263 |
+| Zurueckgestellte Browserpruefungen | 2 |
+| Originaldatenbank | Unveraendert |
+| Anwendungscode | Unveraendert |
+| Zusatzkosten | 0,00 EUR |
+| Git-Commit der Dokumentation | Ausstehend |
+| GitHub-Sicherung | Ausstehend |
+
+Die 252 Dokumentationskontrollen werden separat
+gefuehrt und nicht zu den 263 kumulativen
+Projektpruefungen addiert.
+
+Die Ergebnisse 47 von 47 und 205 von 205
+beziehen sich auf die dokumentierten Kontrollen
+vor Eintragung der endgueltigen Freigabevermerke.
+
+### Nachtraegliche Dokumentationskontrolle
+
+Bei der Aktualisierung der PROJEKTSTATUS.md
+wich der Git-Arbeitsstand vom erwarteten
+Ausgangszustand ab.
+
+Der Sicherheitsmechanismus verhinderte
+eine weitere Dateiaenderung.
+
+Der bereits vorhandene Abschnitt 21 wurde
+anschliessend ausschliesslich lesend kontrolliert.
+
+Ergebnis:
+
+- 47 von 47 Kontrollen bestanden
+- Abweichungen: 0
+- Exit-Code: 0
+- Historischer Dateiinhalt vollstaendig erhalten
+- Keine doppelte Ergaenzung
+- Originaldatenbank unveraendert
+
+### Abschliessende Dokumentationskontrolle
+
+Alle drei Dokumentationsdateien wurden
+dokumentuebergreifend kontrolliert.
+
+Ergebnis:
+
+- 205 von 205 Kontrollen bestanden
+- Abweichungen: 0
+- Exit-Code: 0
+- Pruefkennzahlen uebereinstimmend
+- Historische Dokumentation vollstaendig erhalten
+- Relative Markdown-Verlinkungen gueltig
+- Keine Treffer bei geprueften Geheimnismustern
+- Datenbankintegritaet: OK
+- Fremdschluesselverletzungen: 0
+- Keine fachlichen Datensaetze
+- Keine temporaeren Testobjekte
+- Anwendungscode unveraendert
+
+### Offizielle Freigabeentscheidung
+
+Michael Schlicht hat am 12.12.2026
+die Abschlussdokumentation und die gesamte
+Phase 6.4.8 unter Beruecksichtigung aller
+dokumentierten Einschraenkungen freigegeben.
+
+Google Chrome und Mozilla Firefox bleiben
+zurueckgestellt.
+
+DB-09 meldete einen erfolgreichen Teststatus.
+Mangels pruefbarer Logdateien konnte jedoch
+keine inhaltliche Bewertung der aktiven
+Protokollierung vorgenommen werden.
+
+Alle weiteren dokumentierten offenen
+Sicherheits- und Datenschutzanforderungen
+bleiben bestehen.
+
+Die Freigabe ist eine lokale Entwicklungsfreigabe
+und keine Produktionsfreigabe, vollstaendige
+Sicherheitszertifizierung oder DSGVO-Zertifizierung.
+
+Naechster Arbeitsschritt:
+
+6.4.9 - Entwicklungsstand auf GitHub sichern
+
+Die Phase 6.4 erreicht erst nach erfolgreicher
+GitHub-Sicherung ihren vollstaendigen Abschluss.
