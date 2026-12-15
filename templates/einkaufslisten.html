@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+
+{% block title %}Meine Einkaufslisten{% endblock %}
+
+{% block content %}
+
+    {% set statusbezeichnungen = {
+        "offen": "Offen",
+        "abgeschlossen": "Abgeschlossen",
+        "archiviert": "Archiviert"
+    } %}
+
+    <section class="app-section"
+             aria-labelledby="einkaufslisten-title">
+
+        <div class="app-section-heading">
+
+            <div class="auth-symbol app-section-symbol">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="48"
+                     height="48"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true"
+                     focusable="false">
+
+                    <rect x="8" y="3" width="8" height="4" rx="1"/>
+                    <path d="M16 5h3a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2h3"/>
+                    <path d="M8 11h8"/>
+                    <path d="M8 15h8"/>
+
+                </svg>
+
+            </div>
+
+            <h2 id="einkaufslisten-title">
+                Meine Einkaufslisten
+            </h2>
+
+            <p class="auth-description">
+                Erstelle und verwalte die gemeinsamen
+                Einkaufslisten deines Haushalts.
+            </p>
+
+        </div>
+
+        <!-- Ausgewaehlter Haushalt -->
+
+        <section class="app-panel household-context"
+                 aria-labelledby="ausgewaehlter-haushalt">
+
+            <p class="app-field-hint">
+                Ausgew&auml;hlter Haushalt
+            </p>
+
+            <h3 id="ausgewaehlter-haushalt">
+                {{ haushalt.name }}
+            </h3>
+
+            <p>
+
+                Deine Rolle:
+
+                {% if haushalt.rolle == "administrator" %}
+
+                    <span class="household-role household-role-admin">
+                        Administrator
+                    </span>
+
+                {% elif haushalt.rolle == "mitglied" %}
+
+                    <span class="household-role household-role-member">
+                        Mitglied
+                    </span>
+
+                {% else %}
+
+                    Unbekannt
+
+                {% endif %}
+
+            </p>
+
+            <a href="{{ url_for('haushalte.uebersicht') }}"
+               class="home-button home-button-secondary">
+
+                Haushalt wechseln
+
+            </a>
+
+        </section>
+
+        <!-- Neue Einkaufsliste -->
+
+        <div class="app-action-bar">
+
+            <a href="{{ url_for(
+                'einkaufslisten.formular',
+                haushalt_id=haushalt.haushalt_id
+            ) }}"
+               class="home-button home-button-primary app-create-button">
+
+                Neue Einkaufsliste erstellen
+
+            </a>
+
+        </div>
+
+        <!-- Serverseitige Statusfilter -->
+
+        <nav class="app-filter-navigation"
+             aria-label="Einkaufslisten nach Status filtern">
+
+            <a href="{{ url_for(
+                'einkaufslisten.uebersicht',
+                haushalt_id=haushalt.haushalt_id
+            ) }}"
+               class="app-filter-link{% if status is none %} app-filter-active{% endif %}"
+               {% if status is none %}
+               aria-current="page"
+               {% endif %}>
+
+                Alle
+
+            </a>
+
+            {% for statuswert in statuswerte %}
+
+                <a href="{{ url_for(
+                    'einkaufslisten.uebersicht',
+                    haushalt_id=haushalt.haushalt_id,
+                    status=statuswert
+                ) }}"
+                   class="app-filter-link{% if status == statuswert %} app-filter-active{% endif %}"
+                   {% if status == statuswert %}
+                   aria-current="page"
+                   {% endif %}>
+
+                    {{ statusbezeichnungen.get(statuswert, "Unbekannt") }}
+
+                </a>
+
+            {% endfor %}
+
+        </nav>
+
+        <!-- Anzahl der aktuell angezeigten Listen -->
+
+        <p class="app-result-summary">
+
+            Angezeigte Einkaufslisten:
+            <strong id="listenanzahl">{{ listen|length }}</strong>
+
+            {% if status is not none %}
+
+                &middot;
+                Filter:
+                {{ statusbezeichnungen.get(status, "Unbekannt") }}
+
+            {% endif %}
+
+        </p>
+
+        {% if listen %}
+
+            <div class="shopping-list-grid">
+
+                {% for liste in listen %}
+
+                    <article class="app-panel shopping-list-card"
+                             id="liste-{{ liste.id }}"
+                             aria-labelledby="liste-titel-{{ liste.id }}">
+
+                        <div class="shopping-list-card-heading">
+
+                            <h3 id="liste-titel-{{ liste.id }}">
+                                {{ liste.name }}
+                            </h3>
+
+                            {% if liste.status == "offen" %}
+
+                                <span class="app-status app-status-open">
+                                    Offen
+                                </span>
+
+                            {% elif liste.status == "abgeschlossen" %}
+
+                                <span class="app-status app-status-completed">
+                                    Abgeschlossen
+                                </span>
+
+                            {% elif liste.status == "archiviert" %}
+
+                                <span class="app-status app-status-archived">
+                                    Archiviert
+                                </span>
+
+                            {% else %}
+
+                                <span class="app-status">
+                                    Unbekannt
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <dl class="app-detail-list">
+
+                            <div>
+
+                                <dt>Geplantes Einkaufsdatum</dt>
+
+                                <dd>
+
+                                    {% if liste.geplant_am %}
+
+                                        <time datetime="{{ liste.geplant_am.isoformat() }}">
+                                            {{ liste.geplant_am.strftime("%d.%m.%Y") }}
+                                        </time>
+
+                                    {% else %}
+
+                                        Nicht festgelegt
+
+                                    {% endif %}
+
+                                </dd>
+
+                            </div>
+
+                            <div>
+
+                                <dt>Erstellt am (UTC)</dt>
+
+                                <dd>
+
+                                    {{ liste.erstellt_am.strftime("%d.%m.%Y") }}
+
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+                        {% if liste.notiz %}
+
+                            <div class="shopping-list-note">
+
+                                <h4>Notiz</h4>
+
+                                <p>
+
+                                    {% if liste.notiz|length > 180 %}
+
+                                        {{ liste.notiz[:180] }}&hellip;
+
+                                    {% else %}
+
+                                        {{ liste.notiz }}
+
+                                    {% endif %}
+
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+                        <a href="{{ url_for(
+                            'einkaufslisten.detail',
+                            einkaufsliste_id=liste.id,
+                            haushalt_id=haushalt.haushalt_id
+                        ) }}"
+                           class="home-button home-button-secondary app-detail-link"
+                           aria-label="Einkaufsliste {{ liste.name }} &ouml;ffnen">
+
+                            Einkaufsliste &ouml;ffnen
+
+                        </a>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <section class="app-panel app-empty-state"
+                     aria-labelledby="keine-listen-title">
+
+                {% if status is none %}
+
+                    <h3 id="keine-listen-title">
+                        Noch keine Einkaufslisten vorhanden
+                    </h3>
+
+                    <p>
+                        Erstelle deine erste Einkaufsliste
+                        f&uuml;r diesen Haushalt.
+                    </p>
+
+                    <a href="{{ url_for(
+                        'einkaufslisten.formular',
+                        haushalt_id=haushalt.haushalt_id
+                    ) }}"
+                       class="home-button home-button-primary">
+
+                        Erste Einkaufsliste erstellen
+
+                    </a>
+
+                {% else %}
+
+                    <h3 id="keine-listen-title">
+                        Keine passenden Einkaufslisten
+                    </h3>
+
+                    <p>
+                        F&uuml;r den gew&auml;hlten Status sind
+                        keine Einkaufslisten vorhanden.
+                    </p>
+
+                    <a href="{{ url_for(
+                        'einkaufslisten.uebersicht',
+                        haushalt_id=haushalt.haushalt_id
+                    ) }}"
+                       class="home-button home-button-secondary">
+
+                        Alle Einkaufslisten anzeigen
+
+                    </a>
+
+                {% endif %}
+
+            </section>
+
+        {% endif %}
+
+    </section>
+
+{% endblock %}

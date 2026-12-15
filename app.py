@@ -30,6 +30,9 @@ import models
 
 from models import Benutzer
 from routes.auth import auth_bp
+from routes.haushalte import haushalte_bp
+from routes.einkaufslisten import einkaufslisten_bp
+from routes.stammdaten import stammdaten_bp
 
 
 # ============================================================
@@ -383,6 +386,9 @@ def create_app():
     # ========================================================
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(haushalte_bp)
+    app.register_blueprint(einkaufslisten_bp)
+    app.register_blueprint(stammdaten_bp)
 
 
     # ========================================================

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Einkaufsstatus und Geschäft{% endblock %}
+{% block content %}
+<section class="app-section" aria-labelledby="einkauf-title">
+ <div class="app-section-heading"><h2 id="einkauf-title">Einkaufsstatus und Geschäft</h2><p>{{ verwaltung.liste.name }} · {{ haushalt.name }}</p></div>
+ <section class="app-panel"><h3>{{ position.name }}</h3><p>Geplant: {{ position.geplant }} {{ position.einheit }} · Status: {{ position.status }}</p>
+ <form method="post" class="auth-form app-form" action="{{ url_for('stammdaten.einkauf', liste_id=verwaltung.liste.id, position_id=position.id, haushalt_id=haushalt.haushalt_id) }}">
+   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ verwaltung.version }}">
+   <div class="form-group"><label for="kaufmenge">Gekaufte Gesamtmenge ({{ position.einheit }})</label><input id="kaufmenge" name="menge_gekauft" value="{{ position.menge }}" maxlength="13" inputmode="decimal" required aria-describedby="kauf-hinweis"><p class="app-field-hint" id="kauf-hinweis">0 = offen, weniger als geplant = teilweise, mindestens geplante Menge = erledigt. Eingabe ersetzt die bisherige manuelle Gesamtmenge.</p></div>
+   <div class="form-group"><label for="geschaeft">Geplantes Geschäft</label><select id="geschaeft" name="geschaeft_id"><option value="">Nicht festgelegt</option>{% for g in geschaefte %}<option value="{{ g.id }}" {% if g.id == position.geschaeft_id %}selected{% endif %}>{{ g.name }}{% if not g.aktiv %} (deaktiviert){% endif %}</option>{% endfor %}</select></div>
+   {% if administrator %}<div class="form-group"><label for="neues-geschaeft">Neues Geschäft (optional, nur Name)</label><input id="neues-geschaeft" name="neues_geschaeft" maxlength="150" aria-describedby="geschaeft-hinweis"><p class="app-field-hint" id="geschaeft-hinweis">Bei Neuanlage oben „Nicht festgelegt“ auswählen. Vollständige Geschäftsverwaltung folgt in Phase 6.6.</p></div>{% else %}<input type="hidden" name="neues_geschaeft" value="">{% endif %}
+   <div class="app-form-actions"><button class="home-button home-button-primary" type="submit" name="aktion" value="speichern">Speichern</button>{% if position.status in ('offen','storniert') %}<button class="home-button home-button-secondary" type="submit" name="aktion" value="stornieren">Stornieren (ohne Kauf)</button>{% endif %}</div>
+   <p class="app-field-hint">Speichern mit 0 öffnet eine manuell stornierte Position wieder. Verknüpfte Kaufdaten werden nicht geändert.</p>
+ </form><div class="app-form-actions"><a class="home-button home-button-secondary" href="{{ url_for('einkaufslisten.detail', einkaufsliste_id=verwaltung.liste.id, haushalt_id=haushalt.haushalt_id) }}">Zurück zur Liste</a></div></section>
+</section>
+{% endblock %}

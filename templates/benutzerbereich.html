@@ -100,7 +100,7 @@
 
                 <!-- Einkaufslisten -->
 
-                <div class="home-function">
+                <a class="home-function home-function-active" href="{{ url_for('einkaufslisten.uebersicht') }}">
 
                     <span class="home-function-icon"
                           aria-hidden="true">
@@ -111,16 +111,16 @@
 
                         <h3>Meine Einkaufslisten</h3>
 
-                        <p>In Vorbereitung</p>
+                        <p>Einkaufslisten erstellen und anzeigen</p>
 
                     </div>
 
-                </div>
+                </a>
 
 
                 <!-- Haushaltsverwaltung -->
 
-                <div class="home-function">
+                <a class="home-function home-function-active" href="{{ url_for('haushalte.uebersicht') }}">
 
                     <span class="home-function-icon"
                           aria-hidden="true">
@@ -131,16 +131,16 @@
 
                         <h3>Mein Haushalt</h3>
 
-                        <p>In Vorbereitung</p>
+                        <p>Haushalte einrichten und ausw&auml;hlen</p>
 
                     </div>
 
-                </div>
+                </a>
 
 
                 <!-- Artikelverwaltung -->
 
-                <div class="home-function">
+                <a class="home-function home-function-active" href="{{ url_for('stammdaten.uebersicht') }}">
 
                     <span class="home-function-icon"
                           aria-hidden="true">
@@ -151,11 +151,11 @@
 
                         <h3>Artikelverwaltung</h3>
 
-                        <p>In Vorbereitung</p>
+                        <p>Artikel und Kategorien verwalten</p>
 
                     </div>
 
-                </div>
+                </a>
 
 
                 <!-- Geschäfte und Angebote -->

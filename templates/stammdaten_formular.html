@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% set titel = ('Artikel' if art == 'artikel' else 'Kategorie') ~ (' bearbeiten' if ident else ' erstellen') %}
+{% block title %}{{ titel }}{% endblock %}
+{% block content %}
+<section class="app-section" aria-labelledby="stamm-form-title">
+  <div class="app-section-heading"><h2 id="stamm-form-title">{{ titel }}</h2><p>{{ haushalt.name }}</p></div>
+  <section class="app-panel"><p id="pflichtfelder" class="app-field-hint">* Pflichtfelder. Stammdaten bleiben bei einer Deaktivierung erhalten.</p>
+    {% if fehler %}<div class="message message-error app-form-error" role="alert" id="stamm-fehler">{{ fehler }}</div>{% endif %}
+    <form class="auth-form app-form" method="post" action="{{ url_for('stammdaten.bearbeiten', art=art, ident=ident, haushalt_id=haushalt.haushalt_id) if ident else url_for('stammdaten.neu', art=art, haushalt_id=haushalt.haushalt_id) }}" aria-describedby="pflichtfelder{% if fehler %} stamm-fehler{% endif %}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ daten.version }}">
+      <div class="form-group"><label for="stamm-name">Name *</label><input type="text" id="stamm-name" name="name" required maxlength="{{ 200 if art == 'artikel' else 100 }}" value="{{ daten.name or '' }}"></div>
+      {% if art == 'artikel' %}
+      <div class="form-group"><label for="stamm-kategorie">Kategorie</label><select id="stamm-kategorie" name="kategorie_id"><option value="">Ohne Kategorie</option>{% for k in kategorien %}<option value="{{ k.id }}" {% if daten.kategorie_id == k.id %}selected{% endif %}>{{ k.name }}</option>{% endfor %}</select></div>
+      <div class="form-group"><label for="stamm-marke">Marke</label><input id="stamm-marke" name="marke" maxlength="100" value="{{ daten.marke or '' }}"></div>
+      <div class="form-group"><label for="stamm-barcode">Barcode</label><input id="stamm-barcode" name="barcode" maxlength="50" value="{{ daten.barcode or '' }}"></div>
+      <div class="form-group"><label for="stamm-einheit">Standardeinheit *</label><input id="stamm-einheit" name="standard_einheit" required maxlength="30" value="{{ daten.standard_einheit or '' }}" aria-describedby="einheit-hinweis"><p class="app-field-hint" id="einheit-hinweis">Beispielsweise Stück, kg, Liter oder Flasche.</p></div>
+      {% else %}
+      <div class="form-group"><label for="stamm-symbol">Symbol (optional)</label><input id="stamm-symbol" name="symbol" maxlength="50" value="{{ daten.symbol or '' }}"></div>
+      <div class="form-group"><label for="stamm-sortierung">Sortiernummer *</label><input type="number" id="stamm-sortierung" name="sortierung" required min="0" max="9999" step="1" value="{{ daten.sortierung }}"></div>
+      {% endif %}
+      <div class="form-group"><label for="stamm-beschreibung">Beschreibung</label><textarea id="stamm-beschreibung" name="beschreibung" rows="4" maxlength="{{ 2000 if art == 'artikel' else 255 }}">{{ daten.beschreibung or '' }}</textarea></div>
+      <div class="app-form-actions"><button type="submit" class="home-button home-button-primary">Speichern</button><a class="home-button home-button-secondary" href="{{ url_for('stammdaten.uebersicht', haushalt_id=haushalt.haushalt_id) }}">Abbrechen</a></div>
+    </form>
+  </section>
+</section>
+{% endblock %}

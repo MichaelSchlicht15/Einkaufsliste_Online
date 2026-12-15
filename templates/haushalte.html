@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block title %}Mein Haushalt{% endblock %}
+
+{% block content %}
+
+    <section class="app-section"
+             aria-labelledby="haushalte-title">
+
+        <div class="app-section-heading">
+
+            <div class="auth-symbol app-section-symbol">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="48"
+                     height="48"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true"
+                     focusable="false">
+
+                    <path d="m3 10 9-7 9 7"/>
+                    <path d="M5 9v11h14V9"/>
+                    <path d="M9 20v-7h6v7"/>
+
+                </svg>
+
+            </div>
+
+            <h2 id="haushalte-title">
+                Mein Haushalt
+            </h2>
+
+            <p class="auth-description">
+                Verwalte deine Haushalte und greife auf
+                die gemeinsamen Einkaufslisten zu.
+            </p>
+
+        </div>
+
+        {% if not haushalte %}
+
+            <section class="app-panel household-setup"
+                     aria-labelledby="haushalt-einrichten-title">
+
+                <h3 id="haushalt-einrichten-title">
+                    Haushalt einrichten
+                </h3>
+
+                <p>
+                    Du besitzt noch keinen aktiven Haushalt.
+                    Richte deinen pers&ouml;nlichen Haushalt ein,
+                    um gemeinsame Einkaufslisten zu verwalten.
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('haushalte.einrichten') }}"
+                      class="auth-form app-form"
+                      id="haushalt-einrichten-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="form-group">
+
+                        <label for="haushalt-name">
+                            Haushaltsname *
+                        </label>
+
+                        <input type="text"
+                               id="haushalt-name"
+                               name="name"
+                               value="{{ standardname }}"
+                               maxlength="{{ max_haushaltsname }}"
+                               required
+                               aria-describedby="haushalt-name-hinweis">
+
+                        <p id="haushalt-name-hinweis"
+                           class="app-field-hint">
+
+                            Pflichtfeld. Maximal
+                            {{ max_haushaltsname }} Zeichen.
+
+                        </p>
+
+                    </div>
+
+                    <div class="app-information">
+
+                        <strong>
+                            Administratorrechte
+                        </strong>
+
+                        <p>
+                            Bei der erstmaligen Einrichtung
+                            erh&auml;ltst du automatisch
+                            Administratorrechte f&uuml;r
+                            deinen neuen Haushalt.
+                        </p>
+
+                    </div>
+
+                    <button type="submit"
+                            class="home-button home-button-primary">
+
+                        Haushalt einrichten
+
+                    </button>
+
+                </form>
+
+            </section>
+
+        {% else %}
+
+            <div class="app-section-summary">
+
+                <p>
+
+                    {% if haushalte|length == 1 %}
+
+                        Du besitzt eine aktive
+                        Haushaltsmitgliedschaft.
+
+                    {% else %}
+
+                        Du besitzt {{ haushalte|length }}
+                        aktive Haushaltsmitgliedschaften.
+
+                    {% endif %}
+
+                </p>
+
+                <p>
+                    W&auml;hle den Haushalt aus, dessen
+                    Einkaufslisten du &ouml;ffnen m&ouml;chtest.
+                </p>
+
+            </div>
+
+            <div class="household-grid">
+
+                {% for h in haushalte %}
+
+                    <article class="app-panel household-card"
+                             aria-labelledby="haushalt-{{ h.haushalt_id }}">
+
+                        <div class="household-card-heading">
+
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="32"
+                                 height="32"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true"
+                                 focusable="false"
+                                 class="household-icon">
+
+                                <path d="m3 10 9-7 9 7"/>
+                                <path d="M5 9v11h14V9"/>
+                                <path d="M9 20v-7h6v7"/>
+
+                            </svg>
+
+                            <h3 id="haushalt-{{ h.haushalt_id }}">
+                                {{ h.name }}
+                            </h3>
+
+                        </div>
+
+                        <p class="app-status app-status-active">
+                            Aktive Mitgliedschaft
+                        </p>
+
+                        <dl class="app-detail-list">
+
+                            <div>
+
+                                <dt>Deine Rolle</dt>
+
+                                <dd>
+
+                                    {% if h.rolle == "administrator" %}
+
+                                        <span class="household-role household-role-admin">
+                                            Administrator
+                                        </span>
+
+                                    {% elif h.rolle == "mitglied" %}
+
+                                        <span class="household-role household-role-member">
+                                            Mitglied
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="household-role">
+                                            Unbekannt
+                                        </span>
+
+                                    {% endif %}
+
+                                </dd>
+
+                            </div>
+
+                        </dl>
+
+                        <a href="{{ url_for(
+                            'einkaufslisten.uebersicht',
+                            haushalt_id=h.haushalt_id
+                        ) }}"
+                           class="home-button home-button-primary"
+                           aria-label="Einkaufslisten von {{ h.name }} &ouml;ffnen">
+
+                            Einkaufslisten &ouml;ffnen
+
+                        </a>
+                        <a class="home-button home-button-secondary" href="{{ url_for('haushalte.mitglieder', haushalt_id=h.haushalt_id) }}">Mitgliederverwaltung</a>
+                        <a class="home-button home-button-secondary" href="{{ url_for('stammdaten.uebersicht', haushalt_id=h.haushalt_id) }}" aria-label="Artikel und Kategorien von {{ h.name }} öffnen">Artikel und Kategorien</a>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="app-information">
+
+                <h3>Gemeinsame Einkaufslisten</h3>
+
+                <p>
+                    Aktive Mitglieder eines Haushalts
+                    k&ouml;nnen dessen Einkaufslisten
+                    erstellen und anzeigen.
+                </p>
+
+                <p>
+                    Administratoren k&ouml;nnen Haushaltsmitglieder verwalten.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+{% endblock %}

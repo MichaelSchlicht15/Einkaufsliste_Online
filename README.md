@@ -1196,3 +1196,141 @@ Zusatzkosten dieser Entwicklungsphase:
 0,00 EUR
 
 Ende des offiziellen Abschlussvermerks.
+
+## 20. Phase 6.5.4 – Einkaufslisten erstellen und anzeigen
+
+> Abschlussfassung, Stand 15.12.2026; offizielle Abschlussfreigabe der Phase nach lokaler Dokumentationsprüfung ausstehend.
+
+### 20.1 Funktionsumfang
+
+Nach Anmeldung im Benutzerbereich kann ein Haushalt eingerichtet werden. Berechtigte Haushaltsmitglieder können die gemeinsamen Einkaufslisten anzeigen und neue Listen anlegen. Die Übersicht bietet die Filter Alle, Offen, Abgeschlossen und Archiviert. Die Detailansicht zeigt die gespeicherten Listeninformationen, einschließlich einer optionalen mehrzeiligen Notiz. Die nachträgliche Bearbeitung, Löschung, Statusänderung und Artikelverwaltung sind noch nicht Bestandteil dieses Abschnitts.
+
+### 20.2 Bedienung
+
+1. Anmelden und Benutzerbereich öffnen.
+2. Haushalte beziehungsweise Einkaufslisten auswählen. Beim ersten Zugriff ohne Haushalt einen Haushaltsnamen eingeben und speichern.
+3. In der Haushaltsübersicht den berechtigten Haushalt auswählen.
+4. Neue Einkaufsliste öffnen. Listenname (Pflichtfeld, höchstens 150 Zeichen), optionales Einkaufsdatum und optionale Notiz (höchstens 2.000 Zeichen) eingeben.
+5. Speichern. Nach erfolgreicher Anlage wird die Detailansicht geöffnet; der Anfangsstatus ist Offen.
+6. Zur Listenübersicht zurückkehren oder einen Statusfilter wählen. Bei Abbrechen ohne Speicherung wird keine Liste erzeugt.
+7. Zum Beenden über Abmelden die Sitzung verlassen.
+
+Die Oberfläche verwendet ein responsives Kartenlayout: bis 759 CSS-Pixel einspaltig, 760 bis 1.099 zweispaltig und ab 1.100 dreispaltig. Navigation, Statusfilter, Formulare und Detailansicht sind per Tastatur bedienbar; die gemeldeten praktischen Prüfungen umfassen Browserzoom bis 200 %.
+
+### 20.3 Technische Struktur
+
+| Pfad | Funktion |
+|---|---|
+| `services/haushalt_service.py` | Haushalts- und Zugriffslogik |
+| `services/einkaufslisten_service.py` | Listenlogik, Validierung und Speicherung |
+| `routes/haushalte.py` | Haushaltsübersicht und Einrichtung |
+| `routes/einkaufslisten.py` | Listenübersicht, Filter, Formular und Detailansicht |
+| `templates/base.html` | Navigation, gemeinsames Layout und Meldungen |
+| `templates/haushalte.html` | Haushaltsübersicht |
+| `templates/einkaufslisten.html` | Listenkarten und Statusfilter |
+| `templates/einkaufsliste_formular.html` | Anlageformular |
+| `templates/einkaufsliste_detail.html` | Detailansicht |
+| `templates/benutzerbereich.html` | Funktionsnavigation |
+| `static/css/style.css` | Responsive Darstellung und Fokusgestaltung |
+
+### 20.4 Sicherheit und Tests
+
+Die fachlichen Routen sind durch Anmeldung und Haushaltsberechtigungen geschützt. Eingaben werden serverseitig validiert. CSRF-Schutz und Sitzungsverwaltung werden weiterhin verwendet. Das Inaktivitätslimit beträgt 30 Minuten, die maximale Sitzungsdauer 12 Stunden. Lokales HTTP ist ausschließlich für die isolierte Entwicklungsumgebung bestimmt; produktiver HTTPS-Betrieb mit Secure-Cookies ist gesondert zu prüfen.
+
+Schritt 7: 61/61 Testfälle der fünf Einzelpakete, 3.074 technische Kontrollen einschließlich übergeordneter Gesamttestkontrollen; 77/77 Testfälle und 3.024 Einzelkontrollen in der separaten Wiederholung. Schritt 8: 103/103 praktisch bestandene Prüfungen laut Benutzerprotokollen, 207 technische Starterkontrollen. Schritt 9A: 151 Kontrollen bestanden. Die Originaldatenbank blieb laut vorliegenden Protokollen unverändert.
+
+Die ursprüngliche Differenz von fünf statt sechs Testlisten wurde durch eine gezielte Browserwiederholung und den automatisierten HTTP-Ergänzungstest 8W2 geklärt. 8W2: 298 Kontrollen bestanden, sechs Listen (A: 1, B: 5), korrekte Anlage durch A und C, vier unveränderte Referenzlisten. Der frühere Abbruch einer zusätzlichen Detailkontrolle in 8W bleibt im Testabschlussbericht dokumentiert. Keine Produktivfreigabe. Physische Mobilgeräte, weitere Browser, vollständige Barrierefreiheit und produktive Sicherheitsprüfungen sind nicht abschließend nachgewiesen.
+
+### 20.5 Nächster Entwicklungsabschnitt
+
+Nach Dokumentationsfreigabe folgt Phase 6.5.5 – Einkaufslisten bearbeiten und löschen. Die GitHub-Sicherung der Phase 6.5 ist für 6.5.13 vorgesehen.
+
+
+## 21. Einkaufslisten bearbeiten und löschen (Phase 6.5.5)
+
+Nach der Anmeldung im eigenen Haushalt die Einkaufslistenübersicht und die gewünschte Liste öffnen. Die Detailansicht zeigt die für die Rolle und den aktuellen Status erlaubten Aktionen.
+
+| Aktion | Bedienung |
+|---|---|
+| Bearbeiten | Bei offener Liste Name, Datum oder Notiz ändern und speichern. |
+| Abschließen | Offene Liste ohne unerledigte Positionen abschließen. |
+| Archivieren | Abgeschlossene Liste archivieren; historische Daten bleiben erhalten. |
+| Löschen | Als Administrator eine offene, leere Liste ohne Abschlusszeitpunkt öffnen, Löschen wählen und ausdrücklich bestätigen. |
+
+Mitglieder können offene Listen gemeinsam bearbeiten, abschließen und abgeschlossene Listen archivieren, aber nicht endgültig löschen. Listen mit Positionen sind vor endgültiger Löschung geschützt. Abgeschlossene und archivierte Listen können derzeit weder wiedereröffnet noch bearbeitet oder gelöscht werden. Bei einem Konflikt durch zwischenzeitliche Änderung die Liste erneut öffnen und den aktuellen Stand prüfen.
+
+Neue Verwaltungsrouten unter `/einkaufslisten/<id>/verwalten/<aktion>` verwenden den bestehenden Login- und CSRF-Schutz; jede Änderung wird per POST und mit erneuter serverseitiger Haushalts-, Status- und Versionsprüfung ausgeführt. Die bisherigen Wege zur Anlage, Übersicht und Filterung bleiben erhalten. Es ist keine Datenbankmigration und keine zusätzliche Installation erforderlich.
+
+Die technische Umsetzung und die drei praktischen Bedienungsaufgaben wurden am 15.12.2026 erfolgreich geprüft (392 + 205 technische Kontrollen). Phase 6.5.4 ist offiziell freigegeben; Abschlussfreigabe 6.5.5 steht aus. Details siehe [Testabschlussbericht 6.5.5](TESTABSCHLUSSBERICHT_6.5.5.md). Noch keine Produktivfreigabe. Die GitHub-Sicherung erfolgt in Phase 6.5.13.
+
+
+## 22. Artikel und Kategorien (Phase 6.5.6)
+
+Nach Anmeldung im eigenen Haushalt die Artikel- und Kategorienverwaltung öffnen. Neue Kategorien können mit Name, optionalem Symbol und Beschreibung sowie Sortierung angelegt werden. Artikel erhalten Name, optionale Kategorie, Marke, Barcode, Standardeinheit und Beschreibung. Suche und Kategorien-/Aktivitätsfilter helfen beim Auffinden vorhandener Artikel. Doppelte Stammdaten werden abgewiesen.
+
+Aktive Haushaltsmitglieder dürfen erstellen und bearbeiten. Nur Administratoren dürfen deaktivieren oder reaktivieren. Vor Deaktivierung einer Kategorie deren aktive Artikel umsortieren oder deaktivieren. Vor Reaktivierung eines Artikels gegebenenfalls seine Kategorie reaktivieren. Deaktivierte Stammdaten bleiben gespeichert und in historischen Listen sichtbar. Die angezeigte Bezeichnung wird aus dem aktuellen Artikelstamm gelesen.
+
+In einer offenen Einkaufsliste „Artikel hinzufügen“ wählen, einen verfügbaren Artikel auswählen und speichern. Die Position startet mit Menge 1, gekaufter Menge 0, Standardeinheit und Status offen. Keine doppelte Artikelposition; inaktive Artikel sind nicht auswählbar. Mengenbearbeitung folgt in 6.5.7. Bei veraltetem Formular Seite neu laden.
+
+Phase 6.5.5 ist offiziell freigegeben. Phase 6.5.6: 549 Entwicklungs- und 311 Simulationskontrollen erfolgreich, 3/3 Bedienungsaufgaben automatisiert. Keine manuelle/visuelle Browserprüfung durchgeführt; diese bleibt offen. Details siehe [Testabschlussbericht 6.5.6](TESTABSCHLUSSBERICHT_6.5.6.md). Keine Migration, keine Zusatzkosten, noch keine Produktivfreigabe. Offizielle Abschlussfreigabe 6.5.6 ausstehend. GitHub-Sicherung in 6.5.13.
+
+
+## 23. Mengen und Einheiten (Phase 6.5.7)
+
+In einer offenen Einkaufsliste einen Artikel auswählen und die geplante Menge sowie optional eine individuelle Einheit angeben. Ohne individuelle Einheit wird die Standardeinheit übernommen. Positive Mengen von 0,001 bis 999.999.999,999 mit bis zu drei Nachkommastellen sind zulässig; Komma und Punkt werden akzeptiert. Individuelle Einheiten dürfen maximal 30 Zeichen enthalten. Die Plus-/Minus-Bedienhilfe ergänzt die direkte Mengeneingabe. Es erfolgt keine automatische Einheitenumrechnung.
+
+Über die Positionsbearbeitung können aktive Haushaltsmitglieder Menge und Einheit einer ungeschützten offenen Position ändern. Die Artikelstammdaten bleiben dabei unverändert. Eine ungeschützte offene Position kann nach ausdrücklicher Bestätigung entfernt werden. Abgeschlossene/archivierte Listen, nicht offene Positionen und Positionen mit Kaufdaten oder Kaufzuordnungen sind geschützt. Bei veraltetem Formular Seite neu laden.
+
+Phase 6.5.6 ist offiziell freigegeben. Phase 6.5.7: 650 Entwicklungs- und 316 Simulationskontrollen erfolgreich, 3/3 Bedienungsaufgaben automatisiert. Keine manuelle/visuelle Browserprüfung; diese bleibt für 6.5.10 offen. Die falsche Phasennummer in der Simulationsüberschrift ist ein dokumentierter Anzeigefehler. Details im [Testabschlussbericht 6.5.7](TESTABSCHLUSSBERICHT_6.5.7.md). Keine Migration, keine Zusatzkosten, noch keine Produktivfreigabe. Offizielle Abschlussfreigabe 6.5.7 ausstehend. GitHub-Sicherung in 6.5.13.
+
+
+## 24. Einkaufsstatus und Geschäftsauswahl (Phase 6.5.8)
+
+In der Detailansicht einer offenen Einkaufsliste „Einkaufsstatus / Geschäft“ auswählen. Die gekaufte Gesamtmenge eingeben (keine zusätzliche Menge): 0 = offen, weniger als geplant = teilweise, mindestens geplant = erledigt. Mehrkauf wird gespeichert; Restmenge ist mindestens 0. „Abhaken“ setzt die gekaufte Menge auf die geplante Menge. Stornieren ist nur ohne gekaufte Menge möglich; Speichern mit 0 öffnet eine manuell stornierte Position wieder. Verknüpfte Kaufdaten und geschlossene Listen werden nicht geändert.
+
+Geplantes Geschäft aus dem Haushalt auswählen oder die Zuordnung entfernen. Administratoren können ein Geschäft per Name anlegen; dafür „Nicht festgelegt“ auswählen und den neuen Namen eingeben. Keine Adress-/Standortverwaltung vor Phase 6.6, keine Erfassung des tatsächlichen Einkaufsorts durch diese Auswahl.
+
+Der Fortschritt zählt erledigte und stornierte Positionen als bearbeitet, zeigt beide Zahlen getrennt und verwendet alle Positionen unabhängig vom Filter. Abschluss bleibt gesperrt, solange offene oder teilweise erledigte Positionen vorliegen. Bei veralteten Formularen neu laden. Mengen und Einheiten der Artikelstammdaten bleiben unverändert.
+
+Phase 6.5.7 offiziell freigegeben. Die isolierte Anwendungsausführung bestätigte 319 Regressionskontrollen und 150 Kontrollen der automatisierten Bedienungssimulation (3/3 Abläufe). Gezählt werden technische Einzelkontrollen, nicht unabhängige Testfälle. Die Wiederholungsprüfungen der Vorphasen bleiben getrennt von neuen Funktionsprüfungen. Die Gesamtzahl einschließlich Vor-, Übernahme- und Dokumentationsprüfungen steht im JSON-Prüfbericht. Die visuelle Browserprüfung und JavaScript-Bedienprüfung bleiben für Phase 6.5.10 offen. Keine Produktivfreigabe. Kein Git-Commit/Push; Sicherung in Phase 6.5.13. Zusatzkosten 0,00 EUR. Offizielle Abschlussfreigabe der Phase 6.5.8 ausstehend. Details im [Testabschlussbericht 6.5.8](TESTABSCHLUSSBERICHT_6.5.8.md).
+
+
+## 25. Mitgliederverwaltung (Phase 6.5.9)
+
+Im Haushalt Mitgliederverwaltung öffnen. Aktive Mitglieder sehen Namen und Rollen, nur Administratoren sehen E-Mail-Adressen und inaktive Mitgliedschaften. Hinzufügen per registrierter aktiver E-Mail-Adresse nach Einverständnis, ohne automatischen Versand oder Einladungstoken; neue Mitgliedschaft immer als Mitglied. Keine Selbständerung. Reaktivierung ausschließlich als Mitglied, keine automatische Wiederherstellung von Adminrechten. Änderungen atomar mit BEGIN IMMEDIATE, erneuter Adminprüfung und Schutz des letzten aktiven Administrators. Zustandsvergleich schützt vor abweichenden Formularzuständen, nicht vor zwischenzeitlicher Änderung mit Rückkehr zum gleichen Zustand. Keine Löschung historischer Mitgliedschaften oder Kaufdaten. Keine Migration. Visuelle Prüfung in 6.5.10; GitHub-Sicherung in 6.5.13.
+
+Phase 6.5.8 offiziell freigegeben. Anforderungen und Design 6.5.9 freigegeben. 469 Regressionskontrollen und 94 neue technische Simulationskontrollen bestanden (3/3 Abläufe: Hinzufügen, Rollenänderung, Entzug/Reaktivierung). Keine manuellen oder visuellen Browserprüfungen. Keine Produktivfreigabe. Kein Git-Commit/Push. 0,00 EUR. Offizielle Abschlussfreigabe 6.5.9 ausstehend.
+
+
+## 26. UI-Optimierung (Phase 6.5.10)
+
+CSS-Ergänzung für responsive Formulare, Touch-Flächen, Fokus, Platzhalter, Fortschritt, reduzierte Bewegung und Systemkontrast. Alle HTML- und JavaScript-Dateien unverändert. Keine Änderung der Geschäftslogik oder Datenbank. Keine vollständige Barrierefreiheits- oder Performance-Zertifizierung.
+
+Phase 6.5.9 offiziell freigegeben. Anforderungen 6.5.10 freigegeben. 563 HTTP-Regressionskontrollen bestanden. Drei bisherige Bedienungsabläufe erneut simuliert. Visuelle Browserprüfung und offizielle Abschlussfreigabe ausstehend. Keine Produktivfreigabe. Kein Git-Commit/Push. 0,00 EUR.
+
+
+### Phase 6.5.10 – Visueller Abschluss (15.12.2026)
+
+959 automatisierte Kontrollen bestanden. Neun visuelle Pruefbereiche anhand von Screenshots und Nutzerbestaetigung abgeschlossen: Startseite Desktop/mobil, Anmeldung, Registrierung, Benutzerbereich, Haushalt/Mitglieder, Listen/Artikel, Tablet und Tastatur. Ein Artikel abgehakt (20 Prozent), Milchmenge von 2 auf 4 Liter gespeichert, Fokus sichtbar. Zwei veraltete Hinweisbereiche korrigiert (Startseite und Haushalt). Testserver beendet, Port 5001 nicht erreichbar, keine UI-Testordner im temporaeren Verzeichnis, Originaldatenbank SHA-256 unveraendert, Integritaet und Fremdschluessel OK, Fachtabellen leer. Keine vollstaendige Barrierefreiheits- oder Produktivfreigabe. Offizielle Abschlussfreigabe ausstehend. Zusatzkosten 0,00 EUR.
+
+
+## 27. Funktions- und Sicherheitstests (Phase 6.5.11)
+
+Isolierte Flask-HTTP-Prüfungen mit echten Anmeldungen und CSRF, Rollen und Haushaltsgrenzen, Mengen und Einkaufsstatus, veralteten Formularversionen, Kaufreferenzen, Integrität und Fremdschlüsseln. Zusätzliche Prüfung von Sitzungsablauf, Logout und Cache. Keine neue visuelle Prüfung, kein vollständiger Penetrationstest, keine echte parallele Lastprüfung, keine HTTPS- oder Barrierefreiheitszertifizierung.
+
+Phase 6.5.10 offiziell freigegeben. Anforderungen 6.5.11 freigegeben. 469 Regressionskontrollen, 94 Kontrollen der Mitgliedersimulation und 31 zusätzliche Sitzungskontrollen bestanden. Drei zusammenhängende Bedienungsabläufe erneut ausgeführt. Keine Programmänderung, keine Produktivfreigabe. Kein Git-Commit/Push. 0,00 EUR. Offizielle Abschlussfreigabe ausstehend.
+
+
+## Phase 6.5 – Abschlussbewertung (15.12.2026)
+
+Phase 6.5.11 offiziell freigegeben. Phase 6.5.12 und 6.5.13 zur Durchführung einschließlich GitHub-Push freigegeben.
+
+Die Einkaufslistenverwaltung umfasst Haushalte und Rollen, Listen, Artikel und Kategorien, Mengen und Einheiten, Einkaufsstatus und geplante Geschäfte. Die vollständige Geschäfts- und Standortverwaltung folgt in 6.6.
+
+Letzter Testlauf 6.5.11: 994 Kontrollen (469 Regression, 94 Bedienungssimulation, 31 Sitzungskontrollen, 400 Vorbereitung/Übernahme/Dokumentation), 3/3 simulierte Aufgaben. Phase 6.5.10: 959 automatisierte Kontrollen, 9/9 visuelle Prüfbereiche, zwei Hinweisbereiche korrigiert, Testumgebung bereinigt. Wiederholte Kontrollen sind keine unabhängigen Testfälle. Beim Abschluss wurden zehn Markdown-Zeilen in fünf früheren Testberichten von doppelten Leerzeichen auf explizite Markdown-Zeilenumbrüche umgestellt; keine Programmänderung.
+
+Originaldatenbank: 13 Tabellen, keine Fachdaten, Revision f7c4eff41ea3, Integrität und Fremdschlüssel geprüft. Die Datenbank ist nicht Bestandteil der Git-Sicherung.
+
+Einschränkungen: keine Produktivfreigabe, kein vollständiger Penetrationstest, keine parallele Lastprüfung, keine vollständige Barrierefreiheits- oder Datenschutzprüfung, keine physische Mobilgeräteprüfung oder produktive HTTPS-Prüfung. Geheimnisprüfung nur anhand ausgewählter Muster im aktuellen Dateibestand, keine vollständige Historienprüfung.
+
+GitHub-Sicherung vorgesehen; tatsächlicher Commit und Remote-Abgleich werden im externen Abschlussprotokoll nachgewiesen. Offizielle Gesamtabschlussfreigabe durch den Nutzer nach Ergebnisprüfung ausstehend. Zusatzkosten: 0,00 EUR.

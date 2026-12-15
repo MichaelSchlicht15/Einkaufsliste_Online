@@ -1380,3 +1380,179 @@ Zusatzkosten dieser Entwicklungsphase:
 0,00 EUR
 
 Ende des offiziellen Abschlussvermerks.
+
+## 23. Phase 6.5.4 – Einkaufslisten erstellen und anzeigen
+
+> Abschlussfassung, Stand 15.12.2026. Offizielle Abschlussfreigabe 9D nach lokaler Dokumentationsprüfung ausstehend.
+
+### 23.1 Entwicklungsstand
+
+Haushaltsanlage und Rollenprüfung, Listenanlage, Übersicht mit vier Filteroptionen, Detailansicht und responsive Navigation wurden umgesetzt. Die bisherigen Schritte 1–6 sind freigegeben. Schritt 7 wurde am 15.12.2026 mit 3.074 technischen Kontrollen sowie dem Gesamttest (77/77 Wiederholungstestfälle, 3.024 Einzelkontrollen) freigegeben. Schritt 8 wurde am selben Tag mit 103/103 vom Projektverantwortlichen gemeldeten praktischen Prüfungen freigegeben. Schritt 9A ist mit 151 Kontrollen und Exit-Code 0 abgeschlossen.
+
+| Arbeitsschritt | Stand |
+|---|---|
+| 1–8 | Freigegeben; ergänzender Nachweis 8W2 bestanden |
+| 9A | Bestandsaufnahme abgeschlossen |
+| 9B | Testabschlussbericht zur lokalen Übernahme fertig |
+| 9C | Dokumentationsergänzungen zur lokalen Übernahme fertig |
+| 9D | Dokumentationsprüfung und Abschlussfreigabe ausstehend |
+
+Freigabefortschritt: 8 von 9 Schritten (88,9 %). Phase 6.5: 3 von 13 Abschnitten abgeschlossen (23,1 %). Keine Produktivfreigabe.
+
+### 23.2 Implementierung und Schutzmaßnahmen
+
+Neue Haushalts- und Listenservices, zwei Flask-Blueprints, fünf neue beziehungsweise neu gestaltete fachliche Templates einschließlich des gemeinsamen Layouts, Anbindung an den Benutzerbereich und Erweiterung des CSS. Haushalte und Listen sind benutzer- und mitgliedschaftsbezogen zugriffsgeschützt. Neue Listen beginnen offen; der Name ist erforderlich (150 Zeichen), das Einkaufsdatum optional, die Notiz optional (2.000 Zeichen). Die Haushaltsanlage erfolgt zusammen mit der Administratorzuordnung in einer Transaktion. Eingaben werden serverseitig validiert. Bestehende CSRF-, Sitzungs- und Cache-Schutzmechanismen bleiben aktiv. Die Oberfläche verwendet Karten statt der ursprünglich vorgesehenen Desktop-Tabelle; diese Abweichung ist dokumentiert.
+
+### 23.3 Qualitätskennzahlen
+
+| Kennzahl | Stand |
+|---|---:|
+| Kumulative erfolgreiche Projektprüfungen einschließlich gemeldeter Browserprüfungen | 568 |
+| Technische Kontrollen Phase 6.5 inklusive 207 Starterkontrollen | 7.102 |
+| Service-, Integrations- und Regressionstests | 183/183 |
+| Praktische Browserprüfungen laut Benutzerprotokollen | 103/103 |
+| Separate Wiederholungskontrollen 7A/7F | 3.592 |
+| Ergänzungskontrollen 8W2 | 298 |
+| Wiederholungs- und Ergänzungskontrollen gesamt | 3.890 |
+| Dokumentations-, Freigabe- und Git-Kontrollen einschließlich 151 Kontrollen 9A | 1.240 |
+| Separate Bereinigungskontrollen | 119 |
+| Zusatzkosten laut Protokollen | 0,00 EUR |
+
+### 23.4 Bestandsaufnahme und Abweichung
+
+35 Projektdateien, 13 Quellcode-/CSS-/JS-Prüfsummen und drei bestehende Dokumentationsprüfsummen erfolgreich geprüft. Originaldatenbank unverändert, Integrität OK, 13 Tabellen, keine fachlichen Datensätze, ein Alembic-Versionsdatensatz, keine Fremdschlüsselverletzungen. Acht archivierte Prüfberichte vorhanden und erfolgreich abgeglichen. Lokaler Branch main, erwartete HEAD- und origin/main-Referenzen, Staging leer; kein neuer GitHub-Push.
+
+Der erste Browserabschluss wies fünf statt sechs Listen aus. Der gezielte Wiederholungslauf 8W bestätigte sechs Listen, brach jedoch bei der Detailprüfung des Haushalts A ab. Der automatische Ergänzungstest 8W2 schloss die Nachweisabweichung mit 298 bestandenen Kontrollen und Exit-Code 0: Haushalt A eine Liste, Haushalt B fünf Listen, zwei korrekte neue Listen von A und C, vier unveränderte Referenzlisten. Originaldateien und Originaldatenbank unverändert, Testumgebung entfernt. Der frühere Abbruch bleibt dokumentiert. Keine rückwirkende Bestätigung aller Browseraktionen und keine Produktivfreigabe. Die 298 Kontrollen werden separat gezählt; keine zusätzlichen unabhängigen Browserprüfungen.
+
+### 23.5 Weitere Aufgaben
+
+Abschlussdokumentation prüfen und final freigeben, anschließend Phase 6.5.5 – Einkaufslisten bearbeiten und löschen. Physische mobile Geräte, browserübergreifende Prüfungen, vollständige Barrierefreiheit, produktive HTTPS-Sicherheit, Last-/Parallelzugriffstests und Penetrationstest bleiben weiterführende Aufgaben. GitHub-Sicherung des gesamten Abschnitts 6.5 planmäßig in 6.5.13. Detaillierte Nachweise und Einschränkungen siehe TESTABSCHLUSSBERICHT_6.5.4.md (Abschlussfassung zur Prüfung).
+
+
+## 24. Phase 6.5.5 – Einkaufslisten bearbeiten und löschen
+
+Stand 15.12.2026. Phase 6.5.4 wurde ausdrücklich durch den Projektverantwortlichen abschließend freigegeben. Phase 6.5.5 ist technisch bestanden; offizielle Abschlussfreigabe steht aus.
+
+### Umsetzung
+
+- Bearbeitung offener Listen durch aktive Haushaltsmitglieder und Administratoren.
+- Abschluss nur bei offenen Listen ohne unerledigte Positionen; Abschlusszeit wird gesetzt.
+- Archivierung abgeschlossener Listen unter Erhalt des Abschlusszeitpunkts.
+- Endgültige Löschung nur durch Administratoren, bei offener leerer Liste ohne Abschlusszeitpunkt und mit expliziter Bestätigung. Listen mit Positionen bleiben geschützt.
+- Transaktionale Zugriffs-/Statusprüfung, Versionsschutz gegen veraltete Formulare, CSRF, strikte Eingabeprüfung und POST/Redirect/GET.
+- Vier Dateien geändert: Einkaufslistenservice, Einkaufslistenrouten, Detailvorlage, CSS. Neue Vorlage `templates/einkaufsliste_verwalten.html`. Keine Migration, keine neuen Abhängigkeiten.
+
+### Prüf- und Freigabestand
+
+| Arbeitspaket | Ergebnis |
+|---|---|
+| Bestandsaufnahme/Design | Abgeschlossen |
+| Entwicklung und automatisierte Prüfungen | 392 Kontrollen bestanden, Exit-Code 0 |
+| Praktische Prüfung | 3/3 Aufgaben bestanden, 205 technische Kontrollen bestanden |
+| Dokumentation | Abschlussbericht erstellt; technische Übernahme separat prüfen |
+| Offizielle Abschlussfreigabe | Ausstehend |
+
+597 technische Kontrollen dieser Phase vor Dokumentation; keine Vermischung mit unabhängigen Testfällen. Die kumulierten technischen Kontrollen der Phase 6.5 betragen damit 7.699 nach bisheriger Zählweise (7.102 + 597), Ergänzungs-/Wiederholungskontrollen 3.890 separat. Bisherige 568 erfolgreiche Projektprüfungen und 103 praktische Browserprüfungen bleiben als historischer Stand der Phase 6.5.4 erhalten; die drei neuen zusammenhängenden Bedienungsaufgaben werden separat ausgewiesen. Dokumentationskontrollen bis Phase 6.5.4: 1.423; neue Kontrollen separat im Abschlussprotokoll. Zusatzkosten 0,00 EUR.
+
+Originaldatenbank unverändert, keine Fremdschlüsselverletzungen, Testumgebungen entfernt. 37 Projektdateien vor dieser Dokumentation; zwei Dokumente werden ergänzt und ein neuer Bericht angelegt. Prüfdetails und lokale Nachweise: [TESTABSCHLUSSBERICHT_6.5.5.md](TESTABSCHLUSSBERICHT_6.5.5.md).
+
+Keine Produktivfreigabe. HTTPS, weitere Browser, physische Mobilgeräte und vollständige Barrierefreiheit bleiben offene Prüfbereiche. Kein Commit oder Push; GitHub-Sicherung in 6.5.13. Nach offizieller Freigabe folgt 6.5.6 – Artikel und Kategorien.
+
+
+## 25. Phase 6.5.6 – Artikel und Kategorien
+
+Stand 15.12.2026. Phase 6.5.5 offiziell freigegeben. Anforderungen und Design 6.5.6 freigegeben; Entwicklung und automatisierte Bedienungssimulation erfolgreich; Abschlussfreigabe ausstehend.
+
+- Haushaltsbezogene Kategorien- und Artikelstammdaten einschließlich Sortierung, Suche, Filterung, Duplikat-/Barcodeprüfung und Versionsschutz.
+- Aktive Mitglieder erstellen und bearbeiten Stammdaten; Administratoren deaktivieren/reaktivieren. Keine endgültige Löschung; Kategorie-/Artikelabhängigkeiten geschützt.
+- Aktive Artikel können offenen Einkaufslisten einmalig hinzugefügt werden (Menge 1, gekauft 0, Standardeinheit, offen). Historische Positionen bleiben erhalten, Bezeichnung weiterhin aus aktuellen Stammdaten.
+- Sieben bestehende Programmdateien geändert, fünf neue; keine Datenbankmigration und keine neuen Abhängigkeiten.
+
+| Arbeitspaket | Ergebnis |
+|---|---|
+| Anforderungen und Design | Freigegeben |
+| Entwicklung und isolierte Tests | 549 Kontrollen bestanden |
+| Automatisierte Bedienungssimulation | 311 Kontrollen, 3/3 Aufgaben bestanden |
+| Dokumentation | Abschlussbericht erstellt; Übernahme separat prüfen |
+| Offizielle Abschlussfreigabe | Ausstehend |
+
+860 technische Kontrollen vor Dokumentation; kumulativ Phase 6.5 damit 8.559 (7.699 + 860). Wiederholungs-/Ergänzungskontrollen 3.890 separat. Bisherige Dokumentations-/Freigabe-/Git-Kontrollen 1.617; neue separat im Abschlussprotokoll. Keine Umrechnung in unabhängige Testfälle. Drei simulierte Aufgaben, keine neuen manuellen oder visuellen Browserprüfungen. Zusatzkosten 0,00 EUR.
+
+43 Projektdateien vor Dokumentationsübernahme; Originaldatenbank unverändert, isolierte Testdaten entfernt. Details: [TESTABSCHLUSSBERICHT_6.5.6.md](TESTABSCHLUSSBERICHT_6.5.6.md). Die optische Darstellung und Bedienbarkeit im realen Browser sind nicht nachgewiesen und bleiben für die übergreifende UI-/Qualitätsprüfung offen. Keine Produktivfreigabe; kein Commit/Push. GitHub-Sicherung in 6.5.13. Nach Freigabe folgt 6.5.7 – Mengen und Einheiten.
+
+
+## 26. Phase 6.5.7 – Mengen und Einheiten
+
+Stand 15.12.2026. Phase 6.5.6 offiziell freigegeben; Anforderungen und Design 6.5.7 freigegeben. Entwicklung und automatisierte Bedienungssimulation bestanden, offizielle Abschlussfreigabe ausstehend.
+
+- Individuelle geplante Mengen beim Hinzufügen und Bearbeiten offener Einkaufspositionen; Decimal-Validierung von 0,001 bis 999.999.999,999, Dezimalpunkt oder Dezimalkomma, maximal drei Nachkommastellen.
+- Standardeinheit oder individuelle Einheit (maximal 30 Zeichen); Plus-/Minus-Tasten als JavaScript-Bedienhilfe. Keine automatische Einheitenumrechnung und keine Änderung der Artikelstammdaten durch Positionsbearbeitung.
+- Bestätigtes Entfernen ungeschützter offener Positionen; Status-, Haushalts-, Versions- und Kaufdatenschutz innerhalb der Schreibtransaktion. Positionen mit Kaufdaten oder Kaufzuordnung bleiben erhalten.
+- Sechs bestehende Programmdateien geändert, zwei neu. Keine Datenbankmigration oder zusätzliche Abhängigkeit.
+
+| Arbeitspaket | Ergebnis |
+|---|---|
+| Anforderungen und Design | Freigegeben |
+| Entwicklung und isolierte Tests | 650 Kontrollen bestanden |
+| Automatisierte Bedienungssimulation | 316 Kontrollen; 3/3 Aufgaben bestanden |
+| Dokumentation | Übernahme separat prüfen |
+| Offizielle Abschlussfreigabe | Ausstehend |
+
+966 technische Kontrollen vor Dokumentation; kumulativ Phase 6.5: 9.525 (8.559 + 966). Wiederholungs-/Ergänzungskontrollen 3.890 separat. Bisherige Dokumentations-/Freigabe-/Git-Kontrollen 1.839; neue Dokumentationskontrollen separat im Abschlussprotokoll. Keine Umdeutung in unabhängige Testfälle. Zusatzkosten 0,00 EUR.
+
+46 Projektdateien vor Dokumentationsübernahme; Originaldatenbank unverändert, isolierte Testdaten entfernt. Die Überschrift des Simulationsskripts nennt versehentlich 6.5.6; der geprüfte Skripthash, die 657-Berichtsdatei und die Soll-Ist-Prüfungen belegen Phase 6.5.7. Keine manuelle oder visuelle Browserprüfung. Details: [TESTABSCHLUSSBERICHT_6.5.7.md](TESTABSCHLUSSBERICHT_6.5.7.md). Visuelle Prüfungen einschließlich JavaScript-Bedienung bleiben für 6.5.10 offen. Keine Produktivfreigabe; kein Commit/Push. GitHub-Sicherung in 6.5.13. Nach Freigabe folgt 6.5.8 – Einkaufsstatus und Geschäft.
+
+
+## 27. Phase 6.5.8 – Einkaufsstatus und Geschäftsauswahl
+
+Stand 15.12.2026. Offizielle Abschlussfreigabe 6.5.7 und Anforderungen/Design 6.5.8 ausdrücklich erteilt. Programmierung, Regression, automatisierte Bedienungssimulation und Dokumentation wurden zu einem Gesamtpaket zusammengefasst.
+
+- Einkaufsstatus wird aus gekaufter Gesamtmenge bestimmt: 0 offen, positive Teilmenge teilweise, mindestens geplante Menge erledigt. Mehrkauf bleibt erhalten. Manuelle Korrekturen und Wiederöffnung stornierter Positionen nur in offenen Listen ohne Kaufzuordnung. Stornieren nur ohne gekaufte Menge; Abschlussdaten werden bei Korrektur zurückgesetzt.
+- Status, geplantes Geschäft, Restmenge und Fortschritt (erledigt plus storniert / alle Positionen; getrennte Anzahl tatsächlich erledigter Positionen); Statusfilter; Abhaken als POST mit CSRF- und Versionsschutz. Abgeschlossene oder archivierte Listen sowie Kaufzuordnungen sind vor Änderungen geschützt. Keine Änderung der geplanten Menge durch Statusbuchung.
+- Geplantes Geschäft je Position; einfache Neuanlage per Name nur durch Administrator, keine Duplikate im Haushalt. Aktive Haushaltsmitglieder dürfen vorhandene aktive Geschäfte auswählen. Fremde/inaktive Geschäfte können nicht neu zugeordnet werden. Bestehende inaktive Zuordnung bleibt erkennbar. Filial-, Adress- und Standortverwaltung folgt in 6.6; der geplante Ort ist kein Nachweis des tatsächlichen Einkaufsorts.
+- Sechs bestehende Programmdateien geändert, eine neue Vorlage. Keine Migration und keine zusätzlichen Abhängigkeiten. Alle drei Bedienungsabläufe über echte lokale Flask-Routen in isolierter Kopie getestet; Kaufzuordnung als synthetische Testfixture.
+
+Die isolierte Anwendungsausführung bestätigte 319 Regressionskontrollen und 150 Kontrollen der automatisierten Bedienungssimulation (3/3 Abläufe). Gezählt werden technische Einzelkontrollen, nicht unabhängige Testfälle. Die Wiederholungsprüfungen der Vorphasen bleiben getrennt von neuen Funktionsprüfungen. Die Gesamtzahl einschließlich Vor-, Übernahme- und Dokumentationsprüfungen steht im JSON-Prüfbericht. Die visuelle Browserprüfung und JavaScript-Bedienprüfung bleiben für Phase 6.5.10 offen. Keine Produktivfreigabe. Kein Git-Commit/Push; Sicherung in Phase 6.5.13. Zusatzkosten 0,00 EUR. Offizielle Abschlussfreigabe der Phase 6.5.8 ausstehend.
+
+Nachweis: [TESTABSCHLUSSBERICHT_6.5.8.md](TESTABSCHLUSSBERICHT_6.5.8.md). Nach Freigabe folgt Phase 6.5.9 – Benutzerzuordnung und Zugriff.
+
+
+## 28. Phase 6.5.9 – Benutzerzuordnung und Zugriff
+
+Phase 6.5.8 offiziell freigegeben. Anforderungen und Design 6.5.9 freigegeben. 469 Regressionskontrollen und 94 neue technische Simulationskontrollen bestanden (3/3 Abläufe: Hinzufügen, Rollenänderung, Entzug/Reaktivierung). Keine manuellen oder visuellen Browserprüfungen. Keine Produktivfreigabe. Kein Git-Commit/Push. 0,00 EUR. Offizielle Abschlussfreigabe 6.5.9 ausstehend.
+
+Aktive Mitglieder sehen Namen und Rollen, nur Administratoren sehen E-Mail-Adressen und inaktive Mitgliedschaften. Hinzufügen per registrierter aktiver E-Mail-Adresse nach Einverständnis, ohne automatischen Versand oder Einladungstoken; neue Mitgliedschaft immer als Mitglied. Keine Selbständerung. Reaktivierung ausschließlich als Mitglied, keine automatische Wiederherstellung von Adminrechten. Änderungen atomar mit BEGIN IMMEDIATE, erneuter Adminprüfung und Schutz des letzten aktiven Administrators. Zustandsvergleich schützt vor abweichenden Formularzuständen, nicht vor zwischenzeitlicher Änderung mit Rückkehr zum gleichen Zustand. Keine Löschung historischer Mitgliedschaften oder Kaufdaten. Keine Migration. Visuelle Prüfung in 6.5.10; GitHub-Sicherung in 6.5.13.
+
+
+## 29. Phase 6.5.10 – UI-Optimierung
+
+Phase 6.5.9 offiziell freigegeben. Anforderungen 6.5.10 freigegeben. 563 HTTP-Regressionskontrollen bestanden. Drei bisherige Bedienungsabläufe erneut simuliert. Visuelle Browserprüfung und offizielle Abschlussfreigabe ausstehend. Keine Produktivfreigabe. Kein Git-Commit/Push. 0,00 EUR.
+
+CSS-Ergänzung für responsive Formulare, Touch-Flächen, Fokus, Platzhalter, Fortschritt, reduzierte Bewegung und Systemkontrast. Alle HTML- und JavaScript-Dateien unverändert. Keine Änderung der Geschäftslogik oder Datenbank. Keine vollständige Barrierefreiheits- oder Performance-Zertifizierung.
+
+
+### Phase 6.5.10 – Visueller Abschluss (15.12.2026)
+
+959 automatisierte Kontrollen bestanden. Neun visuelle Pruefbereiche anhand von Screenshots und Nutzerbestaetigung abgeschlossen: Startseite Desktop/mobil, Anmeldung, Registrierung, Benutzerbereich, Haushalt/Mitglieder, Listen/Artikel, Tablet und Tastatur. Ein Artikel abgehakt (20 Prozent), Milchmenge von 2 auf 4 Liter gespeichert, Fokus sichtbar. Zwei veraltete Hinweisbereiche korrigiert (Startseite und Haushalt). Testserver beendet, Port 5001 nicht erreichbar, keine UI-Testordner im temporaeren Verzeichnis, Originaldatenbank SHA-256 unveraendert, Integritaet und Fremdschluessel OK, Fachtabellen leer. Keine vollstaendige Barrierefreiheits- oder Produktivfreigabe. Offizielle Abschlussfreigabe ausstehend. Zusatzkosten 0,00 EUR.
+
+
+## 30. Phase 6.5.11 – Funktions- und Sicherheitstests
+
+Phase 6.5.10 offiziell freigegeben. Anforderungen 6.5.11 freigegeben. 469 Regressionskontrollen, 94 Kontrollen der Mitgliedersimulation und 31 zusätzliche Sitzungskontrollen bestanden. Drei zusammenhängende Bedienungsabläufe erneut ausgeführt. Keine Programmänderung, keine Produktivfreigabe. Kein Git-Commit/Push. 0,00 EUR. Offizielle Abschlussfreigabe ausstehend.
+
+Isolierte Flask-HTTP-Prüfungen mit echten Anmeldungen und CSRF, Rollen und Haushaltsgrenzen, Mengen und Einkaufsstatus, veralteten Formularversionen, Kaufreferenzen, Integrität und Fremdschlüsseln. Zusätzliche Prüfung von Sitzungsablauf, Logout und Cache. Keine neue visuelle Prüfung, kein vollständiger Penetrationstest, keine echte parallele Lastprüfung, keine HTTPS- oder Barrierefreiheitszertifizierung.
+
+
+## Phase 6.5 – Abschlussbewertung (15.12.2026)
+
+Phase 6.5.11 offiziell freigegeben. Phase 6.5.12 und 6.5.13 zur Durchführung einschließlich GitHub-Push freigegeben.
+
+Die Einkaufslistenverwaltung umfasst Haushalte und Rollen, Listen, Artikel und Kategorien, Mengen und Einheiten, Einkaufsstatus und geplante Geschäfte. Die vollständige Geschäfts- und Standortverwaltung folgt in 6.6.
+
+Letzter Testlauf 6.5.11: 994 Kontrollen (469 Regression, 94 Bedienungssimulation, 31 Sitzungskontrollen, 400 Vorbereitung/Übernahme/Dokumentation), 3/3 simulierte Aufgaben. Phase 6.5.10: 959 automatisierte Kontrollen, 9/9 visuelle Prüfbereiche, zwei Hinweisbereiche korrigiert, Testumgebung bereinigt. Wiederholte Kontrollen sind keine unabhängigen Testfälle. Beim Abschluss wurden zehn Markdown-Zeilen in fünf früheren Testberichten von doppelten Leerzeichen auf explizite Markdown-Zeilenumbrüche umgestellt; keine Programmänderung.
+
+Originaldatenbank: 13 Tabellen, keine Fachdaten, Revision f7c4eff41ea3, Integrität und Fremdschlüssel geprüft. Die Datenbank ist nicht Bestandteil der Git-Sicherung.
+
+Einschränkungen: keine Produktivfreigabe, kein vollständiger Penetrationstest, keine parallele Lastprüfung, keine vollständige Barrierefreiheits- oder Datenschutzprüfung, keine physische Mobilgeräteprüfung oder produktive HTTPS-Prüfung. Geheimnisprüfung nur anhand ausgewählter Muster im aktuellen Dateibestand, keine vollständige Historienprüfung.
+
+GitHub-Sicherung vorgesehen; tatsächlicher Commit und Remote-Abgleich werden im externen Abschlussprotokoll nachgewiesen. Offizielle Gesamtabschlussfreigabe durch den Nutzer nach Ergebnisprüfung ausstehend. Zusatzkosten: 0,00 EUR.

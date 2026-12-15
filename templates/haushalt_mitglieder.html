@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Mitgliederverwaltung{% endblock %}
+{% block content %}
+<section class="app-section" aria-labelledby="mitglieder-title">
+<h2 id="mitglieder-title">Mitgliederverwaltung – {{ haushalt.name }}</h2>
+{% if haushalt.ist_administrator %}
+<section class="app-panel">
+<h3>Registriertes Mitglied hinzufügen</h3>
+<p>Nur mit Einverständnis der betreffenden Person hinzufügen. Neue Mitglieder erhalten Zugriff auf gemeinsame Haushaltsdaten.</p>
+<form method="post" class="auth-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="aktion" value="hinzufuegen">
+<label for="mitglied-email">Registrierte E-Mail-Adresse</label>
+<input id="mitglied-email" name="email" type="email" maxlength="255" required>
+<button class="home-button home-button-primary" type="submit">Mitglied hinzufügen</button>
+</form>
+</section>
+{% endif %}
+<div class="shopping-list-grid">
+{% for p in personen %}
+<article class="app-panel" id="mitglied-{{ p.id }}">
+<h3>{{ p.name }}</h3>
+<p>{{ 'Administrator' if p.rolle == 'administrator' else 'Mitglied' }} · {{ 'Aktiv' if p.aktiv and p.konto_aktiv else 'Inaktiv' }}{% if p.benutzer_id == uid %} · Eigenes Konto{% endif %}</p>
+{% if p.email %}<p>{{ p.email }}</p>{% endif %}
+{% if haushalt.ist_administrator and p.benutzer_id != uid %}
+{% if p.aktiv and p.konto_aktiv %}
+<form method="post" class="auth-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="aktion" value="rolle">
+<input type="hidden" name="mitglied_id" value="{{ p.id }}">
+<input type="hidden" name="version" value="{{ p.rolle }}:{{ p.aktiv|int }}">
+<label for="rolle-{{ p.id }}">Rolle für {{ p.name }}</label>
+<select id="rolle-{{ p.id }}" name="rolle"><option value="mitglied" {% if p.rolle=='mitglied' %}selected{% endif %}>Mitglied</option><option value="administrator" {% if p.rolle=='administrator' %}selected{% endif %}>Administrator</option></select>
+<button type="submit" class="home-button home-button-secondary">Rolle speichern</button>
+</form>
+{% endif %}
+{% if p.aktiv or p.konto_aktiv %}
+<form method="post" class="auth-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="aktion" value="{{ 'deaktivieren' if p.aktiv else 'reaktivieren' }}">
+<input type="hidden" name="mitglied_id" value="{{ p.id }}">
+<input type="hidden" name="version" value="{{ p.rolle }}:{{ p.aktiv|int }}">
+<button type="submit" class="home-button home-button-secondary">{{ 'Zugriff entziehen' if p.aktiv else 'Als Mitglied reaktivieren' }}</button>
+</form>
+{% endif %}
+{% endif %}
+</article>
+{% endfor %}
+</div>
+<a class="home-button home-button-secondary" href="{{ url_for('haushalte.uebersicht') }}">Zurück zu den Haushalten</a>
+</section>
+{% endblock %}

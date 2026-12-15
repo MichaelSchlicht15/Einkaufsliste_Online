@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+
+{% block title %}{{ liste.name }}{% endblock %}
+
+{% block content %}
+
+    <section class="app-section"
+             aria-labelledby="einkaufsliste-detail-title">
+
+        <div class="app-section-heading">
+
+            <div class="auth-symbol app-section-symbol">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="48"
+                     height="48"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true"
+                     focusable="false">
+
+                    <rect x="8" y="3" width="8" height="4" rx="1"/>
+                    <path d="M16 5h3a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2h3"/>
+                    <path d="m7 11 1 1 2-2"/>
+                    <path d="M12 11h5"/>
+                    <path d="m7 16 1 1 2-2"/>
+                    <path d="M12 16h5"/>
+
+                </svg>
+
+            </div>
+
+            <p class="app-field-hint">
+                Einkaufsliste
+            </p>
+
+            <h2 id="einkaufsliste-detail-title">
+                {{ liste.name }}
+            </h2>
+
+            {% if liste.status == "offen" %}
+
+                <span class="app-status app-status-open">
+                    Offen
+                </span>
+
+            {% elif liste.status == "abgeschlossen" %}
+
+                <span class="app-status app-status-completed">
+                    Abgeschlossen
+                </span>
+
+            {% elif liste.status == "archiviert" %}
+
+                <span class="app-status app-status-archived">
+                    Archiviert
+                </span>
+
+            {% else %}
+
+                <span class="app-status">
+                    Unbekannt
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Ausgewaehlter Haushalt -->
+
+        <section class="app-panel household-context"
+                 aria-labelledby="detail-haushalt-title">
+
+            <p class="app-field-hint">
+                Zugeh&ouml;riger Haushalt
+            </p>
+
+            <h3 id="detail-haushalt-title">
+                {{ haushalt.name }}
+            </h3>
+
+            <p>
+
+                Deine Rolle:
+
+                {% if haushalt.rolle == "administrator" %}
+
+                    <span class="household-role household-role-admin">
+                        Administrator
+                    </span>
+
+                {% elif haushalt.rolle == "mitglied" %}
+
+                    <span class="household-role household-role-member">
+                        Mitglied
+                    </span>
+
+                {% else %}
+
+                    Unbekannt
+
+                {% endif %}
+
+            </p>
+
+        </section>
+
+        <!-- Stammdaten der Einkaufsliste -->
+
+        <section class="app-panel shopping-list-detail"
+                 aria-labelledby="listendaten-title">
+
+            <h3 id="listendaten-title">
+                Daten der Einkaufsliste
+            </h3>
+
+            <dl class="app-detail-list">
+
+                <div>
+
+                    <dt>Geplantes Einkaufsdatum</dt>
+
+                    <dd id="detail-einkaufsdatum">
+
+                        {% if liste.geplant_am %}
+
+                            <time datetime="{{ liste.geplant_am.isoformat() }}">
+                                {{ liste.geplant_am.strftime("%d.%m.%Y") }}
+                            </time>
+
+                        {% else %}
+
+                            Nicht festgelegt
+
+                        {% endif %}
+
+                    </dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Erstellt am (UTC)</dt>
+
+                    <dd id="detail-erstellt">
+
+                        <time datetime="{{ liste.erstellt_am.isoformat() }}">
+                            {{ liste.erstellt_am.strftime("%d.%m.%Y %H:%M") }}
+                        </time>
+
+                    </dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Letzte Aktualisierung (UTC)</dt>
+
+                    <dd id="detail-aktualisiert">
+
+                        <time datetime="{{ liste.aktualisiert_am.isoformat() }}">
+                            {{ liste.aktualisiert_am.strftime("%d.%m.%Y %H:%M") }}
+                        </time>
+
+                    </dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Abgeschlossen am (UTC)</dt>
+
+                    <dd id="detail-abgeschlossen">
+
+                        {% if liste.abgeschlossen_am %}
+
+                            <time datetime="{{ liste.abgeschlossen_am.isoformat() }}">
+                                {{ liste.abgeschlossen_am.strftime("%d.%m.%Y %H:%M") }}
+                            </time>
+
+                        {% elif liste.status == "offen" %}
+
+                            Nicht abgeschlossen
+
+                        {% else %}
+
+                            Nicht hinterlegt
+
+                        {% endif %}
+
+                    </dd>
+
+                </div>
+
+            </dl>
+
+        </section>
+
+        <!-- Vollstaendige Notiz -->
+
+        <section class="app-panel shopping-list-note"
+                 aria-labelledby="detail-notiz-title">
+
+            <h3 id="detail-notiz-title">
+                Notiz
+            </h3>
+
+            {% if liste.notiz %}
+
+                <p id="detail-notiz-text"
+                   class="shopping-list-note-text">{{ liste.notiz }}</p>
+
+            {% else %}
+
+                <p class="app-field-hint"
+                   id="detail-keine-notiz">
+
+                    Keine Notiz hinterlegt.
+
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Phase 6.5.6 - Einkaufspositionen -->
+        <section class="app-panel" aria-labelledby="einkaufspositionen-title">
+            <h3 id="einkaufspositionen-title">Einkaufspositionen (<span id="positionsanzahl">{{ verwaltung.positionen|length }}</span>)</h3>
+            {% if verwaltung.bearbeiten %}
+            <div class="app-action-bar"><a class="home-button home-button-primary" href="{{ url_for('stammdaten.hinzufuegen', liste_id=liste.id, haushalt_id=haushalt.haushalt_id) }}">+ Artikel hinzufügen</a></div>
+            {% endif %}
+            {% set gesamt = verwaltung.positionen|length %}
+            {% set erledigt = verwaltung.positionen|selectattr('status','equalto','erledigt')|list|length %}
+            {% set storniert = verwaltung.positionen|selectattr('status','equalto','storniert')|list|length %}
+            {% set teil = verwaltung.positionen|selectattr('status','equalto','teilweise')|list|length %}
+            {% set fortschritt = ((erledigt+storniert)*100/gesamt)|round(0,'floor')|int if gesamt else 0 %}
+            <div class="einkaufsfortschritt"><p id="fortschritt-text"><strong id="fortschritt-prozent">{{ fortschritt }}</strong> % abgeschlossen · {{ erledigt }} gekauft, {{ storniert }} storniert, {{ teil }} teilweise · {{ gesamt }} gesamt</p>
+              <progress max="100" value="{{ fortschritt }}" aria-labelledby="fortschritt-text"></progress></div>
+            {% set filter = positionsstatus|default('alle') %}
+            <nav class="app-filter-navigation" aria-label="Positionsstatus">
+              {% for wert, label in [('alle','Alle'),('offen','Offen'),('teilweise','Teilweise'),('erledigt','Erledigt'),('storniert','Storniert')] %}
+                <a class="app-filter-link{% if filter == wert %} app-filter-active{% endif %}" {% if filter == wert %}aria-current="page"{% endif %} href="{{ url_for('einkaufslisten.detail', einkaufsliste_id=liste.id, haushalt_id=haushalt.haushalt_id, positionsstatus=wert) }}">{{ label }}</a>
+              {% endfor %}
+            </nav>
+            {% set sichtbar = verwaltung.positionen if filter == 'alle' else verwaltung.positionen|selectattr('status','equalto',filter)|list %}
+            {% if sichtbar %}<div class="shopping-list-grid">
+                {% for p in sichtbar %}<article class="app-panel katalog-karte" id="position-{{ p.id }}">
+                    <h4>{{ p.name }}{% if p.marke %} – {{ p.marke }}{% endif %}</h4>
+                    <p>{{ (('%s' % p.menge_geplant).rstrip('0').rstrip('.') if '.' in ('%s' % p.menge_geplant) else ('%s' % p.menge_geplant))|replace('.', ',') }} {{ p.einheit }}</p>
+                    <p>Status: {{ {'offen':'Offen','teilweise':'Teilweise','erledigt':'Erledigt','storniert':'Storniert'}.get(p.status, 'Unbekannt') }}</p>
+                    <p>Gekauft: {{ p.menge_gekauft|default(0)|string|replace('.', ',') }} {{ p.einheit }} · Rest: {{ ([p.menge_geplant-p.menge_gekauft, 0]|max if p.status != 'storniert' else 0)|string|replace('.', ',') }} {{ p.einheit }}</p>
+                    <p>Geplantes Geschäft: {{ p.geschaeft or 'Nicht festgelegt' }}{% if p.geschaeft and not p.geschaeft_aktiv %} (deaktiviert){% endif %}</p>
+                    {% if verwaltung.bearbeiten and p.status_aenderbar %}
+                      <div class="listenverwaltung-aktionen">
+                        {% if p.status in ('offen','teilweise') %}<form method="post" action="{{ url_for('stammdaten.einkauf', liste_id=liste.id, position_id=p.id, haushalt_id=haushalt.haushalt_id) }}">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ verwaltung.version }}"><button class="home-button home-button-secondary" type="submit" name="aktion" value="abhaken">✓ Abhaken</button></form>{% endif %}
+                        <a class="home-button home-button-secondary" href="{{ url_for('stammdaten.einkauf', liste_id=liste.id, position_id=p.id, haushalt_id=haushalt.haushalt_id) }}">Einkaufsstatus / Geschäft</a>
+                      </div>
+                    {% endif %}
+                    {% if verwaltung.bearbeiten and p.aenderbar %}
+                    <div class="listenverwaltung-aktionen">
+                      <a class="home-button home-button-secondary" href="{{ url_for('stammdaten.position', liste_id=liste.id, position_id=p.id, aktion='bearbeiten', haushalt_id=haushalt.haushalt_id) }}">Menge bearbeiten</a>
+                      <a class="home-button home-button-secondary listenverwaltung-gefahr" href="{{ url_for('stammdaten.position', liste_id=liste.id, position_id=p.id, aktion='entfernen', haushalt_id=haushalt.haushalt_id) }}">Entfernen</a>
+                    </div>
+                    {% endif %}
+                    {% if not p.aktiv %}<p class="app-field-hint">Artikel deaktiviert – Historie bleibt erhalten.</p>{% endif %}
+                </article>{% endfor %}
+            </div>{% else %}<p>{% if filter == 'alle' %}Noch keine Artikel auf dieser Einkaufsliste.{% else %}Keine Positionen mit diesem Status.{% endif %}</p>{% endif %}
+            <p class="app-field-hint">Geplantes Geschäft ist keine Bestätigung des tatsächlichen Einkaufsorts. Positionen mit Kaufzuordnung sind geschützt.</p>
+        </section>
+
+        <!-- Phase 6.5.5 - Listenverwaltung -->
+        <section class="app-panel" aria-labelledby="listenverwaltung-title">
+            <h3 id="listenverwaltung-title">Einkaufsliste verwalten</h3>
+            <div class="listenverwaltung-aktionen">
+                {% if verwaltung.bearbeiten %}
+                    <a class="home-button home-button-secondary" href="{{ url_for('einkaufslisten.verwaltungsformular', einkaufsliste_id=liste.id, haushalt_id=haushalt.haushalt_id, aktion='bearbeiten') }}">Bearbeiten</a>
+                {% endif %}
+                {% for aktion, erlaubt, beschriftung in [('abschliessen', verwaltung.abschliessen, 'Abschließen'), ('archivieren', verwaltung.archivieren, 'Archivieren')] %}
+                    {% if erlaubt %}
+                        <form method="post" action="{{ url_for('einkaufslisten.verwalten', einkaufsliste_id=liste.id, haushalt_id=haushalt.haushalt_id, aktion=aktion) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="version" value="{{ verwaltung.version }}">
+                            <button type="submit" class="home-button home-button-secondary">{{ beschriftung }}</button>
+                        </form>
+                    {% endif %}
+                {% endfor %}
+                {% if verwaltung.loeschen %}
+                    <a class="home-button home-button-secondary listenverwaltung-gefahr" href="{{ url_for('einkaufslisten.verwaltungsformular', einkaufsliste_id=liste.id, haushalt_id=haushalt.haushalt_id, aktion='loeschen') }}">Löschen</a>
+                {% endif %}
+            </div>
+            {% if liste.status == 'archiviert' %}
+                <p class="app-field-hint">Archivierte Listen bleiben als Historie erhalten.</p>
+            {% elif liste.status == 'abgeschlossen' %}
+                <p class="app-field-hint">Abgeschlossene Listen können archiviert, aber nicht bearbeitet oder gelöscht werden.</p>
+            {% else %}
+                {% if not verwaltung.abschliessen %}<p class="app-field-hint">Offene Einkaufspositionen verhindern den Abschluss.</p>{% endif %}
+                {% if not verwaltung.loeschen %}<p class="app-field-hint">Nur Administratoren dürfen leere, offene Listen endgültig löschen.</p>{% endif %}
+            {% endif %}
+        </section>
+
+        <!-- Navigation -->
+
+        <div class="app-action-bar">
+
+            <a href="{{ url_for(
+                'einkaufslisten.uebersicht',
+                haushalt_id=haushalt.haushalt_id
+            ) }}"
+               class="home-button home-button-secondary app-back-link">
+
+                Zur&uuml;ck zu meinen Einkaufslisten
+
+            </a>
+
+        </div>
+
+    </section>
+
+{% endblock %}

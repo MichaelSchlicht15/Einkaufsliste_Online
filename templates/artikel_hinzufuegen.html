@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Artikel hinzufügen{% endblock %}
+{% block content %}
+<section class="app-section" aria-labelledby="auswahl-title">
+  <div class="app-section-heading"><h2 id="auswahl-title">Artikel hinzufügen</h2><p>{{ verwaltung.liste.name }} · {{ haushalt.name }}</p></div>
+  <section class="app-panel">
+    {% if artikel %}<form method="post" class="auth-form app-form" action="{{ url_for('stammdaten.hinzufuegen', liste_id=verwaltung.liste.id, haushalt_id=haushalt.haushalt_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ verwaltung.version }}"><div class="form-group"><label for="artikel-auswahl">Artikel *</label><select name="artikel_id" id="artikel-auswahl" required><option value="">Bitte auswählen</option>{% for a in artikel %}<option value="{{ a.id }}">{{ a.name }}{% if a.marke %} – {{ a.marke }}{% endif %} ({{ a.standard_einheit }})</option>{% endfor %}</select></div><div class="form-group"><label for="positionsmenge">Menge *</label><input id="positionsmenge" name="menge" inputmode="decimal" maxlength="13" value="1" required></div>
+    <div class="form-group"><label for="positionseinheit">Einheit (optional)</label><input id="positionseinheit" name="einheit" list="positions-einheiten" maxlength="30" placeholder="Standardeinheit des Artikels"><datalist id="positions-einheiten">{% for e in einheiten %}<option value="{{ e }}">{% endfor %}</datalist></div>
+    <p class="app-field-hint">Komma oder Punkt, bis zu drei Nachkommastellen. Leere Einheit übernimmt die Standardeinheit.</p><button class="home-button home-button-primary" type="submit">Zur Liste hinzufügen</button></form>
+    {% else %}<p>Keine weiteren aktiven Artikel verfügbar. Lege bei Bedarf einen neuen Artikel an.</p>{% endif %}
+    <div class="app-form-actions"><a class="home-button home-button-secondary" href="{{ url_for('stammdaten.uebersicht', haushalt_id=haushalt.haushalt_id) }}">Artikelverwaltung</a><a class="home-button home-button-secondary" href="{{ url_for('einkaufslisten.detail', einkaufsliste_id=verwaltung.liste.id, haushalt_id=haushalt.haushalt_id) }}">Zurück zur Liste</a></div>
+  </section>
+</section>
+{% endblock %}

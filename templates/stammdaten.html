@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Artikel und Kategorien{% endblock %}
+{% block content %}
+<section class="app-section" aria-labelledby="stammdaten-title">
+  <div class="app-section-heading"><h2 id="stammdaten-title">Artikel und Kategorien</h2><p>{{ haushalt.name }}</p></div>
+  <div class="app-form-actions">
+    <a class="home-button home-button-primary" href="{{ url_for('stammdaten.neu', art='artikel', haushalt_id=haushalt.haushalt_id) }}">+ Neuer Artikel</a>
+    <a class="home-button home-button-secondary" href="{{ url_for('stammdaten.neu', art='kategorie', haushalt_id=haushalt.haushalt_id) }}">+ Neue Kategorie</a>
+  </div>
+  <section class="app-panel" aria-labelledby="filter-title">
+    <h3 id="filter-title">Artikel suchen und filtern</h3>
+    <form class="auth-form app-form" method="get" action="{{ url_for('stammdaten.uebersicht') }}">
+      <input type="hidden" name="haushalt_id" value="{{ haushalt.haushalt_id }}">
+      <div class="form-group"><label for="artikel-suche">Suchbegriff</label><input id="artikel-suche" name="q" type="search" maxlength="200" value="{{ q }}" placeholder="Name, Marke oder Barcode"></div>
+      <div class="form-group"><label for="kategorie-filter">Kategorie</label><select id="kategorie-filter" name="kategorie_id"><option value="">Alle Kategorien</option>{% for k in daten.kategorien %}<option value="{{ k.id }}" {% if kat == k.id %}selected{% endif %}>{{ k.name }}{% if not k.aktiv %} (inaktiv){% endif %}</option>{% endfor %}</select></div>
+      <div class="form-group"><label for="sicht-filter">Artikelstatus</label><select id="sicht-filter" name="sicht">{% for key, label in [('aktiv','Aktive'),('inaktiv','Deaktivierte'),('alle','Alle')] %}<option value="{{ key }}" {% if sicht == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <div class="app-form-actions"><button class="home-button home-button-primary" type="submit">Suchen</button><a class="home-button home-button-secondary" href="{{ url_for('stammdaten.uebersicht', haushalt_id=haushalt.haushalt_id) }}">Zurücksetzen</a></div>
+    </form>
+  </section>
+  {% macro aktionen(art, d) %}
+  <div class="listenverwaltung-aktionen">
+    {% if d.aktiv %}<a class="home-button home-button-secondary" href="{{ url_for('stammdaten.bearbeiten', art=art, ident=d.id, haushalt_id=haushalt.haushalt_id) }}" aria-label="{{ d.name }} bearbeiten">Bearbeiten</a>{% endif %}
+    {% if daten.administrator %}<form method="post" action="{{ url_for('stammdaten.status', art=art, ident=d.id, aktion='deaktivieren' if d.aktiv else 'reaktivieren', haushalt_id=haushalt.haushalt_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ d.version }}"><button class="home-button home-button-secondary" type="submit" aria-label="{{ d.name }} {{ 'deaktivieren' if d.aktiv else 'reaktivieren' }}">{{ 'Deaktivieren' if d.aktiv else 'Reaktivieren' }}</button></form>{% endif %}
+  </div>
+  {% endmacro %}
+  <section aria-labelledby="artikel-title"><h3 id="artikel-title">Artikel (<span id="artikelanzahl">{{ daten.artikel|length }}</span>)</h3>
+    {% if not daten.artikel %}<p class="app-panel app-empty-state">Keine passenden Artikel vorhanden.</p>{% endif %}
+    <div class="shopping-list-grid">
+    {% for a in daten.artikel %}
+      <article class="app-panel katalog-karte" id="artikel-{{ a.id }}"><h4>{{ a.name }}</h4><p>{{ a.kategorie }} · {{ a.standard_einheit }}</p><p class="app-status {{ 'app-status-active' if a.aktiv else 'app-status-archived' }}">{{ 'Aktiv' if a.aktiv else 'Deaktiviert' }}</p>
+      {% if a.marke %}<p>Marke: {{ a.marke }}</p>{% endif %}{% if a.barcode %}<p>Barcode: {{ a.barcode }}</p>{% endif %}{% if a.beschreibung %}<p class="katalog-beschreibung">{{ a.beschreibung }}</p>{% endif %}{{ aktionen('artikel',a) }}</article>
+    {% endfor %}</div>
+  </section>
+  <section aria-labelledby="kategorien-title"><h3 id="kategorien-title">Kategorien ({{ daten.kategorien|length }})</h3><p class="app-field-hint">Sortiert nach Sortiernummer und Name. Kategorien mit aktiven Artikeln können nicht deaktiviert werden.</p>
+    {% if not daten.kategorien %}<p class="app-panel app-empty-state">Noch keine Kategorien vorhanden.</p>{% endif %}
+    <div class="shopping-list-grid">{% for k in daten.kategorien %}<article class="app-panel katalog-karte" id="kategorie-{{ k.id }}"><h4>{{ k.symbol or '' }} {{ k.name }}</h4><p>Sortierung: {{ k.sortierung }}</p><p class="app-status {{ 'app-status-active' if k.aktiv else 'app-status-archived' }}">{{ 'Aktiv' if k.aktiv else 'Deaktiviert' }}</p>{% if k.beschreibung %}<p class="katalog-beschreibung">{{ k.beschreibung }}</p>{% endif %}{{ aktionen('kategorie',k) }}</article>{% endfor %}</div>
+  </section>
+</section>
+{% endblock %}

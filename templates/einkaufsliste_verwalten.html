@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Liste bearbeiten' if aktion == 'bearbeiten' else 'Liste löschen' }}{% endblock %}
+{% block content %}
+<section class="app-section" aria-labelledby="verwaltung-title">
+    <h2 id="verwaltung-title">{{ 'Einkaufsliste bearbeiten' if aktion == 'bearbeiten' else 'Einkaufsliste endgültig löschen' }}</h2>
+    <section class="app-panel">
+        <p>Haushalt: {{ haushalt.name }}</p>
+        <p>Liste: {{ liste.name }}</p>
+        <form class="auth-form app-form shopping-list-form" method="post" action="{{ url_for('einkaufslisten.verwalten', einkaufsliste_id=liste.id, haushalt_id=haushalt.haushalt_id, aktion=aktion) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="version" value="{{ verwaltung.version }}">
+            {% if aktion == 'bearbeiten' %}
+                <div class="form-group">
+                    <label for="listenname">Name der Einkaufsliste *</label>
+                    <input id="listenname" name="name" type="text" required maxlength="150" value="{{ liste.name }}">
+                </div>
+                <div class="form-group">
+                    <label for="einkaufsdatum">Geplantes Einkaufsdatum (optional)</label>
+                    <input id="einkaufsdatum" name="geplant_am" type="date" value="{{ liste.geplant_am.isoformat() if liste.geplant_am else '' }}">
+                </div>
+                <div class="form-group">
+                    <label for="listennotiz">Notiz (optional)</label>
+                    <textarea id="listennotiz" name="notiz" rows="5" maxlength="2000">{{ liste.notiz or '' }}</textarea>
+                </div>
+            {% else %}
+                <p id="loeschhinweis">Die Liste wird endgültig entfernt. Dieser Vorgang kann nicht rückgängig gemacht werden.</p>
+                <label class="listenverwaltung-bestaetigung"><input type="checkbox" name="bestaetigung" value="ja" required aria-describedby="loeschhinweis"> Ja, ich möchte diese Liste endgültig löschen.</label>
+            {% endif %}
+            <div class="app-form-actions">
+                <button type="submit" class="home-button {{ 'home-button-primary' if aktion == 'bearbeiten' else 'home-button-secondary listenverwaltung-gefahr' }}">{{ 'Änderungen speichern' if aktion == 'bearbeiten' else 'Endgültig löschen' }}</button>
+                <a class="home-button home-button-secondary app-cancel-link" href="{{ url_for('einkaufslisten.detail', einkaufsliste_id=liste.id, haushalt_id=haushalt.haushalt_id) }}">Abbrechen</a>
+            </div>
+        </form>
+    </section>
+</section>
+{% endblock %}

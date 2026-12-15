@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}Neue Einkaufsliste{% endblock %}
+
+{% block content %}
+
+    <section class="app-section"
+             aria-labelledby="einkaufsliste-formular-title">
+
+        <div class="app-section-heading">
+
+            <div class="auth-symbol app-section-symbol">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="48"
+                     height="48"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true"
+                     focusable="false">
+
+                    <rect x="8" y="3" width="8" height="4" rx="1"/>
+                    <path d="M16 5h3a2 2 0 0 1 2 2v13H3V7a2 2 0 0 1 2-2h3"/>
+                    <path d="M12 10v7"/>
+                    <path d="M8.5 13.5h7"/>
+
+                </svg>
+
+            </div>
+
+            <h2 id="einkaufsliste-formular-title">
+                Neue Einkaufsliste
+            </h2>
+
+            <p class="auth-description">
+                Erstelle eine neue Einkaufsliste
+                f&uuml;r deinen Haushalt.
+            </p>
+
+        </div>
+
+        <!-- Ausgewaehlter Haushalt -->
+
+        <section class="app-panel household-context"
+                 aria-labelledby="formular-haushalt-title">
+
+            <p class="app-field-hint">
+                Ausgew&auml;hlter Haushalt
+            </p>
+
+            <h3 id="formular-haushalt-title">
+                {{ haushalt.name }}
+            </h3>
+
+            <p>
+
+                Deine Rolle:
+
+                {% if haushalt.rolle == "administrator" %}
+
+                    <span class="household-role household-role-admin">
+                        Administrator
+                    </span>
+
+                {% elif haushalt.rolle == "mitglied" %}
+
+                    <span class="household-role household-role-member">
+                        Mitglied
+                    </span>
+
+                {% else %}
+
+                    Unbekannt
+
+                {% endif %}
+
+            </p>
+
+        </section>
+
+        <!-- Erstellungsformular -->
+
+        <section class="app-panel shopping-list-form-panel"
+                 aria-labelledby="formular-daten-title">
+
+            <h3 id="formular-daten-title">
+                Daten der Einkaufsliste
+            </h3>
+
+            <p id="formular-pflichtfelder"
+               class="app-field-hint">
+
+                Mit * gekennzeichnete Felder
+                sind Pflichtfelder.
+
+            </p>
+
+            {% if fehler %}
+
+                <div id="listenformular-fehler"
+                     class="message message-error app-form-error"
+                     role="alert">
+
+                    <strong>
+                        Die Einkaufsliste konnte
+                        nicht erstellt werden.
+                    </strong>
+
+                    <p>{{ fehler }}</p>
+
+                    <p>
+                        Bitte pr&uuml;fe deine Eingaben
+                        und versuche es erneut.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for(
+                      'einkaufslisten.erstellen',
+                      haushalt_id=haushalt.haushalt_id
+                  ) }}"
+                  class="auth-form app-form shopping-list-form"
+                  id="einkaufsliste-erstellen-form"
+                  aria-labelledby="formular-daten-title"
+                  aria-describedby="formular-pflichtfelder{% if fehler %} listenformular-fehler{% endif %}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <!-- Listenname -->
+
+                <div class="form-group">
+
+                    <label for="listenname">
+                        Name der Einkaufsliste *
+                    </label>
+
+                    <input type="text"
+                           id="listenname"
+                           name="name"
+                           value="{{ formular.name }}"
+                           maxlength="{{ max_listenname }}"
+                           placeholder="Beispiel: Wocheneinkauf"
+                           required
+                           aria-describedby="listenname-hinweis">
+
+                    <p id="listenname-hinweis"
+                       class="app-field-hint">
+
+                        Maximal {{ max_listenname }} Zeichen.
+
+                    </p>
+
+                </div>
+
+                <!-- Optionales Einkaufsdatum -->
+
+                <div class="form-group">
+
+                    <label for="einkaufsdatum">
+                        Geplantes Einkaufsdatum
+                    </label>
+
+                    <input type="date"
+                           id="einkaufsdatum"
+                           name="geplant_am"
+                           value="{{ formular.geplant_am }}"
+                           aria-describedby="einkaufsdatum-hinweis">
+
+                    <p id="einkaufsdatum-hinweis"
+                       class="app-field-hint">
+
+                        Optional. Du kannst das Datum
+                        auch offenlassen.
+
+                    </p>
+
+                </div>
+
+                <!-- Optionale Notiz -->
+
+                <div class="form-group">
+
+                    <label for="listennotiz">
+                        Notizen
+                    </label>
+
+                    <textarea id="listennotiz"
+                              name="notiz"
+                              rows="5"
+                              maxlength="{{ max_notiz }}"
+                              placeholder="Informationen zum geplanten Einkauf"
+                              aria-describedby="listennotiz-hinweis">{{ formular.notiz }}</textarea>
+
+                    <p id="listennotiz-hinweis"
+                       class="app-field-hint">
+
+                        Optional. Maximal {{ max_notiz }} Zeichen.
+
+                    </p>
+
+                </div>
+
+                <!-- Serverseitig festgelegter Status -->
+
+                <div class="app-information">
+
+                    <strong>Status nach Erstellung</strong>
+
+                    <p>
+
+                        <span class="app-status app-status-open">
+                            Offen
+                        </span>
+
+                    </p>
+
+                    <p>
+                        Neue Einkaufslisten erhalten
+                        automatisch den Status Offen.
+                    </p>
+
+                </div>
+
+                <!-- Formularaktionen -->
+
+                <div class="app-form-actions">
+
+                    <button type="submit"
+                            class="home-button home-button-primary app-submit-button">
+
+                        Einkaufsliste erstellen
+
+                    </button>
+
+                    <a href="{{ url_for(
+                        'einkaufslisten.uebersicht',
+                        haushalt_id=haushalt.haushalt_id
+                    ) }}"
+                       class="home-button home-button-secondary app-cancel-link">
+
+                        Abbrechen
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </section>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{% if aktion == 'bearbeiten' %}Menge bearbeiten{% else %}Position entfernen{% endif %}{% endblock %}
+{% block content %}
+<section class="app-section" aria-labelledby="position-title">
+  <div class="app-section-heading"><h2 id="position-title">{% if aktion == 'bearbeiten' %}Menge bearbeiten{% else %}Position entfernen{% endif %}</h2><p>{{ verwaltung.liste.name }} · {{ haushalt.name }}</p></div>
+  <section class="app-panel">
+    <h3>{{ position.name }}</h3>
+    <form method="post" class="auth-form app-form" action="{{ url_for('stammdaten.position', liste_id=verwaltung.liste.id, position_id=position.id, aktion=aktion, haushalt_id=haushalt.haushalt_id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="version" value="{{ verwaltung.version }}">
+      {% if aktion == 'bearbeiten' %}
+      <div class="form-group"><label for="positionsmenge">Menge *</label>
+        <div class="positions-mengensteuerung"><button type="button" class="home-button home-button-secondary" data-mengenschritt="-1" aria-label="Menge um eins verringern" hidden>−</button><input id="positionsmenge" name="menge" inputmode="decimal" maxlength="13" value="{{ position.menge }}" aria-describedby="mengen-hinweis" required><button type="button" class="home-button home-button-secondary" data-mengenschritt="1" aria-label="Menge um eins erhöhen" hidden>+</button></div>
+        <p id="mengen-hinweis" class="app-field-hint">Positive Menge, bis zu drei Nachkommastellen. Komma oder Punkt.</p>
+      </div>
+      <div class="form-group"><label for="positionseinheit">Einheit *</label><input id="positionseinheit" name="einheit" list="positions-einheiten" maxlength="30" value="{{ position.einheit }}" required><datalist id="positions-einheiten">{% for e in einheiten %}<option value="{{ e }}">{% endfor %}</datalist><p class="app-field-hint">Die Standardeinheit des Artikels bleibt unverändert. Keine automatische Umrechnung.</p></div>
+      <button class="home-button home-button-primary" type="submit">Menge speichern</button>
+      {% else %}
+      <p>{{ position.menge }} {{ position.einheit }} – diese Einkaufsposition wird endgültig von der Liste entfernt. Der Artikelstammsatz bleibt erhalten.</p>
+      <div class="form-group"><label for="position-bestaetigung"><input type="checkbox" id="position-bestaetigung" name="bestaetigung" value="ja" required> Ich bestätige das Entfernen dieser Position.</label></div>
+      <button type="submit" class="home-button home-button-secondary listenverwaltung-gefahr">Position endgültig entfernen</button>
+      {% endif %}
+    </form>
+    <div class="app-form-actions"><a class="home-button home-button-secondary" href="{{ url_for('einkaufslisten.detail', einkaufsliste_id=verwaltung.liste.id, haushalt_id=haushalt.haushalt_id) }}">Zurück zur Liste</a></div>
+  </section>
+</section>
+{% if aktion == 'bearbeiten' %}<script defer src="{{ url_for('static', filename='js/positionsmenge.js') }}"></script>{% endif %}
+{% endblock %}

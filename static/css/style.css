@@ -705,3 +705,679 @@ input {
     }
 
 }
+
+/* ============================================================
+   PHASE-6.5.4-SCHRITT-6C
+   Einkaufsliste Online - gemeinsame Anwendungsoberflaeche
+   ============================================================ */
+
+/* 18. Aktive Funktionskarten im Benutzerbereich */
+.home-functions > a.home-function-active {
+    min-height: 72px;
+    min-width: 0;
+    border-color: var(--primary);
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+}
+.home-functions > a.home-function-active:visited { color: var(--text); }
+.home-functions > a.home-function-active:hover {
+    background-color: rgba(237, 121, 12, 0.12);
+    border-color: var(--primary-hover);
+}
+.home-functions > a.home-function-active:focus-visible {
+    outline: 3px solid var(--primary-hover);
+    outline-offset: 3px;
+}
+.home-functions > a.home-function-active::after {
+    content: "\203A";
+    color: var(--primary);
+    font-size: 30px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.home-functions > a.home-function-active .home-function-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 19. Gemeinsames Seitenlayout */
+.app-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--text);
+    background-color: var(--background);
+    color-scheme: dark;
+    line-height: 1.5;
+}
+.app-page .app-header { padding: 30px 20px 20px; text-align: center; }
+.app-page .app-header h1 { color: var(--primary); overflow-wrap: anywhere; }
+.app-page .app-container {
+    width: 100%;
+    max-width: 1160px;
+    min-width: 0;
+    margin-inline: auto;
+    flex: 1;
+}
+.app-page .app-shell {
+    width: 100%;
+    max-width: 1120px;
+    min-width: 0;
+    margin-inline: auto;
+}
+.app-page .app-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.app-page .app-section {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.app-page .app-section-heading { text-align: center; margin-bottom: 4px; }
+.app-page .app-section-heading h2 {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: clamp(24px, 3vw, 32px);
+    overflow-wrap: anywhere;
+}
+.app-page .app-section-heading .auth-description { margin-bottom: 0; }
+.app-page .app-section-symbol { color: var(--primary); margin-bottom: 12px; }
+.app-page .app-section-summary { color: var(--secondary); overflow-wrap: anywhere; }
+.app-page .app-section-summary p { margin: 0 0 8px; }
+.app-page .app-footer { padding: 24px 16px; text-align: center; color: var(--secondary); }
+
+/* 20. Navigation und Abmeldung */
+.app-page .app-navigation {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 10px;
+    margin: 0 0 24px;
+}
+.app-page .app-navigation a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 0;
+    width: auto;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+.app-page .app-navigation a:hover { color: var(--primary-hover); border-color: var(--primary); }
+.app-page .app-navigation a[aria-current="page"] {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--background);
+}
+.app-page .app-navigation a[aria-current="page"]:hover {
+    background-color: var(--primary-hover);
+    color: var(--background);
+}
+.app-page .app-logout { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.app-page .app-logout form { margin: 0; width: 100%; }
+.app-page .app-skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 100;
+    max-width: calc(100% - 16px);
+    padding: 12px 16px;
+    background-color: var(--primary);
+    color: var(--background);
+    font-weight: bold;
+    border-radius: 7px;
+    transform: translateY(-200%);
+}
+.app-page .app-skip-link:focus { transform: translateY(0); }
+
+/* 21. Karten und Informationsbereiche */
+.app-page .app-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 22px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+.app-page .app-panel h3 { margin: 0 0 12px; font-size: 20px; line-height: 1.4; }
+.app-page .app-panel h4 { margin: 0 0 8px; font-size: 15px; }
+.app-page .app-panel p { line-height: 1.6; }
+.app-page .app-information {
+    padding: 16px;
+    background-color: #292929;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+.app-page .app-information h3 { margin: 0 0 10px; color: var(--primary); font-size: 16px; }
+.app-page .app-information p { margin: 8px 0 0; color: var(--secondary); }
+.app-page .app-field-hint { margin: 0; color: var(--secondary); font-size: 13px; overflow-wrap: anywhere; }
+.app-page .app-empty-state { padding: 32px 22px; text-align: center; color: var(--secondary); }
+.app-page .app-empty-state h3 { color: var(--text); }
+.app-page .app-empty-state .home-button { margin-top: 20px; }
+.app-page .app-action-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.app-page .app-create-button,
+.app-page .app-back-link,
+.app-page .app-cancel-link,
+.app-page .app-detail-link,
+.app-page .app-submit-button {
+    min-height: 48px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* 22. Haushaltsverwaltung */
+.app-page .household-setup { max-width: 720px; margin-inline: auto; }
+.app-page .household-context { border-left: 4px solid var(--primary); }
+.app-page .household-context h3 { margin-top: 8px; overflow-wrap: anywhere; }
+.app-page .household-context p { margin-top: 8px; }
+.app-page .household-context .home-button { margin-top: 16px; }
+.app-page .household-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+}
+.app-page .household-card { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.app-page .household-card-heading { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.app-page .household-card-heading h3 { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.app-page .household-icon { color: var(--primary); flex-shrink: 0; }
+.app-page .household-role { display: inline-block; font-size: 14px; font-weight: bold; color: var(--secondary); }
+.app-page .household-role-admin { color: var(--primary-hover); }
+.app-page .household-role-member { color: var(--success-text); }
+.app-page .household-card > .home-button { margin-top: auto; }
+
+/* 23. Statusanzeigen */
+.app-page .app-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+    color: var(--secondary);
+    background-color: #292929;
+    overflow-wrap: anywhere;
+}
+.app-page .app-status-active,
+.app-page .app-status-completed {
+    color: var(--success-text);
+    border-color: var(--success);
+    background-color: rgba(76, 175, 80, 0.12);
+}
+.app-page .app-status-open {
+    color: var(--primary-hover);
+    border-color: var(--primary);
+    background-color: rgba(237, 121, 12, 0.12);
+}
+.app-page .app-status-archived { color: var(--secondary); border-color: var(--input-border); background-color: #292929; }
+
+/* 24. Einkaufslisten und Filter */
+.app-page .app-filter-navigation { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+.app-page .app-filter-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    min-width: 0;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--card);
+    color: var(--secondary);
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+.app-page .app-filter-link:hover { border-color: var(--primary); color: var(--primary-hover); }
+.app-page .app-filter-active,
+.app-page .app-filter-link[aria-current="page"] { color: var(--background); border-color: var(--primary); background-color: var(--primary); }
+.app-page .app-filter-active:hover { color: var(--background); border-color: var(--primary-hover); background-color: var(--primary-hover); }
+.app-page .app-result-summary { margin: 0; color: var(--secondary); font-size: 14px; }
+.app-page .app-result-summary strong { color: var(--text); }
+.app-page .shopping-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+}
+.app-page .shopping-list-card { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.app-page .shopping-list-card-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
+.app-page .shopping-list-card-heading h3 { flex: 1 1 180px; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.app-page .shopping-list-card > .app-detail-link { margin-top: auto; }
+
+/* 25. Stammdaten und Notizen */
+.app-page .app-detail-list { display: grid; gap: 0; margin: 0; min-width: 0; }
+.app-page .app-detail-list > div { display: grid; gap: 5px; min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.app-page .app-detail-list > div:last-child { border-bottom: 0; }
+.app-page .app-detail-list dt { color: var(--secondary); font-size: 13px; }
+.app-page .app-detail-list dd { min-width: 0; margin: 0; color: var(--text); font-size: 15px; font-weight: bold; overflow-wrap: anywhere; }
+.app-page .shopping-list-detail { min-width: 0; }
+.app-page .shopping-list-note { min-width: 0; }
+.app-page .shopping-list-note h3,
+.app-page .shopping-list-note h4 { color: var(--primary-hover); }
+.app-page .shopping-list-card .shopping-list-note { padding: 12px; background-color: var(--input); border-radius: 8px; }
+.app-page .shopping-list-note p { margin: 0; overflow-wrap: anywhere; word-break: normal; }
+.app-page .shopping-list-note-text { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; tab-size: 4; }
+.app-page .shopping-items-placeholder { border-style: dashed; }
+.app-page .shopping-items-icon { color: var(--primary); margin-bottom: 12px; }
+
+/* 26. Formulare */
+.app-page .shopping-list-form-panel { max-width: 720px; margin-inline: auto; }
+.app-page .app-form { min-width: 0; width: 100%; gap: 20px; }
+.app-page .shopping-list-form { margin-top: 20px; }
+.app-page .app-form .form-group { min-width: 0; }
+.app-page .app-form .form-group input:not([type="hidden"]),
+.app-page .app-form .form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background-color: var(--input);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.5;
+}
+.app-page .app-form .form-group textarea { min-height: 130px; resize: vertical; white-space: pre-wrap; overflow-wrap: anywhere; }
+.app-page .app-form .form-group textarea::placeholder { color: #888888; }
+.app-page .app-form .form-group input:focus,
+.app-page .app-form .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(237, 121, 12, 0.15); }
+.app-page .app-form-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.app-page .app-form-actions > .home-button { flex: 1 1 220px; width: auto; min-width: 0; }
+
+/* 27. Meldungen und Tastaturfokus */
+.app-page .app-messages { width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.app-page .message-info { color: var(--text); background-color: rgba(237, 121, 12, 0.10); border: 1px solid var(--primary); }
+.app-page .app-form-error { margin: 16px 0 0; }
+.app-page .app-form-error p { margin: 8px 0 0; }
+.app-page a:focus-visible,
+.app-page button:focus-visible,
+.app-page .app-form input:focus-visible,
+.app-page .app-form textarea:focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 3px; }
+.app-page .home-button { min-height: 48px; min-width: 0; overflow-wrap: anywhere; }
+/* Ende PHASE-6.5.4-SCHRITT-6C */
+
+/* ============================================================
+   PHASE-6.5.4-SCHRITT-6D
+   Responsive Anwendungsoberflaeche
+   ============================================================ */
+
+/* Nur Bereiche mit aktivierten Navigationskarten erweitern. */
+.auth-container:has(.home-functions > a.home-function-active) {
+    width: 100%;
+    max-width: 1160px;
+    margin-inline: auto;
+    min-width: 0;
+}
+.home-card:has(.home-functions > a.home-function-active) {
+    max-width: 1120px;
+    min-width: 0;
+}
+.home-card:has(.home-functions > a.home-function-active) .home-functions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+}
+.home-card:has(.home-functions > a.home-function-active) .home-function {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.app-page .household-grid,
+.app-page .shopping-list-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.app-page .app-navigation a {
+    flex: 1 1 180px;
+}
+.app-page .app-filter-link {
+    max-width: 100%;
+}
+.app-page .app-panel,
+.app-page .app-section,
+.app-page .app-form-actions,
+.app-page .app-action-bar {
+    max-width: 100%;
+}
+.app-page .app-form .form-group input[type="date"] {
+    max-width: 100%;
+    min-width: 0;
+}
+.app-page .app-form .form-group textarea {
+    display: block;
+}
+.app-page .shopping-list-detail .app-detail-list > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+.app-page .app-detail-list dt,
+.app-page .app-detail-list dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet und kleinere Notebooks */
+@media (max-width: 1099px) {
+    .home-card:has(.home-functions > a.home-function-active) .home-functions,
+    .app-page .household-grid,
+    .app-page .shopping-list-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Smartphone und schmale Browserfenster */
+@media (max-width: 759px) {
+    .home-card:has(.home-functions > a.home-function-active) .home-functions,
+    .app-page .household-grid,
+    .app-page .shopping-list-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+    .app-page .app-navigation {
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+    .app-page .app-navigation a {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+    .app-page .app-filter-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .app-page .app-filter-link {
+        width: 100%;
+        padding: 10px 8px;
+    }
+    .app-page .app-action-bar,
+    .app-page .app-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .app-page .app-form-actions > .home-button {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+    .app-page .app-action-bar > .home-button {
+        width: 100%;
+    }
+    .app-page .shopping-list-detail .app-detail-list > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+    .app-page .shopping-list-card-heading h3 {
+        flex-basis: 100%;
+    }
+}
+
+/* Kompakte Smartphone-Darstellung */
+@media (max-width: 600px) {
+    .app-page .app-container {
+        padding: 12px;
+    }
+    .app-page .app-shell {
+        padding: 16px;
+    }
+    .app-page .app-header {
+        padding: 24px 12px 14px;
+    }
+    .app-page .app-section {
+        gap: 16px;
+    }
+    .app-page .app-section-heading h2 {
+        font-size: 24px;
+    }
+    .app-page .app-panel {
+        padding: 16px;
+    }
+    .app-page .app-panel h3 {
+        font-size: 18px;
+    }
+    .app-page .app-empty-state {
+        padding: 24px 16px;
+    }
+    .app-page .app-form {
+        gap: 16px;
+    }
+    .app-page .home-button {
+        padding-inline: 12px;
+    }
+    .app-page .app-footer {
+        padding: 18px 12px;
+    }
+}
+
+/* Sehr kleine Bildschirme, z. B. 320 CSS-Pixel */
+@media (max-width: 360px) {
+    .app-page .app-container {
+        padding: 8px;
+    }
+    .app-page .app-shell {
+        padding: 12px;
+    }
+    .app-page .app-panel {
+        padding: 12px;
+    }
+    .app-page .app-filter-navigation {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .app-page .app-section-heading h2 {
+        font-size: 22px;
+    }
+    .app-page .app-form .form-group input:not([type="hidden"]),
+    .app-page .app-form .form-group textarea {
+        padding-inline: 8px;
+        font-size: 16px;
+    }
+}
+/* Ende PHASE-6.5.4-SCHRITT-6D */
+
+/* ============================================================
+   PHASE-6.5.4-SCHRITT-6E
+   Barrierearme Bedienung der geschuetzten Anwendungsseiten
+   ============================================================ */
+
+/* Bedienflaechen und Statusauswahl auch ohne Farbe erkennbar. */
+.app-page .app-navigation a,
+.app-page .app-filter-link {
+    border-color: var(--input-border);
+}
+.app-page .app-navigation a[aria-current="page"],
+.app-page .app-filter-link[aria-current="page"],
+.app-page .app-filter-active {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
+}
+.app-page .app-form .form-group label {
+    color: var(--text);
+    line-height: 1.5;
+}
+.app-page .app-form .form-group input:not([type="hidden"]),
+.app-page .app-form .form-group textarea {
+    min-height: 48px;
+}
+.app-page .app-form .form-group input::placeholder,
+.app-page .app-form .form-group textarea::placeholder {
+    color: var(--secondary);
+    opacity: 1;
+}
+.app-page .app-field-hint {
+    line-height: 1.5;
+}
+.app-page .shopping-list-note p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Sichtbarer Fokus, auch auf orangefarbenen Schaltflaechen. */
+.app-page a:focus-visible,
+.app-page button:focus-visible,
+.app-page .app-form input:focus-visible,
+.app-page .app-form textarea:focus-visible,
+.home-card:has(.home-functions > a.home-function-active) a:focus-visible,
+.home-card:has(.home-functions > a.home-function-active) button:focus-visible {
+    outline: 3px solid var(--primary-hover);
+    outline-offset: 3px;
+    scroll-margin: 12px;
+}
+.app-page .app-skip-link:focus {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    max-width: calc(100% - 16px);
+    overflow-wrap: anywhere;
+    outline: 3px solid var(--primary-hover);
+    outline-offset: 3px;
+}
+.app-page .app-container:focus-visible {
+    outline: 2px solid var(--primary-hover);
+    outline-offset: -3px;
+}
+
+/* Nutzerseitige Systemeinstellungen respektieren. */
+@media (prefers-reduced-motion: reduce) {
+    .app-page a,
+    .app-page button,
+    .app-page input,
+    .app-page textarea,
+    .home-card:has(.home-functions > a.home-function-active) a,
+    .home-card:has(.home-functions > a.home-function-active) button {
+        transition: none;
+        animation: none;
+        scroll-behavior: auto;
+    }
+}
+
+@media (forced-colors: active) {
+    .app-page .app-navigation a,
+    .app-page .app-filter-link,
+    .app-page .home-button,
+    .app-page .app-status,
+    .home-functions > a.home-function-active {
+        border: 1px solid ButtonText;
+    }
+    .app-page .app-navigation a[aria-current="page"],
+    .app-page .app-filter-link[aria-current="page"],
+    .app-page .app-filter-active {
+        border: 2px solid Highlight;
+        text-decoration: underline;
+    }
+    .app-page .app-panel,
+    .app-page .app-information,
+    .app-page .app-messages .message,
+    .app-page .app-form-error {
+        border-color: CanvasText;
+    }
+    .app-page a:focus-visible,
+    .app-page button:focus-visible,
+    .app-page .app-form input:focus-visible,
+    .app-page .app-form textarea:focus-visible,
+    .app-page .app-skip-link:focus,
+    .app-page .app-container:focus-visible,
+    .home-card:has(.home-functions > a.home-function-active) a:focus-visible,
+    .home-card:has(.home-functions > a.home-function-active) button:focus-visible {
+        outline-color: Highlight;
+    }
+}
+/* Ende PHASE-6.5.4-SCHRITT-6E */
+
+/* Phase 6.5.5 - Listenverwaltung, lokal begrenzt */
+.app-page .listenverwaltung-aktionen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 12px;
+    margin-block: 16px;
+}
+.app-page .listenverwaltung-aktionen form { margin: 0; min-width: 0; }
+.app-page .listenverwaltung-aktionen .home-button { width: 100%; min-height: 48px; box-sizing: border-box; }
+.app-page .listenverwaltung-gefahr { border-color: #ef8888; color: #ef8888; }
+.app-page .listenverwaltung-bestaetigung { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.app-page .listenverwaltung-bestaetigung input { width: 20px; height: 20px; flex: 0 0 auto; }
+.app-page .listenverwaltung-bestaetigung input:focus-visible { outline: 3px solid #ed790c; outline-offset: 3px; }
+@media (forced-colors: active) {
+    .app-page .listenverwaltung-gefahr { border-color: ButtonText; color: ButtonText; }
+    .app-page .listenverwaltung-bestaetigung input:focus-visible { outline-color: Highlight; }
+}
+
+/* Phase 6.5.6 – Artikelauswahl und Stammdaten */
+.app-page .app-form .form-group select {
+    width: 100%; min-width: 0; min-height: 48px; box-sizing: border-box;
+    padding: 12px; font: inherit; color: var(--text);
+    background: var(--input); border: 1px solid var(--input-border, #777);
+    border-radius: 8px; color-scheme: dark;
+}
+.app-page .app-form select:focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 3px; }
+.app-page .katalog-karte { min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 8px; }
+.app-page .katalog-karte h4 { margin: 0; font-size: 1.05rem; }
+.app-page .katalog-beschreibung { white-space: pre-wrap; overflow-wrap: anywhere; }
+.app-page .katalog-karte .listenverwaltung-aktionen { margin-top: auto; }
+@media (forced-colors: active) {
+    .app-page .app-form select { border-color: ButtonText; }
+    .app-page .app-form select:focus-visible { outline-color: Highlight; }
+}
+
+/* Phase 6.5.7 - Mengensteuerung */
+.app-page .positions-mengensteuerung { display: flex; align-items: center; gap: 8px; }
+.app-page .positions-mengensteuerung input { min-width: 0; flex: 1; }
+.app-page .positions-mengensteuerung button { min-width: 48px; min-height: 48px; padding: 8px; }
+.app-page .positions-mengensteuerung button[hidden] { display: none; }
+
+/* Phase 6.5.8 */
+.app-page .einkaufsfortschritt { margin-block: 0.75rem; }
+.app-page .einkaufsfortschritt progress { width: 100%; height: 1.25rem; accent-color: #ed790c; }
+
+/* Phase 6.5.10 – gemeinsame responsive Bedienung */
+.auth-page { line-height: 1.5; color-scheme: dark; }
+.auth-card, .app-panel, .app-section, .auth-form { min-width: 0; overflow-wrap: anywhere; }
+.auth-page :is(a,button,input,select,textarea):focus-visible { outline: 3px solid var(--primary-hover); outline-offset: 3px; scroll-margin: 12px; }
+.auth-page :is(button,.home-button,.btn-primary,.app-filter-link) { min-height: 48px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.app-page .auth-form { display: flex; flex-direction: column; gap: 10px; }
+.app-page .auth-form :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),select,textarea) { width: 100%; min-width: 0; max-width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--input-border); border-radius: 8px; background: var(--input); color: var(--text); font: inherit; font-size: 16px; }
+.app-page .auth-form label { color: var(--text); font-weight: bold; }
+.app-page .auth-form button { width: 100%; }
+.app-page .shopping-list-grid > *, .app-page .household-grid > * { min-width: 0; }
+.app-page .einkaufsfortschritt progress { display: block; margin-block: 8px; }
+.auth-page :is(input,textarea)::placeholder { color: var(--secondary); opacity: 1; }
+@media (max-width: 600px) {
+  .auth-page .auth-header h1 { font-size: clamp(24px, 7vw, 32px); }
+  .app-page .app-panel .auth-form { gap: 12px; }
+  .app-page .positions-mengensteuerung { gap: 6px; }
+  .app-page .positions-mengensteuerung button { flex: 0 0 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .auth-page :is(a,button,input,select,textarea) { transition: none; animation: none; scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+  .auth-page :is(a,button,input,select,textarea):focus-visible { outline-color: Highlight; }
+  .app-page .auth-form :is(input,select,textarea) { border-color: ButtonText; }
+}

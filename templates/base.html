@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Benutzerbereich{% endblock %}
+        | Einkaufsliste Online</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="auth-page app-page">
+
+    <!-- Tastaturnavigation -->
+
+    <a href="#hauptinhalt"
+       class="app-skip-link">
+        Zum Hauptinhalt
+    </a>
+
+    <!-- Gemeinsamer Kopfbereich -->
+
+    <header class="auth-header app-header">
+
+        <h1>Einkaufsliste Online</h1>
+
+        <p>Michael Schlicht</p>
+
+    </header>
+
+    <!-- Gemeinsamer Hauptbereich -->
+
+    <main id="hauptinhalt"
+          class="auth-container app-container"
+          tabindex="-1">
+
+        <section class="auth-card home-card app-shell">
+
+            <!-- Hauptnavigation -->
+
+            <nav class="home-navigation app-navigation"
+                 aria-label="Hauptnavigation">
+
+                <a href="{{ url_for('benutzerbereich') }}"
+                   class="home-button home-button-secondary"
+                   {% if request.endpoint == 'benutzerbereich' %}
+                   aria-current="page"
+                   {% endif %}>
+                    Benutzerbereich
+                </a>
+
+                <a href="{{ url_for('haushalte.uebersicht') }}"
+                   class="home-button home-button-secondary"
+                   {% if request.endpoint == 'haushalte.uebersicht' %}
+                   aria-current="page"
+                   {% endif %}>
+                    Mein Haushalt
+                </a>
+
+                {% if haushalt is defined and haushalt %}
+
+                    <a href="{{ url_for(
+                        'einkaufslisten.uebersicht',
+                        haushalt_id=haushalt.haushalt_id
+                    ) }}"
+                       class="home-button home-button-secondary"
+                       {% if request.endpoint == 'einkaufslisten.uebersicht' %}
+                       aria-current="page"
+                       {% endif %}>
+                        Meine Einkaufslisten
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('einkaufslisten.uebersicht') }}"
+                       class="home-button home-button-secondary">
+                        Meine Einkaufslisten
+                    </a>
+
+                {% endif %}
+
+                <a class="home-button home-button-secondary" href="{{ url_for('stammdaten.uebersicht', haushalt_id=haushalt.haushalt_id) if haushalt is defined and haushalt else url_for('stammdaten.uebersicht') }}" {% if request.endpoint == 'stammdaten.uebersicht' %}aria-current="page"{% endif %}>Artikel und Kategorien</a>
+            </nav>
+
+            <!-- Zentrale Systemmeldungen -->
+
+            {% with meldungen =
+                get_flashed_messages(with_categories=true) %}
+
+                {% if meldungen %}
+
+                    <div class="app-messages"
+                         aria-label="Systemmeldungen">
+
+                        {% for kategorie, meldung in meldungen %}
+
+                            <div class="message
+                                {% if kategorie == 'error' %}
+                                    message-error
+                                {% elif kategorie == 'success' %}
+                                    message-success
+                                {% else %}
+                                    message-info
+                                {% endif %}"
+                                 role="{{ 'alert'
+                                     if kategorie == 'error'
+                                     else 'status' }}">
+
+                                {{ meldung }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+            <!-- Individueller Seiteninhalt -->
+
+            <div class="app-content">
+
+                {% block content %}
+
+                {% endblock %}
+
+            </div>
+
+            <!-- Geschuetzte Benutzerabmeldung -->
+
+            <div class="home-logout app-logout">
+
+                <form method="POST"
+                      action="{{ url_for('auth.logout') }}"
+                      class="logout-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit"
+                            class="home-button
+                                   home-button-secondary
+                                   logout-button">
+
+                        Abmelden
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Gemeinsame Fusszeile -->
+
+    <footer class="auth-footer app-footer">
+
+        <p>Einkaufsliste Online | Michael Schlicht</p>
+
+    </footer>
+
+</body>
+
+</html>
