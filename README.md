@@ -1368,3 +1368,21 @@ Haushaltsadministratoren verwalten das monatliche Budget. Die Ampel zeigt unter 
 Excel mit neun Tabellenblättern benötigt openpyxl. Die Positions-CSV verwendet UTF-8 mit BOM, Semikolon und Dezimalkomma. Heruntergeladene Kopien müssen selbst geschützt und gelöscht werden.
 
 Die Bonbereinigung nach zwölf Kalendermonaten begrenzt die Preishistorie. Sie läuft bei Zugriff oder per Bereinigungsbefehl. Die Budgetdaten bleiben separat in instance/monatsbudget.sqlite3 gespeichert.
+
+## Phase 6.9 – Abschluss der Testphase
+
+Stand: 19.12.2026. Abschnitte 6.9.1 bis 6.9.11 durch den Projektverantwortlichen unter den dokumentierten Einschränkungen freigegeben. Gesamtfreigabe nach verifizierter GitHub-Sicherung separat.
+
+- 6.9.1–3: 162 HTTP-Prüfungen; Lasttest mit 1.000 Musterbons und 10.250 Zeilen, 12 Monate, Kontrollsumme 65.905,36 EUR.
+- 6.9.4–6: isolierte Sicherung und Wiederherstellung, Integritäts- und Pfadschutzprüfungen; keine produktive Sicherung oder App-Integration.
+- 6.9.7–9: Anmeldung, Berechtigungen, Musterbon, Dashboard und Excel-Export geprüft.
+- 6.9.10–11: Edge/Playwright, sechs Bildschirmbreiten, 72 Browserkontrollen, simulierter Foto-Upload und drei OCR-Musterbilder; Laufzeit 26,48 Sekunden laut Terminalprotokoll.
+- Offen: physisches Smartphone, echte Kamera, reale Bons, manuelle Screenshot-Sichtprüfung, produktive Sicherheit. Keine Produktionsfreigabe.
+- 6.9.12–13: Dokumentation, Quellcodearchiv, Git-Abschlussprüfung und GitHub-Sicherung.
+
+Prüfnachweise (lokale Dateien im Downloads-Ordner):
+
+- `Pruefung_691_693_20261219_135712_365068.txt` – SHA-256: `a46aef9d6ba4bfe0ae43b005abfe0e836e606a463433440d46fc91f954e59f65`
+- `Pruefung_694_696_20261219_141955_579734.txt` – SHA-256: `7f95dce8471c479ce3c54ad2130138a8d47f90dc278eacccbceb34f34f0fbf6f`
+- `Pruefung_697_699_20261219_142416_476246.txt` – SHA-256: `3ffdfc53c114009fe77adae69d105bb69089d4e9308941ab77e997609fb9eba9`
+- `Pruefung_6910_6911_20261219_143836_174681.txt` – SHA-256: `e91f931b8dd172512413c95519c4e04e3e221004586ffb0f18d9f49c71da875d`
