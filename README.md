@@ -1334,3 +1334,10 @@ Originaldatenbank: 13 Tabellen, keine Fachdaten, Revision f7c4eff41ea3, Integrit
 Einschränkungen: keine Produktivfreigabe, kein vollständiger Penetrationstest, keine parallele Lastprüfung, keine vollständige Barrierefreiheits- oder Datenschutzprüfung, keine physische Mobilgeräteprüfung oder produktive HTTPS-Prüfung. Geheimnisprüfung nur anhand ausgewählter Muster im aktuellen Dateibestand, keine vollständige Historienprüfung.
 
 GitHub-Sicherung vorgesehen; tatsächlicher Commit und Remote-Abgleich werden im externen Abschlussprotokoll nachgewiesen. Offizielle Gesamtabschlussfreigabe durch den Nutzer nach Ergebnisprüfung ausstehend. Zusatzkosten: 0,00 EUR.
+
+
+## Phase 6.6 - Geschäfte, Einkaufsorte und Teilkäufe
+
+Die Geschäftsverwaltung unterscheidet den geplanten Einkaufsort von den tatsächlichen Einkaufsorten. Teilmengen lassen sich auf mehrere Filialen verteilen.
+
+6.6.10 und 6.6.11 freigegeben, zuletzt am 19.12.2026. Die Abschlussprüfung 6.6.12 verifiziert 36 Dateien und wiederholt 134 HTTP-Prüfungen mit simulierter Anmeldung und SQLite im Speicher. Die Browserprüfung nutzt statische Vorschauen. Echte Standortabfragen und produktive Käufe sind damit nicht geprüft. Keine Produktionsfreigabe.

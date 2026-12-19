@@ -227,6 +227,7 @@
                         </a>
                         <a class="home-button home-button-secondary" href="{{ url_for('haushalte.mitglieder', haushalt_id=h.haushalt_id) }}">Mitgliederverwaltung</a>
                         <a class="home-button home-button-secondary" href="{{ url_for('stammdaten.uebersicht', haushalt_id=h.haushalt_id) }}" aria-label="Artikel und Kategorien von {{ h.name }} öffnen">Artikel und Kategorien</a>
+                <a class="home-button home-button-secondary" href="{{ url_for('geschaefte.liste',haushalt_id=h.haushalt_id) }}">Geschäfte &amp; Standorte</a>
 
                     </article>
 

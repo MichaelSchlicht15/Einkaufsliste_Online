@@ -253,7 +253,13 @@
                     <p>{{ (('%s' % p.menge_geplant).rstrip('0').rstrip('.') if '.' in ('%s' % p.menge_geplant) else ('%s' % p.menge_geplant))|replace('.', ',') }} {{ p.einheit }}</p>
                     <p>Status: {{ {'offen':'Offen','teilweise':'Teilweise','erledigt':'Erledigt','storniert':'Storniert'}.get(p.status, 'Unbekannt') }}</p>
                     <p>Gekauft: {{ p.menge_gekauft|default(0)|string|replace('.', ',') }} {{ p.einheit }} · Rest: {{ ([p.menge_geplant-p.menge_gekauft, 0]|max if p.status != 'storniert' else 0)|string|replace('.', ',') }} {{ p.einheit }}</p>
-                    <p>Geplantes Geschäft: {{ p.geschaeft or 'Nicht festgelegt' }}{% if p.geschaeft and not p.geschaeft_aktiv %} (deaktiviert){% endif %}</p>
+                    <p>Geplantes Geschäft: {{ p.geschaeft or 'Nicht festgelegt' }}{% for v in [p.filiale,p.strasse,p.hausnummer,p.postleitzahl,p.ort,p.land if p.land != 'Deutschland' else none] if v %} · {{ v }}{% endfor %}{% if p.geschaeft and not p.geschaeft_aktiv %} (deaktiviert){% endif %}</p>
+                    {% if p.orte is defined %}
+                    <p><strong>Tatsächlich gekauft</strong>
+                      {% for o in p.orte %}<br>{{ o.name }}{% if not o.aktiv %} (deaktiviert){% endif %} · {{ o.menge|string|replace('.', ',') }} {{ p.einheit }}{% endfor %}
+                      {% if p.ohne_ort > 0 %}<br>Ohne Filialangabe · {{ p.ohne_ort|string|replace('.', ',') }} {{ p.einheit }}{% elif not p.orte %} · Noch kein Kauf{% endif %}
+                    </p>
+                    {% endif %}
                     {% if verwaltung.bearbeiten and p.status_aenderbar %}
                       <div class="listenverwaltung-aktionen">
                         {% if p.status in ('offen','teilweise') %}<form method="post" action="{{ url_for('stammdaten.einkauf', liste_id=liste.id, position_id=p.id, haushalt_id=haushalt.haushalt_id) }}">

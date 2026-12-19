@@ -577,7 +577,8 @@ def _verwaltungsdaten(sitzung, benutzer_id, haushalt_id, einkaufsliste_id):
         Einkaufsposition.id, Artikel.name, Artikel.marke, Artikel.aktiv,
         Einkaufsposition.menge_geplant, Einkaufsposition.einheit, Einkaufsposition.status,
         Einkaufsposition.menge_gekauft, Einkaufsposition.geplantes_geschaeft_id,
-        Geschaeft.name.label("geschaeft"), Geschaeft.aktiv.label("geschaeft_aktiv"),
+        Geschaeft.name.label("geschaeft"), Geschaeft.filiale, Geschaeft.strasse,
+        Geschaeft.hausnummer, Geschaeft.postleitzahl, Geschaeft.ort, Geschaeft.land, Geschaeft.aktiv.label("geschaeft_aktiv"),
         (~select(Kaufzuordnung.id).where(Kaufzuordnung.einkaufsposition_id == Einkaufsposition.id).exists()).label("status_aenderbar"),
         ( (Einkaufsposition.status == "offen") & (Einkaufsposition.menge_gekauft == 0)
           & Einkaufsposition.erledigt_am.is_(None) & Einkaufsposition.erledigt_von_id.is_(None)
@@ -594,6 +595,15 @@ def _verwaltungsdaten(sitzung, benutzer_id, haushalt_id, einkaufsliste_id):
     if any(p["geplantes_geschaeft_id"] is not None and p["geschaeft"] is None for p in positionsdaten):
         raise EinkaufslistenDatenbankfehler("Inkonsistente Geschaeftszuordnung.")
     offen = liste.status == "offen"
+    from services.einkaufsorte import verteilung
+    ortsdaten = verteilung(sitzung, liste.id, haushalt_id)
+    positionen_mit_orten = []
+    for zeile in positionsdaten:
+        eintrag = dict(zeile)
+        if ortsdaten is not None:
+            eintrag['orte'] = ortsdaten.get(zeile['id'], [])
+            eintrag['ohne_ort'] = zeile['menge_gekauft'] - sum(o['menge'] for o in eintrag['orte'])
+        positionen_mit_orten.append(eintrag)
     daten = Listenverwaltung(
         liste=_daten_aus_modell(liste), version=_version(liste),
         bearbeiten=offen,
@@ -602,7 +612,7 @@ def _verwaltungsdaten(sitzung, benutzer_id, haushalt_id, einkaufsliste_id):
         loeschen=offen and rolle == "administrator" and not positionen
                  and liste.abgeschlossen_am is None,
         hat_positionen=bool(positionen),
-        positionen=tuple(dict(p) for p in positionsdaten)
+        positionen=tuple(positionen_mit_orten)
     )
     return liste, rolle, daten
 

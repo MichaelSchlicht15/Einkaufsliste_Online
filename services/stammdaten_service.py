@@ -302,7 +302,8 @@ def position_aendern(uid, hid, lid, pid, version, aktion, menge=None, einheit=No
 
 
 # Phase 6.5.8 - Einkaufsstatus und geplantes Geschäft
-from models import Geschaeft
+from models import Geschaeft, Einkaufsort
+from services.einkaufsorte import bereit, bezeichnung
 
 
 def _statusposition(s, uid, hid, lid, pid):
@@ -328,14 +329,59 @@ def kaufmenge_validieren(wert):
 def einkaufsformular(uid, hid, lid, pid):
     with _transaktion() as s:
         _, rolle, v, p = _statusposition(s, uid, hid, lid, pid)
-        geschaefte = s.scalars(select(Geschaeft).where(Geschaeft.haushalt_id == hid,
-            (Geschaeft.aktiv.is_(True)) | (Geschaeft.id == p.geplantes_geschaeft_id)).order_by(Geschaeft.name, Geschaeft.id)).all()
+        details = next(z for z in v.positionen if z['id'] == pid)
+        shops = s.scalars(select(Geschaeft).where(Geschaeft.haushalt_id == hid,
+            Geschaeft.aktiv.is_(True) | (Geschaeft.id == p.geplantes_geschaeft_id))
+            .order_by(Geschaeft.name, Geschaeft.filiale, Geschaeft.id)).all()
         return (v, dict(id=p.id, name=p.artikel.name, menge=format(p.menge_gekauft, 'f').replace('.', ','),
-            geplant=p.menge_geplant, einheit=p.einheit, status=p.status, geschaeft_id=p.geplantes_geschaeft_id),
-            tuple(dict(id=g.id, name=g.name, aktiv=g.aktiv) for g in geschaefte), rolle == 'administrator')
+            geplant=p.menge_geplant, einheit=p.einheit, status=p.status, geschaeft_id=p.geplantes_geschaeft_id,
+            orte=details.get('orte'), rest=details.get('ohne_ort')),
+            tuple(dict(id=g.id, name=bezeichnung(g), aktiv=g.aktiv,
+                lat=g.breitengrad, lon=g.laengengrad) for g in shops), rolle == 'administrator')
 
 
-def einkaufsstatus_speichern(uid, hid, lid, pid, version, aktion, menge='', geschaeft_id='', neues_geschaeft=''):
+def _orte_speichern(s, p, hid, gesamt, felder):
+    if not bereit(s):
+        if felder:
+            raise EinkaufslistenKonflikt('Einkaufsorte noch nicht aktiviert.')
+        return
+    alt = {o.geschaeft_id:o for o in s.scalars(select(Einkaufsort).where(Einkaufsort.position_id == p.id))}
+    if felder is None:
+        if sum(o.menge for o in alt.values()) > gesamt:
+            raise EinkaufslistenKonflikt('Bitte zuerst die Filialmengen berichtigen.')
+        return
+    erwartet = {'ort_' + str(i) for i in alt}
+    if set(felder) != erwartet | {'kauf_ort', 'teilmenge'}:
+        raise EinkaufslistenKonflikt('Bitte die Seite neu laden.')
+    mengen = {i:kaufmenge_validieren(felder['ort_'+str(i)]) for i in alt}
+    if felder['kauf_ort']:
+        gid = _id(felder['kauf_ort'])
+        g = s.scalar(select(Geschaeft).where(Geschaeft.id == gid, Geschaeft.haushalt_id == hid,
+                                            Geschaeft.aktiv.is_(True)))
+        if not g or gid in alt:
+            raise EinkaufslistenValidierungsfehler('Bitte eine verfügbare neue Filiale wählen.')
+        wert = felder['teilmenge'].strip()
+        mengen[gid] = menge_validieren(wert) if wert else gesamt - sum(mengen.values())
+        if mengen[gid] <= 0:
+            raise EinkaufslistenValidierungsfehler('Bitte die Gesamtmenge erhöhen oder vorhandene Mengen anpassen.')
+    elif felder['teilmenge'].strip():
+        raise EinkaufslistenValidierungsfehler('Für die Teilmenge fehlt das Geschäft.')
+    if sum(mengen.values()) > gesamt:
+        raise EinkaufslistenValidierungsfehler('Filialmengen übersteigen die gekaufte Gesamtmenge.')
+    for i, wert in mengen.items():
+        if i not in alt:
+            s.add(Einkaufsort(position_id=p.id, geschaeft_id=i, menge=wert))
+        else:
+            g = s.get(Geschaeft, i)
+            if not g or g.haushalt_id != hid or (not g.aktiv and wert > alt[i].menge):
+                raise EinkaufslistenKonflikt('Eine deaktivierte Filiale kann keine weitere Menge erhalten.')
+            if wert:
+                alt[i].menge = wert
+            else:
+                s.delete(alt[i])
+
+
+def einkaufsstatus_speichern(uid, hid, lid, pid, version, aktion, menge='', geschaeft_id='', neues_geschaeft='', orte=None):
     with _transaktion(schreibend=True) as s:
         liste, rolle, v, p = _statusposition(s, uid, hid, lid, pid)
         _version_pruefen(version, v.version)
@@ -371,6 +417,7 @@ def einkaufsstatus_speichern(uid, hid, lid, pid, version, aktion, menge='', gesc
             raise EinkaufslistenValidierungsfehler('Ungültige Aktion.')
         neuer_status = ('storniert' if aktion == 'stornieren' else 'offen' if gekauft == 0 else
                         'erledigt' if gekauft >= p.menge_geplant else 'teilweise')
+        _orte_speichern(s, p, hid, gekauft, orte)
         p.menge_gekauft = gekauft
         if neuer_status == 'erledigt':
             if p.status != 'erledigt' or p.erledigt_am is None or p.erledigt_von_id is None:

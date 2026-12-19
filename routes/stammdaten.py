@@ -168,8 +168,9 @@ def einkauf(liste_id, position_id):
                 f = _form({'version', 'aktion'})
                 svc.einkaufsstatus_speichern(uid, hid, lid, pid, f['version'], f['aktion'])
             else:
-                f = _form({'version', 'aktion', 'menge_gekauft', 'geschaeft_id', 'neues_geschaeft'})
-                svc.einkaufsstatus_speichern(uid, hid, lid, pid, f['version'], f['aktion'], f['menge_gekauft'], f['geschaeft_id'], f['neues_geschaeft'])
+                extra = {k for k in request.form if k.startswith('ort_') or k in ('teilmenge','kauf_ort')}
+                f = _form({'version', 'aktion', 'menge_gekauft', 'geschaeft_id', 'neues_geschaeft'} | extra)
+                svc.einkaufsstatus_speichern(uid, hid, lid, pid, f['version'], f['aktion'], f['menge_gekauft'], f['geschaeft_id'], f['neues_geschaeft'], {k:f[k] for k in extra} if extra else None)
             flash('Einkaufsstatus gespeichert.', 'success')
             return redirect(url_for('einkaufslisten.detail', einkaufsliste_id=lid, haushalt_id=hid), code=303)
         v, p, geschaefte, admin = svc.einkaufsformular(uid, hid, lid, pid)

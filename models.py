@@ -894,3 +894,12 @@ class ArtikelAlias(db.Model):
             name="ck_artikel_alias_quelle"
         ),
     )
+
+class Einkaufsort(db.Model):
+    """Manuell erfasste Menge pro Filiale, unabhängig vom geplanten Geschäft."""
+    __tablename__ = 'einkaufsorte'
+    position_id = db.Column(db.Integer, db.ForeignKey('einkaufspositionen.id'), primary_key=True)
+    geschaeft_id = db.Column(db.Integer, db.ForeignKey('geschaefte.id'), primary_key=True, index=True)
+    menge = db.Column(db.Numeric(12, 3), nullable=False)
+    __table_args__ = (db.CheckConstraint('menge > 0 AND menge <= 999999999.999',
+                                         name='ck_einkaufsort_menge'),)

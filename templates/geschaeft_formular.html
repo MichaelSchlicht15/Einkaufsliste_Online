@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% set titel={'neu':'Geschäft anlegen','bearbeiten':'Geschäft bearbeiten','loeschen':'Geschäft löschen'}.get(aktion,'Status ändern') %}
+{% block title %}{{ titel }}{% endblock %}
+{% block content %}
+<section class="app-section">
+  <div class="app-section-heading"><h2>{{ titel }}</h2><p>{{ haushalt.name }}</p></div>
+  <div class="app-panel">
+    {% if fehler %}<p class="message message-error" role="alert">{{ fehler }}</p>{% endif %}
+    <form class="auth-form app-form" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ d.version }}">
+      {% if aktion=='loeschen' %}
+        <p>{{ d.name }} · {{ d.filiale or '' }} · {{ d.strasse or '' }} {{ d.hausnummer or '' }} {{ d.postleitzahl or '' }} {{ d.ort or '' }}</p>
+        <label><input type="checkbox" required name="bestaetigt" value="ja"> Dieses Geschäft unwiderruflich löschen. Verknüpfte Geschäfte können nur deaktiviert werden.</label>
+      {% elif aktion in ['neu','bearbeiten'] %}
+        <p>* Pflichtfeld. Für mehrere Filialen derselben Kette bitte unterschiedliche Filialnamen oder Adressen verwenden.</p>
+        {% for k,label in [('name','Name *'),('filiale','Filiale'),('strasse','Straße'),('hausnummer','Hausnummer'),('postleitzahl','Postleitzahl'),('ort','Ort'),('land','Land'),('breitengrad','Breitengrad (−90 bis 90)'),('laengengrad','Längengrad (−180 bis 180)')] %}
+          {% if k=='breitengrad' %}<h3>Standort der Filiale (optional)</h3><p>Beide Werte oder keinen eintragen. Komma oder Punkt und bis zu sechs Nachkommastellen sind möglich.</p>{% endif %}
+          <div class="form-group"><label for="{{ k }}">{{ label }}</label><input id="{{ k }}" name="{{ k }}" type="text" maxlength="{{ felder[k] }}" value="{{ d[k] if d.get(k) is not none else '' }}" {% if k=='name' %}required{% endif %}></div>
+        {% endfor %}
+      {% endif %}
+      <div class="app-form-actions">{% if aktion in ['neu','bearbeiten','loeschen'] %}<button class="home-button home-button-primary">{{ 'Endgültig löschen' if aktion=='loeschen' else 'Speichern' }}</button>{% endif %}
+      <a class="home-button home-button-secondary" href="{{ url_for('geschaefte.liste',haushalt_id=haushalt.haushalt_id,sicht='alle') }}">Zurück zur Übersicht</a></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

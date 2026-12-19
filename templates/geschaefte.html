@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Geschäfte &amp; Standorte{% endblock %}
+{% block content %}
+<section class="app-section">
+  <div class="app-section-heading"><h2>Geschäfte &amp; Standorte</h2></div>
+  {% if auswahl is defined %}
+    <p>Bitte einen Haushalt auswählen.</p>
+    {% for h in auswahl %}<a class="home-button home-button-secondary" href="{{ url_for('geschaefte.liste',haushalt_id=h.haushalt_id) }}">{{ h.name }}</a>
+    {% else %}<a href="{{ url_for('haushalte.uebersicht') }}">Haushalt einrichten</a>{% endfor %}
+  {% else %}
+    {% set hid = haushalt.haushalt_id %}
+    <p>{{ haushalt.name }}</p>
+    {% if haushalt.ist_administrator %}<a class="home-button home-button-primary" href="{{ url_for('geschaefte.formular',haushalt_id=hid) }}">+ Neues Geschäft</a>{% endif %}
+    <form class="app-panel auth-form app-form" method="get">
+      <input type="hidden" name="haushalt_id" value="{{ hid }}">
+      <div class="form-group"><label for="q">Geschäft, Filiale oder Adresse</label><input id="q" name="q" type="search" maxlength="200" value="{{ q }}"></div>
+      <div class="form-group"><label for="sicht">Status</label><select id="sicht" name="sicht">{% for k,v in [('aktiv','Aktiv'),('inaktiv','Deaktiviert'),('alle','Alle')] %}<option value="{{ k }}" {% if sicht==k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div class="app-form-actions"><button class="home-button home-button-primary">Suchen</button><a class="home-button home-button-secondary" href="{{ url_for('geschaefte.liste',haushalt_id=hid) }}">Zurücksetzen</a></div>
+    </form>
+    <h3>Geschäfte ({{ shops|length }})</h3>
+    <div class="shopping-list-grid">
+    {% for g in shops %}
+      <article class="app-panel katalog-karte">
+        <h4>{{ g.name }}{% if g.filiale %} · {{ g.filiale }}{% endif %}</h4>
+        <p class="app-status {{ 'app-status-active' if g.aktiv else 'app-status-archived' }}">{{ 'Aktiv' if g.aktiv else 'Deaktiviert' }}</p>
+        <p>{{ g.strasse or '' }} {{ g.hausnummer or '' }}<br>{{ g.postleitzahl or '' }} {{ g.ort or '' }} {{ g.land or '' }}</p>
+        {% if g.breitengrad is not none and g.laengengrad is not none %}<p>Standort (Breite / Länge)<br>{{ g.breitengrad }} / {{ g.laengengrad }}</p>{% endif %}
+        {% if haushalt.ist_administrator %}
+        <div class="listenverwaltung-aktionen">
+          <a class="home-button home-button-secondary" href="{{ url_for('geschaefte.formular',ident=g.id,aktion='bearbeiten',haushalt_id=hid) }}">Bearbeiten</a>
+          <form method="post" action="{{ url_for('geschaefte.formular',ident=g.id,aktion='deaktivieren' if g.aktiv else 'aktivieren',haushalt_id=hid) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ g.version }}">
+            <button class="home-button home-button-secondary">{{ 'Deaktivieren' if g.aktiv else 'Reaktivieren' }}</button>
+          </form>
+          <a class="home-button home-button-secondary" href="{{ url_for('geschaefte.formular',ident=g.id,aktion='loeschen',haushalt_id=hid) }}">Löschen …</a>
+        </div>
+        {% endif %}
+      </article>
+    {% else %}<p class="app-panel">Keine passenden Geschäfte vorhanden.</p>{% endfor %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

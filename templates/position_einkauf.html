@@ -8,7 +8,39 @@
    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="version" value="{{ verwaltung.version }}">
    <div class="form-group"><label for="kaufmenge">Gekaufte Gesamtmenge ({{ position.einheit }})</label><input id="kaufmenge" name="menge_gekauft" value="{{ position.menge }}" maxlength="13" inputmode="decimal" required aria-describedby="kauf-hinweis"><p class="app-field-hint" id="kauf-hinweis">0 = offen, weniger als geplant = teilweise, mindestens geplante Menge = erledigt. Eingabe ersetzt die bisherige manuelle Gesamtmenge.</p></div>
    <div class="form-group"><label for="geschaeft">Geplantes Geschäft</label><select id="geschaeft" name="geschaeft_id"><option value="">Nicht festgelegt</option>{% for g in geschaefte %}<option value="{{ g.id }}" {% if g.id == position.geschaeft_id %}selected{% endif %}>{{ g.name }}{% if not g.aktiv %} (deaktiviert){% endif %}</option>{% endfor %}</select></div>
-   {% if administrator %}<div class="form-group"><label for="neues-geschaeft">Neues Geschäft (optional, nur Name)</label><input id="neues-geschaeft" name="neues_geschaeft" maxlength="150" aria-describedby="geschaeft-hinweis"><p class="app-field-hint" id="geschaeft-hinweis">Bei Neuanlage oben „Nicht festgelegt“ auswählen. Vollständige Geschäftsverwaltung folgt in Phase 6.6.</p></div>{% else %}<input type="hidden" name="neues_geschaeft" value="">{% endif %}
+   {% if administrator %}<div class="form-group"><label for="neues-geschaeft">Neues Geschäft (optional, nur Name)</label><input id="neues-geschaeft" name="neues_geschaeft" maxlength="150" aria-describedby="geschaeft-hinweis"><p class="app-field-hint" id="geschaeft-hinweis">Bei Neuanlage oben „Nicht festgelegt“ auswählen. Weitere Filialen unter „Geschäfte &amp; Standorte“ anlegen.</p></div>{% else %}<input type="hidden" name="neues_geschaeft" value="">{% endif %}
+   {% if position.orte is not none %}
+   <section aria-labelledby="ort-titel">
+     <h3 id="ort-titel">Tatsächlich gekauft</h3>
+     <p>Die Gesamtmenge oben umfasst alle Filialen. Eine 0 entfernt die jeweilige Zuordnung.</p>
+     {% for o in position.orte %}
+     <div class="form-group">
+       <label for="ort_{{ o.id }}">{{ o.name }}{% if not o.aktiv %} (deaktiviert){% endif %} · {{ position.einheit }}</label>
+       <input id="ort_{{ o.id }}" name="ort_{{ o.id }}" required maxlength="13" inputmode="decimal" value="{{ o.menge|string|replace('.', ',') }}">
+     </div>
+     {% endfor %}
+     <div class="form-group">
+       <label for="kauf-ort">Weitere Filiale auswählen</label>
+       <select id="kauf-ort" name="kauf_ort">
+         <option value="">Keine weitere Zuordnung</option>
+         {% for g in geschaefte if g.aktiv and g.id not in (position.orte|map(attribute='id')|list) %}
+           <option value="{{ g.id }}" {% if g.lat is not none and g.lon is not none %}data-lat="{{ g.lat }}" data-lon="{{ g.lon }}"{% endif %}>{{ g.name }}</option>
+         {% endfor %}
+       </select>
+     </div>
+     <div class="form-group">
+       <label for="teilmenge">Teilmenge dieser Filiale ({{ position.einheit }})</label>
+       <input id="teilmenge" name="teilmenge" maxlength="13" inputmode="decimal" aria-describedby="teil-hinweis">
+       <p id="teil-hinweis">Leer lassen, um die gesamte noch nicht zugeordnete Menge der ausgewählten Filiale zuzuweisen. Für eine weitere Filiale speichern und erneut öffnen.</p>
+     </div>
+     <div id="standort" hidden>
+       <p>Einmalige Standortabfrage für noch nicht zugeordnete Filialen. Die App berechnet Entfernungen auf diesem Gerät. Sie speichert und übermittelt deinen Standort nicht.</p>
+       <button class="home-button home-button-secondary" type="button" id="orten">Filialen in der Nähe suchen</button>
+       <p role="status" id="ort-info"></p><div id="ort-treffer" class="app-form-actions"></div>
+     </div>
+     <script defer src="{{ url_for('static',filename='js/standort.js') }}"></script>
+   </section>
+   {% else %}<p>Die Filialzuordnung wird nach dem Datenbank-Update verfügbar.</p>{% endif %}
    <div class="app-form-actions"><button class="home-button home-button-primary" type="submit" name="aktion" value="speichern">Speichern</button>{% if position.status in ('offen','storniert') %}<button class="home-button home-button-secondary" type="submit" name="aktion" value="stornieren">Stornieren (ohne Kauf)</button>{% endif %}</div>
    <p class="app-field-hint">Speichern mit 0 öffnet eine manuell stornierte Position wieder. Verknüpfte Kaufdaten werden nicht geändert.</p>
  </form><div class="app-form-actions"><a class="home-button home-button-secondary" href="{{ url_for('einkaufslisten.detail', einkaufsliste_id=verwaltung.liste.id, haushalt_id=haushalt.haushalt_id) }}">Zurück zur Liste</a></div></section>

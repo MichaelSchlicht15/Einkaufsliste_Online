@@ -389,6 +389,8 @@ def create_app():
     app.register_blueprint(haushalte_bp)
     app.register_blueprint(einkaufslisten_bp)
     app.register_blueprint(stammdaten_bp)
+    from routes.geschaefte import bp as geschaefte_bp
+    app.register_blueprint(geschaefte_bp)
 
 
     # ========================================================
