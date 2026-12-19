@@ -1622,3 +1622,38 @@ Der Browserbericht vom 19.12.2026 enthält 48 unterschiedliche Messungen ohne Hi
 ### Offene Praxistests
 
 Der vollständige Betrieb mit regulärer Anmeldung, die Kamera des Samsung S23 Plus und die Erkennungsqualität echter Supermarktbelege sind gesondert zu prüfen. Die OCR ist regelbasiert und erfordert menschliche Kontrolle. Keine Produktionsfreigabe. Die Sicherung enthält Quellcode und Dokumentation. Datenbank, Belegdateien, Sprachmodelle und lokale Testprotokolle bleiben außerhalb des Commits.
+
+
+## Phase 6.8 - Preisdaten, Dashboard, Budget und Exporte
+
+Das Dashboard wertet bestätigte EUR-Bons des eigenen Haushalts aus. Zeitraum, Filiale, Kategorie, Artikel, Rabatte und Zusatzkäufe lassen sich eingrenzen. Bei Artikelfiltern entfallen separate Rabatt- und Pfandzeilen.
+
+Haushaltsadministratoren verwalten das monatliche Budget. Die Ampel zeigt unter 70 % Grün, ab 70 % Gelb, ab 90 % Orange und ab 100 % Rot. Dashboardfilter ändern die Budgetberechnung nicht. Bons ohne Einkaufsdatum bleiben dabei außen vor.
+
+Excel mit neun Tabellenblättern benötigt openpyxl. Die Positions-CSV verwendet UTF-8 mit BOM, Semikolon und Dezimalkomma. Heruntergeladene Kopien müssen selbst geschützt und gelöscht werden.
+
+Die Bonbereinigung nach zwölf Kalendermonaten begrenzt die Preishistorie. Sie läuft bei Zugriff oder per Bereinigungsbefehl. Die Budgetdaten bleiben separat in instance/monatsbudget.sqlite3 gespeichert.
+
+
+### Stand und Freigabe am 19.12.2026
+
+| Abschnitt | Ergebnis |
+|---|---|
+| 6.8.1–4 | Datenbasis, Kennzahlen, Monatsausgaben, Artikel- und Filialvergleich |
+| 6.8.5–7 | Preisverlauf, Einsparpotenzial, Rabatte, Planung, Kategorien und Zusatzkäufe |
+| 6.8.8 | Wiederkehrendes Monatsbudget, Berechtigungen und Ampel |
+| 6.8.9–11 | Neun Kennzahlenkarten, acht Diagramme, erweiterte Filter, Excel und CSV |
+| 6.8.12 | Automatische Prüfungen bestanden, Sichtprüfung und Excel durch Michael Schlicht ohne Auffälligkeiten freigegeben |
+| 6.8.13 | Wiederholungstests, Dokumentation und versionierte Sicherung |
+
+### Prüfprotokoll 6.8.12
+
+49 Projektdateien verifiziert, 134 HTTP-Prüfungen im Regressionstest sowie Bon-, OCR-, Rechte- und Exporttests. Simulierte Anmeldung und künstliche Daten. Abbruch- und Dateifehler wurden gezielt ausgelöst.
+
+Der Test über zwölf Monate umfasste 1.000 Bons, 100 Artikel, 15 Kategorien, zehn Filialen, sechs Benutzer und drei Haushalte. 10.250 Positionen einschließlich 250 Rabattzeilen ergaben in Dashboard, Excel und CSV jeweils 65.905,36 EUR. Differenz 0,00 EUR. 20.500 Positionsbeträge geprüft. Fünf Budgetzustände und acht Grenzfälle getestet.
+
+Alle 72 Browsermessungen bestanden. Zwölf Ansichten wurden jeweils bei 320, 360, 412, 768, 1366 und 1920 Pixeln geprüft. Lokale Laufzeiten im Test betrugen 1,728 s für das Dashboard, 11,902 s für Excel und 1,398 s für CSV.
+
+### Grenzen und nächste Prüfungen
+
+Keine Produktionsfreigabe. Für Phase 6.9 bleiben reguläre Anmeldung, Kameratest am Samsung S23 Plus, echte Bons, Sicherheitsprüfung und Wiederherstellung von Hauptdatenbank, Budgetdatenbank und Bondateien offen. Excel-Laufzeit und Fortschrittsanzeige prüfen. Die Git-Sicherung umfasst nur Quelltext und Dokumentation. Der Push ist erst nach Abgleich der Commit-IDs bestätigt.

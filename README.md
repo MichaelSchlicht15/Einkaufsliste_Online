@@ -1357,3 +1357,14 @@ Die Anwendung liest JPG, PNG und PDF lokal ein. Für Bilder und Scans wird Tesse
 Alle Mitglieder des Haushalts können die Bons im Archiv einsehen. Die Frist beträgt zwölf Kalendermonate ab Upload. Beim ersten regulären Zugriff und danach bei Nutzung etwa stündlich prüft die App den Ablauf. Ohne laufende Anwendung erfolgt die Bereinigung beim nächsten Zugriff. Nach Fehlern versucht die App es bei Nutzung nach fünf Minuten erneut.
 
 Die Bereinigung entfernt die Originaldatei, den OCR-Text, den Bon, seine Positionen, Kaufzuordnungen und zugehörige OCR-Aliasnamen. Sie zieht die gebuchten Mengen von den Listen- und Filialmengen ab. Dadurch können auch ältere Positionen wieder offen sein. Manuelle Mengen, unabhängige Listen und Artikel bleiben bestehen. Externe Sicherungen und separat gespeicherte Downloads sind ausgenommen.
+
+
+## Phase 6.8 - Preisdaten, Dashboard, Budget und Exporte
+
+Das Dashboard wertet bestätigte EUR-Bons des eigenen Haushalts aus. Zeitraum, Filiale, Kategorie, Artikel, Rabatte und Zusatzkäufe lassen sich eingrenzen. Bei Artikelfiltern entfallen separate Rabatt- und Pfandzeilen.
+
+Haushaltsadministratoren verwalten das monatliche Budget. Die Ampel zeigt unter 70 % Grün, ab 70 % Gelb, ab 90 % Orange und ab 100 % Rot. Dashboardfilter ändern die Budgetberechnung nicht. Bons ohne Einkaufsdatum bleiben dabei außen vor.
+
+Excel mit neun Tabellenblättern benötigt openpyxl. Die Positions-CSV verwendet UTF-8 mit BOM, Semikolon und Dezimalkomma. Heruntergeladene Kopien müssen selbst geschützt und gelöscht werden.
+
+Die Bonbereinigung nach zwölf Kalendermonaten begrenzt die Preishistorie. Sie läuft bei Zugriff oder per Bereinigungsbefehl. Die Budgetdaten bleiben separat in instance/monatsbudget.sqlite3 gespeichert.

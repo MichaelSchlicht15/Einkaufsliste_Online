@@ -399,6 +399,8 @@ def create_app():
     app.register_blueprint(geschaefte_bp)
     from routes.bons import bp as bons_bp
     app.register_blueprint(bons_bp)
+    from routes.preise import bp as preise_bp
+    app.register_blueprint(preise_bp)
 
 
     # ========================================================

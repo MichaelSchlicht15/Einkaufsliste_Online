@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+{% block title %}Preise &amp; Ausgaben{% endblock %}
+{% block content %}
+<section class="app-section" style="overflow-wrap:anywhere;min-width:0">
+<h2>Preise &amp; Ausgaben</h2>
+{% if auswahl is defined %}
+{% for h in auswahl %}<a class="home-button home-button-secondary" href="{{ url_for('preise.index',haushalt_id=h.haushalt_id) }}">{{ h.name }}</a>
+{% else %}<a href="{{ url_for('haushalte.uebersicht') }}">Haushalt einrichten</a>{% endfor %}
+{% else %}
+<p>{{ haushalt.name }} · Bestätigte EUR-Bons innerhalb der Aufbewahrungsfrist</p>
+{% macro pct(wert) %}{{ ('%.2f'|format(wert))|replace('.',',') ~ ' %' if wert is not none else '–' }}{% endmacro %}
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:14px}
+.pgrid>*{min-width:0}.pgrid.tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.pcard{border:1px solid #494949;border-radius:14px;padding:17px;background:#202124;color:#f5f5f5}
+.pcard small,.muted67{color:#c4c9d0;font-size:.88rem}.pcard h3{margin:0 0 14px;font-size:1.04rem}
+.pcard strong{display:block;font-size:1.38rem;line-height:1.4;margin-top:6px;color:#ffab57}
+.pcard svg{width:100%;display:block}.pcard .donut{max-width:145px;margin:6px auto 16px}
+.plabel{display:flex;justify-content:space-between;gap:8px;margin:9px 0 4px;font-size:.9rem}.plabel b{flex-shrink:0;max-width:60%}
+.ptrack{height:7px;background:#42454a;border-radius:7px;overflow:hidden}.ptrack i{display:block;height:100%;background:#ff983d}
+.pgrid input,.pgrid select{box-sizing:border-box;width:100%;min-width:0;max-width:100%;padding:10px;background:#151617;color:white;border:1px solid #666;border-radius:8px}
+.pcard summary{cursor:pointer;color:#ffb775}.pcard progress{width:100%}.filters68 label{display:grid;gap:4px;min-width:0}
+.pcard .column{display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:70px;font-size:13px;gap:4px}
+.pcard .column i{width:28px;background:#64d5c0;border-radius:4px 4px 0 0}
+.pcard table{width:100%;border-collapse:collapse;font-size:.9rem;white-space:nowrap}.pcard td,.pcard th{text-align:left;padding:9px;border-bottom:1px solid #484848}
+@media(min-width:900px){.pgrid.tiles:has(>label),.pgrid.tiles:has(>.pcard){grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+{% macro spark(points) %}
+{% if points %}
+<svg viewBox="0 0 400 145" role="img" aria-label="Verlauf. Genaue Werte unter Messpunkte">
+{% for y in [20,70,120] %}<path stroke="#47494c" d="M12 {{ y }} H388"/>{% endfor %}
+<polyline fill="none" stroke="#ff983d" stroke-width="3" points="{% for x,y,k,v in points %}{{ x }},{{ y }} {% endfor %}"/>
+{% for x,y,k,v in points %}<circle cx="{{ x }}" cy="{{ y }}" r="4" fill="#ffb765"><title>{{ k }} · {{ euro(v,4) }}</title></circle>{% endfor %}
+</svg>
+<div class="plabel"><span>{{ points[0][2] }}</span><b>{{ points[-1][2] }}</b></div>
+<details><summary>Messpunkte ({{ points|length }})</summary>
+{% for x,y,k,v in points %}<div class="plabel"><span>{{ k }}</span><b>{{ euro(v,4) }}</b></div>{% endfor %}</details>
+{% else %}Keine datierten Werte{% endif %}
+{% endmacro %}
+<form method="get" class="pcard filters68">
+<input type="hidden" name="haushalt_id" value="{{ haushalt.haushalt_id }}">
+<div class="pgrid tiles">
+{% for key,title,options in [('zeit','Zeitraum',periods),('ort','Filiale',shops),('kat','Kategorie',cats),('art','Artikel',choices)] %}
+<label>{{ title }}<select name="{{ key }}">
+{% if key!='zeit' %}<option value="">Alle</option>{% endif %}
+{% for id,name in options.items() %}<option value="{{ id }}" {{ 'selected' if request.args.get(key,'')==id }}>{{ name }}</option>{% endfor %}
+</select></label>{% endfor %}
+<label>Von<input type="date" name="von" value="{{ request.args.get('von','') }}"></label>
+<label>Bis einschließlich<input type="date" name="bis" value="{{ request.args.get('bis','') }}"></label>
+</div>
+<p class="muted67">Schnellzeiträume haben Vorrang vor den Datumsfeldern. Bei Datumsfiltern entfallen Bons ohne Einkaufsdatum.</p>
+{% for key,label in [('rabatt','Nur Bons mit Rabatt'),('extra','Nur Zusatzkäufe')] %}
+<label style="display:inline-block;margin:0 16px 12px 0"><input type="checkbox" name="{{ key }}" value="1" {{ 'checked' if request.args.get(key) }}> {{ label }}</label>{% endfor %}
+<div class="pgrid tiles"><button class="home-button home-button-primary">Auswerten</button>
+<a class="home-button home-button-secondary" href="{{ url_for('preise.index',haushalt_id=haushalt.haushalt_id) }}">Zurücksetzen</a></div>
+</form>
+<p>{{ labels }} · {{ von or 'Anfang' }} bis {{ bis or 'Ende' }}</p>
+{% if teil %}<p>Ausgewählte Artikelzeilen vor separaten Bonrabatten. Pfand, Retouren und separate Rabattzeilen bleiben außen vor.</p>{% endif %}
+<div class="pgrid tiles">
+{% for name,value in [('Artikelwert' if teil else 'Ausgaben',euro(d.summe)),('Bons',d.anzahl),('Ø je Bon',euro(d.mittel) if d.anzahl else '–'),('Rabatte', '–' if teil else euro(x.rabatt)),('Potenzial · letzte Käufe',euro(chart.potential)),('Monatsbudget',euro(b.limit) if b.limit else 'Offen'),('Restbudget',euro(b.rest) if b.limit else '–'),('Verbrauch',pct(b.pct) if b.limit else '–'),('Monatsprognose',euro(b.prognose))] %}
+<div class="pcard"><small>{{ name }}</small><strong>{{ value }}</strong></div>{% endfor %}
+</div>
+<p class="muted67">Budget und Prognose gelten immer für den gesamten Haushalt im laufenden Monat. Potenzial auf Basis historischer Filialpreise.</p>
+{% if d.anzahl %}
+<div class="pgrid">
+<article class="pcard"><h3>Monatsverlauf</h3>{{ spark(chart.months) }}</article>
+<article class="pcard"><h3>Preis je Einheit</h3>
+{% for name,unit,points in chart.history %}<details {{ 'open' if loop.first }}><summary>{{ name }} · je {{ unit }}</summary>{{ spark(points) }}</details>{% else %}Keine datierten Artikelpreise{% endfor %}</article>
+{% for title,values in [('Artikel nach Kategorie',chart.cats),('Listenartikel und Zusatzkäufe',chart.splits)] %}
+<article class="pcard"><h3>{{ title }}</h3>
+{% if values %}<svg class="donut" viewBox="0 0 120 120" aria-hidden="true">
+{% for k,v,color,start,part in values %}<circle cx="60" cy="60" r="48" transform="rotate(-90 60 60)" fill="none" stroke="{{ color }}" stroke-width="17" pathLength="100" stroke-dasharray="{{ part }} {{ 100-part }}" stroke-dashoffset="{{ -start }}"/>{% endfor %}
+</svg>{% endif %}
+{% for k,v,color,start,part in values %}<div class="plabel"><span><span style="color:{{ color }}">●</span> {{ k }} · {{ pct(part) }}</span><b>{{ euro(v) }}</b></div>{% else %}Keine positiven Artikelbeträge{% endfor %}
+</article>{% endfor %}
+{% for title,values,money in chart.bars %}
+<article class="pcard"><h3>{{ title }} · Top 10</h3>
+{% for k,v in values[:10] %}<div class="plabel"><span>{{ k }}</span><b>{{ euro(v) if money else v|string+' Bons' }}</b></div>
+<div class="ptrack"><i style="width:{{ (100*v/values[0][1])|int if v>0 and values[0][1]>0 else 0 }}%"></i></div>{% else %}Keine Werte{% endfor %}</article>{% endfor %}
+<article class="pcard"><h3>Rabatte je Monat</h3>
+<div style="display:flex;gap:10px;overflow:auto;padding-bottom:8px">{% for k,v,height in chart.discounts %}<div class="column"><b>{{ euro(v) }}</b><i style="height:{{ height }}px"></i>{{ k }}</div>{% else %}{{ 'Bei Positionsfiltern ausgeblendet' if teil else 'Keine Rabattzeilen' }}{% endfor %}</div></article>
+<article class="pcard"><h3>Budget · {{ b.monat }}</h3>
+{% if b.limit %}<strong>{{ pct(b.pct) }}</strong><progress style="accent-color:{{ b.farbe }}" max="100" value="{{ b.balken }}"></progress><p>{{ b.status }}</p>{{ euro(b.ist) }} von {{ euro(b.limit) }}{% else %}Kein Budget festgelegt{% endif %}</article>
+</div>
+<details class="pcard"><summary>Einkaufspositionen ({{ chart.rows|length }})</summary>
+<div tabindex="0" role="region" aria-label="Positionen horizontal scrollen" style="overflow:auto;max-height:420px">
+<table>{% for row in chart.tab['Einkaufspositionen'] %}{% set header=loop.first %}<tr>{% for cell in row %}{% if header %}<th>{{ cell }}</th>{% else %}<td>{{ cell if cell is not none else '–' }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</table></div></details>
+{% endif %}
+<form class="pcard" method="post" action="{{ url_for('preise.export',**request.args.to_dict()) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h3>Aktuelle Auswahl exportieren</h3>
+<p>Downloads bleiben nach der automatischen Löschung in der App erhalten. Excel enthält auch das Haushaltsbudget, CSV nur die gefilterten Positionen. Änderungen zuerst mit „Auswerten“ anwenden.</p>
+<div class="pgrid tiles"><button class="home-button home-button-primary" name="typ" value="xlsx">Excel · 9 Blätter</button>
+<button class="home-button home-button-secondary" name="typ" value="csv">CSV · Positionen</button></div>
+</form>
+<article class="app-panel" style="min-width:0">
+<h3>Haushaltsbudget · {{ b.monat }}</h3>
+<p>Alle Filialen, unabhängig von den Filtern. Bis heute {{ euro(b.ist) }} · ganzer Vormonat {{ euro(b.vor) }} · Differenz {{ euro(b.diff) }}</p>
+{% if b.offen %}<p>{{ b.offen }} Belege ohne Einkaufsdatum sind im Budget nicht enthalten.</p>{% endif %}
+{% if b.limit %}
+<p style="background:{{ b.farbe }};color:white;padding:10px;border-radius:8px"><strong>{{ b.status }}</strong> · {{ pct(b.pct) }}</p>
+<progress aria-label="Budgetverbrauch" max="100" value="{{ b.balken }}" style="width:100%;accent-color:{{ b.farbe }}"></progress>
+<p>Budget {{ euro(b.limit) }} · Rest {{ euro(b.rest) }}</p>
+<p>{{ b.tage }} Tage einschließlich heute · verfügbar pro Tag {{ euro(b.tag) }}</p>
+<p>Hochrechnung {{ euro(b.prognose) }} bei gleichem Tagesschnitt · erwartete Überschreitung {{ euro(b.plus) }}</p>
+{% else %}<p>Kein Monatsbudget eingestellt.</p>{% endif %}
+{% if haushalt.ist_administrator %}
+<form method="post" class="auth-form app-form" action="{{ url_for('preise.budget',haushalt_id=haushalt.haushalt_id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="stand" value="{{ stand }}">
+<label>Wiederkehrender Monatsbetrag in Euro<input name="betrag" inputmode="decimal" maxlength="10" value="{{ (b.limit|string)|replace('.',',') if b.limit else '' }}"></label>
+<button name="aktion" value="speichern" class="home-button home-button-primary">Budget speichern</button>
+{% if b.limit %}<button name="aktion" value="entfernen" class="home-button home-button-secondary">Budget entfernen</button>{% endif %}
+</form>
+{% endif %}
+</article>
+{% if d.anzahl %}
+<article class="app-panel"><h3>Ausgaben · {{ euro(d.summe) }}</h3>
+<p>{{ d.anzahl }} Belege · Ø {{ euro(d.mittel) }} je Bon</p>
+{% if not teil %}<p>Bereits enthalten</p>
+<p>Rabatte {{ euro(d.rabatt) }} · Pfand {{ euro(d.pfand) }} · Retouren {{ euro(d.retoure) }}</p>{% endif %}</article>
+<article class="app-panel"><h3>Nach Monat</h3>
+{% for monat,wert in d.monate %}<p>{{ monat or 'Ohne Einkaufsdatum' }} · <strong>{{ euro(wert) }}</strong></p>{% endfor %}</article>
+<article class="app-panel"><h3>Nach Filiale</h3>
+{% for gid,wert in d.filialen %}<p>{{ shops.get(gid|string,'Ohne Filiale') }} · <strong>{{ euro(wert) }}</strong></p>{% endfor %}</article>
+<details class="app-panel"><summary>Preisentwicklung und Vergleich</summary>
+<p>Datierte Einkäufe im Filter. Bei gleichem Datum entscheidet die Uhrzeit, dann die Erfassungsreihenfolge. Das Potenzial vergleicht die letzte Menge mit dem niedrigsten beobachteten Filialpreis. Aktuelle Angebote können abweichen.</p>
+{% for t in x.trends %}
+<h4>{{ t.name }} je {{ t.unit }}</h4>
+<p>Zuletzt {{ euro(t.aktuell,4) }} am {{ t.datum.strftime('%d.%m.%Y') }}</p>
+{% if t.alt is not none %}<p>Zuvor {{ euro(t.alt,4) }} am {{ t.vorher.strftime('%d.%m.%Y') }} · Änderung {{ euro(t.diff,4) }} ({{ pct(t.pct) }})</p>{% else %}<p>Erste Beobachtung</p>{% endif %}
+<p>Gewichtetes Mittel {{ euro(t.mittel,4) }} · Höchstpreis {{ euro(t.maximum,4) }}</p>
+{% if t.filiale %}<p>Niedrigster Filialpreis {{ euro(t.minimum,4) }} · {{ shops.get(t.filiale|string,'Unbekannt') }} · Potenzial {{ euro(t.potential) }}</p>{% endif %}
+{% else %}<p>Kein vergleichbarer datierter Artikel.</p>{% endfor %}
+</details>
+<details class="app-panel"><summary>Rabatte und Planpreise</summary>
+{% if not teil %}<p>{{ x.mit }} Bons mit und {{ x.ohne }} ohne ausgewiesenen Nachlass. Rabatt {{ euro(x.rabatt) }} · {{ pct(x.quote) }} des Betrags vor Abzug.</p>
+{% for k,v in x.filialrabatt %}<p>{{ shops.get(k|string,'Ohne Filiale') }} · {{ euro(v) }}</p>{% endfor %}
+{% for k,v in x.monatsrabatt %}<p>{{ k }} · {{ euro(v) }}</p>{% endfor %}
+{% endif %}<h4>Plan und Einkauf je Einheit</h4>
+{% for name,unit,plan,ist,diff in x.vergleich %}<p>{{ name }} je {{ unit }} · geplant {{ euro(plan,4) }} · bezahlt {{ euro(ist,4) }} · Differenz {{ euro(diff,4) }}</p>
+{% else %}<p>Keine passenden Planpreise hinterlegt.</p>{% endfor %}
+</details>
+<details class="app-panel"><summary>Kategorien und Einkaufsverhalten</summary>
+<p>Artikelwert {{ euro(x.ware) }} ohne separate Rabatte, Pfand oder Retouren. Anteile beziehen sich auf diesen Wert.</p>
+{% for k,v in x.kategorien %}<p>{{ k }} · {{ euro(v) }} · {{ pct(v*100/x.ware if x.ware else none) }}</p>{% endfor %}
+<p>Davon Zusatzkäufe {{ euro(x.zu) }} · {{ pct(x.zu*100/x.ware if x.ware else none) }}</p>
+<h4>Häufigkeit nach Anzahl der Bons</h4>
+{% for k,v in x.frequenz %}<p>{{ k }} · {{ v }}</p>{% endfor %}
+<h4>Bons je Filiale</h4>
+{% for k,v in x.besuche %}<p>{{ shops.get(k|string,'Ohne Filiale') }} · {{ v }}</p>{% endfor %}
+</details>
+<h3>Artikelpreise je Filiale</h3>
+<p>Durchschnitt = Summe der Artikelbeträge geteilt durch Gesamtmenge. Separate Rabattzeilen bleiben bei den Einzelpreisen außen vor.</p>
+{% for name,unit,gid,low,avg,high,n in d.preise %}
+<article class="app-panel"><h4>{{ name }} · je {{ unit }}</h4><p>{{ shops.get(gid|string,'Ohne Filiale') }} · Positionen {{ n }}</p>
+<p>Ø <strong>{{ euro(avg,4) }}</strong> · Min. {{ euro(low,4) }} · Max. {{ euro(high,4) }}</p></article>
+{% else %}<p>Keine vergleichbaren Artikelpreise.</p>{% endfor %}
+{% if d.ohne_artikel %}<p>Artikelpositionen ohne eindeutige Zuordnung oder Mengenangabe im Gesamtbetrag enthalten · {{ d.ohne_artikel }}</p>{% endif %}
+{% else %}<p>Keine bestätigten Bons für diese Auswahl.</p>{% endif %}
+{% endif %}
+</section>
+{% endblock %}
