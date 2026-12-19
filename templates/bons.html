@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Kassenbons{% endblock %}
+{% block content %}
+<section class="app-section">
+  <h2>Kassenbons</h2>
+  {% if auswahl is defined %}
+    {% for h in auswahl %}
+      <a class="home-button home-button-secondary" href="{{ url_for('bons.liste',haushalt_id=h.haushalt_id) }}">{{ h.name }}</a>
+    {% else %}<a href="{{ url_for('haushalte.uebersicht') }}">Haushalt einrichten</a>{% endfor %}
+  {% else %}
+    <p>{{ haushalt.name }} · Testbetrieb mit Musterbons</p>
+    <p>Alle Mitglieder dieses Haushalts können den erkannten Text sehen. Bis 10 MiB und maximal fünf PDF-Seiten.</p>
+    {% if fehler %}<p role="alert">{{ fehler }}</p>{% endif %}
+    {% for camera in [false,true] %}
+    <form class="app-panel auth-form app-form" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="bon{{ loop.index }}">{{ 'Kamera · Foto aufnehmen' if camera else 'Datei · JPG, PNG oder PDF' }}</label>
+      <input id="bon{{ loop.index }}" style="max-width:100%;box-sizing:border-box" type="file" name="bon" required
+        {% if camera %}accept="image/jpeg,image/png" capture="environment"{% else %}accept=".jpg,.jpeg,.png,.pdf"{% endif %}>
+      <button class="home-button home-button-primary" type="submit">{{ 'Foto' if camera else 'Datei' }} auslesen und speichern</button>
+    </form>
+    {% endfor %}
+    <a class="home-button home-button-secondary" href="{{ url_for('bons.archiv',haushalt_id=haushalt.haushalt_id) }}">Bonarchiv</a>
+    <h3>Zuletzt eingelesen</h3>
+    {% for bon in bons %}
+      <details class="app-panel">
+        <summary style="overflow-wrap:anywhere">{{ bon.original_dateiname }} · {{ 'Bestätigt' if bon.bestaetigt else 'Ungeprüft' }}</summary>
+        {% if not bon.bestaetigt %}
+        <a class="home-button home-button-primary" href="{{ url_for('bons.abgleich',bid=bon.id,haushalt_id=haushalt.haushalt_id) }}">Bon abgleichen</a>
+        {% else %}
+        <p>Gebucht · {{ bon.gesamtbetrag }} €</p>
+        {% for x in bon.positionen|sort(attribute='positionsnummer') %}
+        <p>{{ x.original_bezeichnung }} · {{ x.menge }} {{ x.einheit }} · {{ x.gesamtpreis }} €</p>
+        {% endfor %}
+        {% endif %}
+        {% if not bon.bestaetigt %}
+          {% set v = analyse(bon.ocr_text or '') %}
+          <h3>Erkennungsvorschlag</h3>
+          <p>{{ v.date.strftime('%d.%m.%Y') if v.date else 'Datum offen' }} · Bitte mit dem Original vergleichen.</p>
+          {% for row in v.rows %}
+            <p style="overflow-wrap:anywhere"><strong>{{ row.original_bezeichnung }}</strong> · {{ row.positionsart|capitalize }}<br>
+              {{ row.menge|string|replace('.', ',') }} {{ row.einheit }} × {{ row.einzelpreis|string|replace('.', ',') }} € =
+              <strong>{{ row.gesamtpreis|string|replace('.', ',') }} €</strong></p>
+          {% endfor %}
+          <p>Positionssumme {{ v.calculated|string|replace('.', ',') }} €<br>
+          Bonsumme {{ (v.total|string|replace('.', ',')) ~ ' €' if v.total is not none else 'offen' }}</p>
+          {% for note in v.notes %}<p role="status">Bitte prüfen · {{ note }}</p>
+          {% else %}<p>Summen stimmen überein. Bestätigung offen.</p>{% endfor %}
+        {% endif %}
+        <h3>Originaltext</h3>
+        <p style="white-space:pre-wrap;overflow-wrap:anywhere">{{ bon.ocr_text }}</p>
+      </details>
+    {% else %}<p>Noch keine Bons gespeichert.</p>{% endfor %}
+  {% endif %}
+</section>
+{% endblock %}

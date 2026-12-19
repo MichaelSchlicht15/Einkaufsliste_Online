@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Bon abgleichen{% endblock %}
+{% block content %}
+<section class="app-section">
+<h2>Bon abgleichen</h2>
+<p>{{ haushalt.name }} · {{ b.original_dateiname }}</p>
+<details><summary>OCR-Text ansehen</summary><p style="white-space:pre-wrap;overflow-wrap:anywhere">{{ b.ocr_text }}</p></details>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if not rows %}
+{% if lists and stores %}
+<form class="app-panel auth-form app-form" method="get">
+<input type="hidden" name="haushalt_id" value="{{ hid }}">
+<label>Offene Liste<select name="liste" required>{% for k,l in lists.items() %}<option value="{{ k }}">{{ l.name }}</option>{% endfor %}</select></label>
+<label>Tatsächlich gekauft bei<select name="ort" required><option value="">Bitte auswählen</option>{% for k,g in stores.items() %}<option value="{{ k }}">{{ g }}</option>{% endfor %}</select></label>
+<button class="home-button home-button-primary">Vorschläge ermitteln</button>
+</form>
+{% else %}<p>Bitte zuerst eine offene Liste und ein aktives Geschäft anlegen.</p>{% endif %}
+{% else %}
+<p>{{ lists[lid].name }} · {{ stores[gid] }}</p>
+<form class="app-form auth-form" method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="stand" value="{{ stand }}">
+{% for r in rows %}
+<fieldset class="app-panel" style="min-width:0;overflow-wrap:anywhere">
+<legend>Position {{ loop.index }}</legend>
+<label>Bezeichnung<input name="name{{ r.i }}" value="{{ r.name }}" required maxlength="255"></label>
+<label>Art<select name="kind{{ r.i }}">{% for k in ['artikel','rabatt','pfand','retoure','sonstiges'] %}<option value="{{ k }}" {{ 'selected' if k==r.kind }}>{{ k|capitalize }}</option>{% endfor %}</select></label>
+<label>Menge<input name="qty{{ r.i }}" value="{{ r.qty }}" required inputmode="decimal"></label>
+<label>Einheit<select name="unit{{ r.i }}">{% for k in units %}<option {{ 'selected' if k==r.unit }}>{{ k }}</option>{% endfor %}</select></label>
+<label>Zeilenpreis in Euro (Rabatte negativ)<input name="price{{ r.i }}" required value="{{ r.price }}"></label>
+<p>{{ r.hint }}</p>
+<label>Zuordnung<select style="max-width:100%" name="target{{ r.i }}">
+<option value="">Offen oder Nebenposition</option>
+<option value="extra" {{ 'selected' if r.target=='extra' }}>Zusatzkauf</option>
+{% for k,p in ps.items() %}<option value="{{ k }}" {{ 'selected' if k==r.target }}>{{ k }} · {{ p.artikel.name }} · offen {{ p.menge_geplant-p.menge_gekauft }} {{ p.einheit }}</option>{% endfor %}
+</select></label>
+<label><input type="checkbox" name="learn{{ r.i }}" value="ja" {{ 'checked' if r.learn }}> Bezeichnung für diese Filiale merken</label>
+</fieldset>
+{% endfor %}
+<label>Bonsumme in Euro<input name="total" value="{{ total }}" required></label>
+<button class="home-button home-button-secondary" name="aktion" value="pruefen">Vorschau berechnen</button>
+{% if proof %}
+<h3>Vorschau · noch nicht gebucht</h3>
+{% for p,new,excess in summary %}
+<p>{{ p.artikel.name }} · bisher {{ p.menge_gekauft }}, danach {{ new }} von {{ p.menge_geplant }} {{ p.einheit }} · {{ 'erledigt' if new>=p.menge_geplant else 'teilweise' }}
+{% if excess %} · Übermenge {{ excess }}{% endif %}</p>
+{% endfor %}
+{% for r in rows if r.target=='extra' %}<p>Zusatzkauf · {{ r.name }} · {{ r.qty }} {{ r.unit }}</p>{% endfor %}
+<p>Nach Änderungen zuerst die Vorschau neu berechnen. Bestätigte Bonkäufe sperren die manuelle Mengenänderung. Weitere Bons können Teilkäufe ergänzen.</p>
+<input type="hidden" name="proof" value="{{ proof }}">
+{% if over %}<label><input type="checkbox" name="mehr" value="ja"> Übermenge übernehmen</label>{% endif %}
+<label><input type="checkbox" name="ok" value="ja"> Angaben geprüft und vollständig</label>
+<button class="home-button home-button-primary" name="aktion" value="buchen">Bon verbindlich buchen</button>
+{% endif %}
+</form>
+{% endif %}
+<a class="home-button home-button-secondary" href="{{ url_for('bons.liste',haushalt_id=hid) }}">Zurück zu den Bons</a>
+</section>
+{% endblock %}

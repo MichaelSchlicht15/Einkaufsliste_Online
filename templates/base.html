@@ -88,6 +88,7 @@
 
                 <a class="home-button home-button-secondary" href="{{ url_for('stammdaten.uebersicht', haushalt_id=haushalt.haushalt_id) if haushalt is defined and haushalt else url_for('stammdaten.uebersicht') }}" {% if request.endpoint == 'stammdaten.uebersicht' %}aria-current="page"{% endif %}>Artikel und Kategorien</a>
                 <a class="home-button home-button-secondary" href="{{ url_for('geschaefte.liste',haushalt_id=haushalt.haushalt_id if haushalt is defined and haushalt else none) }}">Geschäfte &amp; Standorte</a>
+                <a class="home-button home-button-secondary" href="{{ url_for('bons.liste',haushalt_id=haushalt.haushalt_id if haushalt is defined and haushalt else none) }}">Kassenbons</a>
             </nav>
 
             <!-- Zentrale Systemmeldungen -->

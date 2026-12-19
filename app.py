@@ -313,6 +313,12 @@ def create_app():
     # 10. Globalen CSRF-Schutz initialisieren
     # ========================================================
 
+    @app.before_request
+    def bon_limit():
+        if request.endpoint == 'bons.liste' and request.method == 'POST':
+            if request.content_length is None or request.content_length > 11 * 1024**2:
+                return 'Bitte einen Bon bis 10 MiB auswählen.', 413
+
     csrf.init_app(app)
 
 
@@ -391,6 +397,8 @@ def create_app():
     app.register_blueprint(stammdaten_bp)
     from routes.geschaefte import bp as geschaefte_bp
     app.register_blueprint(geschaefte_bp)
+    from routes.bons import bp as bons_bp
+    app.register_blueprint(bons_bp)
 
 
     # ========================================================

@@ -1341,3 +1341,19 @@ GitHub-Sicherung vorgesehen; tatsächlicher Commit und Remote-Abgleich werden im
 Die Geschäftsverwaltung unterscheidet den geplanten Einkaufsort von den tatsächlichen Einkaufsorten. Teilmengen lassen sich auf mehrere Filialen verteilen.
 
 6.6.10 und 6.6.11 freigegeben, zuletzt am 19.12.2026. Die Abschlussprüfung 6.6.12 verifiziert 36 Dateien und wiederholt 134 HTTP-Prüfungen mit simulierter Anmeldung und SQLite im Speicher. Die Browserprüfung nutzt statische Vorschauen. Echte Standortabfragen und produktive Käufe sind damit nicht geprüft. Keine Produktionsfreigabe.
+
+
+## Phase 6.7 - Kassenbons, OCR, Listenabgleich und Archiv
+
+Die Anwendung liest JPG, PNG und PDF lokal ein. Für Bilder und Scans wird Tesseract mit dem Sprachmodell Deutsch benötigt. Unter Windows sucht die App das Modell unter `%LOCALAPPDATA%\Einkaufsliste_Online\tessdata\deu.traineddata`. Der Upload ist auf 10 MiB, fünf PDF-Seiten und 20 Megapixel je Bild begrenzt.
+
+1. Im Haushalt **Kassenbons** öffnen und eine Datei oder ein Foto auswählen.
+2. Den erkannten Text und die Beträge mit dem Original vergleichen. **Bon abgleichen** öffnen, Liste und Filiale wählen.
+3. Artikel, Mengen, Einheiten und Preise prüfen. Zusatzkäufe kennzeichnen und die Vorschau berechnen. Änderungen erfordern eine neue Vorschau.
+4. Übermengen ausdrücklich bestätigen. Erst **Bon verbindlich buchen** aktualisiert die Liste. Eine Stornierung bestätigter Buchungen ist bisher nicht vorgesehen.
+
+### Aufbewahrung nach Variante B
+
+Alle Mitglieder des Haushalts können die Bons im Archiv einsehen. Die Frist beträgt zwölf Kalendermonate ab Upload. Beim ersten regulären Zugriff und danach bei Nutzung etwa stündlich prüft die App den Ablauf. Ohne laufende Anwendung erfolgt die Bereinigung beim nächsten Zugriff. Nach Fehlern versucht die App es bei Nutzung nach fünf Minuten erneut.
+
+Die Bereinigung entfernt die Originaldatei, den OCR-Text, den Bon, seine Positionen, Kaufzuordnungen und zugehörige OCR-Aliasnamen. Sie zieht die gebuchten Mengen von den Listen- und Filialmengen ab. Dadurch können auch ältere Positionen wieder offen sein. Manuelle Mengen, unabhängige Listen und Artikel bleiben bestehen. Externe Sicherungen und separat gespeicherte Downloads sind ausgenommen.

@@ -1586,3 +1586,39 @@ Liste mit zwei Einkaufsorten · 360 px · OK
 Liste mit zwei Einkaufsorten · 768 px · OK
 Liste mit zwei Einkaufsorten · 1366 px · OK
 ```
+
+
+## Phase 6.7 - Kassenbons, OCR, Listenabgleich und Archiv
+
+Die Anwendung liest JPG, PNG und PDF lokal ein. Für Bilder und Scans wird Tesseract mit dem Sprachmodell Deutsch benötigt. Unter Windows sucht die App das Modell unter `%LOCALAPPDATA%\Einkaufsliste_Online\tessdata\deu.traineddata`. Der Upload ist auf 10 MiB, fünf PDF-Seiten und 20 Megapixel je Bild begrenzt.
+
+1. Im Haushalt **Kassenbons** öffnen und eine Datei oder ein Foto auswählen.
+2. Den erkannten Text und die Beträge mit dem Original vergleichen. **Bon abgleichen** öffnen, Liste und Filiale wählen.
+3. Artikel, Mengen, Einheiten und Preise prüfen. Zusatzkäufe kennzeichnen und die Vorschau berechnen. Änderungen erfordern eine neue Vorschau.
+4. Übermengen ausdrücklich bestätigen. Erst **Bon verbindlich buchen** aktualisiert die Liste. Eine Stornierung bestätigter Buchungen ist bisher nicht vorgesehen.
+
+### Aufbewahrung nach Variante B
+
+Alle Mitglieder des Haushalts können die Bons im Archiv einsehen. Die Frist beträgt zwölf Kalendermonate ab Upload. Beim ersten regulären Zugriff und danach bei Nutzung etwa stündlich prüft die App den Ablauf. Ohne laufende Anwendung erfolgt die Bereinigung beim nächsten Zugriff. Nach Fehlern versucht die App es bei Nutzung nach fünf Minuten erneut.
+
+Die Bereinigung entfernt die Originaldatei, den OCR-Text, den Bon, seine Positionen, Kaufzuordnungen und zugehörige OCR-Aliasnamen. Sie zieht die gebuchten Mengen von den Listen- und Filialmengen ab. Dadurch können auch ältere Positionen wieder offen sein. Manuelle Mengen, unabhängige Listen und Artikel bleiben bestehen. Externe Sicherungen und separat gespeicherte Downloads sind ausgenommen.
+
+### Entwicklung und Prüfung am 19.12.2026
+
+| Abschnitt | Ergebnis |
+|---|---|
+| 6.7.1–6.7.3 | Bestand geprüft, deutsche Texterkennung eingerichtet und OCR-Modul eingebunden |
+| 6.7.4–6.7.6 | Private Ablage, Upload, Kameraauswahl und Textansicht integriert |
+| 6.7.7–6.7.8 | Positionen, Preise, Rabatte und Summenprüfung umgesetzt |
+| 6.7.9–6.7.10 | Zuordnung, Korrektur, Zusatzkauf, Teilkauf, Übermenge und Buchung geprüft |
+| 6.7.11 | Archiv und Ablauf nach Variante B einschließlich Fehlersimulation geprüft |
+| 6.7.12 | Freigegeben. Der Nutzer meldete keine Auffälligkeiten bei der Sichtprüfung. |
+| 6.7.13 | Wiederholungsprüfung und Dokumentation. Maßgeblich für die Sicherung ist der abschließende Vergleich von HEAD, origin/main und GitHub. |
+
+Die Prüfung verwendete 44 verifizierte Dateien, SQLite im Arbeitsspeicher, eine simulierte Anmeldung und künstliche Belege. 134 HTTP-Regressionsprüfungen bestanden. Die drei OCR-Musterbeträge wurden korrekt erkannt (PNG 5,99 €, JPEG 3,78 €, PDF-Scan 4,00 €). Geprüft wurden auch fehlende Berechtigungen, Dubletten, Rückabwicklung, gesperrte Dateien, Pfadschutz, Fremdschlüssel und Datenbankintegrität.
+
+Der Browserbericht vom 19.12.2026 enthält 48 unterschiedliche Messungen ohne Hinweis. Die statischen Ansichten umfassen Upload, Listenauswahl, Korrektur, Vorschau, Summenfehler, Übermenge, Bestätigung und Archiv mit jeweils 320, 360, 412, 768, 1366 und 1920 Pixeln.
+
+### Offene Praxistests
+
+Der vollständige Betrieb mit regulärer Anmeldung, die Kamera des Samsung S23 Plus und die Erkennungsqualität echter Supermarktbelege sind gesondert zu prüfen. Die OCR ist regelbasiert und erfordert menschliche Kontrolle. Keine Produktionsfreigabe. Die Sicherung enthält Quellcode und Dokumentation. Datenbank, Belegdateien, Sprachmodelle und lokale Testprotokolle bleiben außerhalb des Commits.

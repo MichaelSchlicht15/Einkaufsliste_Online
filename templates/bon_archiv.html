@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Bonarchiv{% endblock %}
+{% block content %}
+<section class="app-section">
+<h2>Bonarchiv · {{ haushalt.name }}</h2>
+<p>Nach zwölf Monaten ab Upload werden Bon und zugehörige Buchungen gelöscht. Dadurch können Listenpositionen wieder offen sein. Zeiten in UTC.</p>
+<form class="app-panel auth-form app-form" method="get">
+<input type="hidden" name="haushalt_id" value="{{ hid }}">
+<label>Geschäft<select name="ort"><option value="">Alle</option>{% for k,v in shops.items() %}<option value="{{ k }}" {{ 'selected' if params.ort==k }}>{{ v }}</option>{% endfor %}</select></label>
+<label>Status<select name="status"><option value="">Alle</option><option value="ja" {{ 'selected' if params.status=='ja' }}>Gebucht</option><option value="nein" {{ 'selected' if params.status=='nein' }}>Ungeprüft</option></select></label>
+<label>Einkauf ab<input type="date" name="von" value="{{ params.von }}"></label>
+<label>Einkauf bis<input type="date" name="bis" value="{{ params.bis }}"></label>
+<button class="home-button home-button-primary">Filtern</button>
+</form>
+{% for b in rows %}
+<article class="app-panel" style="overflow-wrap:anywhere">
+<h3>{{ shops.get(b.geschaeft_id|string,'Geschäft offen') }} · {{ b.einkaufsdatum.strftime('%d.%m.%Y') if b.einkaufsdatum else 'Datum offen' }}</h3>
+<p>{{ b.original_dateiname }} · {{ 'Gebucht' if b.bestaetigt else 'Ungeprüft' }}</p>
+<p>Hochgeladen {{ b.hochgeladen_am.strftime('%d.%m.%Y') }} · Ablauf {{ b.loeschen_am.strftime('%d.%m.%Y %H:%M') }}</p>
+<a class="home-button home-button-secondary" href="{{ url_for('bons.original',bid=b.id,haushalt_id=hid) }}">Original herunterladen</a>
+{% if not b.bestaetigt %}<a class="home-button home-button-secondary" href="{{ url_for('bons.abgleich',bid=b.id,haushalt_id=hid) }}">Abgleichen</a>{% endif %}
+</article>
+{% else %}<p>Keine passenden Belege.</p>{% endfor %}
+{% if page>1 %}<a href="{{ url_for('bons.archiv',seite=page-1,**params) }}">Vorherige Seite</a>{% endif %}
+{% if weiter %}<a href="{{ url_for('bons.archiv',seite=page+1,**params) }}">Weitere Belege</a>{% endif %}
+<a class="home-button home-button-secondary" href="{{ url_for('bons.liste',haushalt_id=hid) }}">Zurück</a>
+</section>
+{% endblock %}
