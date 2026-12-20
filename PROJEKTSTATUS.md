@@ -1748,3 +1748,38 @@ Lokale Berichte im Downloads-Ordner (SHA-256):
 - `Pruefung_61010_61011_20261220_124649_915163.txt` – `027a18733b503ed0025024472ae8aea9473421e3e3282c7c76b81f9468702bda`
 
 Abschlussprüfbericht `Pruefung_61012_61013_20261220_125607_577814.txt`.
+
+## Phase 6.11 – Projektabschluss (6.11.1 bis 6.11.3)
+
+Michael Schlicht hat Phase 6.10 unter dokumentierten Einschränkungen insgesamt freigegeben. Verifizierter GitHub-Abschlusscommit `efb9f0565ca2e74251d931fe4220a14d2957f97c`. Die vorbereitende Online-Bereitstellung ist abgeschlossen, der produktive Fernzugriff und die Produktionsfreigabe sind offen.
+
+- 6.11.1 – Zielerreichung und geprüfter Entwicklungsstand in PROJEKTABSCHLUSS_611.md zusammengefasst.
+- 6.11.2 – BENUTZERHANDBUCH.md erstellt und wesentliche lokale Bedienwege in isolierter Umgebung erneut ausgeführt.
+- 6.11.3 – BETRIEBSUEBERGABE.md mit Architektur, Datenablage, Datensicherung, Übergabe und offenen Produktionsabnahmen erstellt.
+- 6.11.4 – abschließende Projekt- und Freigabeprüfung vorgesehen.
+- 6.11.5 – Abschlussdokumentation, GitHub-Sicherung und Gesamtfreigabe vorgesehen.
+
+Prüfbericht `Pruefung_6111_6113_20261220_131241_739720.txt`. Freigabe 6.11.1 bis 6.11.3 ausstehend. Kein Commit oder Push. Keine Produktionsfreigabe.
+
+## Phase 6.11 – Abschluss der Entwicklung und Übergabe
+
+Stand 20.12.2026. Michael Schlicht hat die Teilphasen 6.10 und 6.11.1 bis 6.11.3 unter den dokumentierten Einschränkungen freigegeben.
+
+- 6.11.1–3: 36/36 protokollierte Kontrollpunkte bestanden. Zielerreichung, Benutzerhandbuch, technische Betriebsübergabe und Produktionsgrenzen dokumentiert.
+- 6.11.4: Abschlussprüfung des freigegebenen Entwicklungsstands, erneute isolierte Bedienprobe einschließlich Datenbankmigration, Anmeldung, Haushalts- und Listenfunktionen, Logout und Integrität.
+- 6.11.5: Abschlussdokumentation, geprüftes lokales Quellcodearchiv, Git-Commit der fünf freigegebenen Dokumente und GitHub-Abgleich. Der Erfolg der Sicherung wird ausschließlich im Abschlussprüfbericht bestätigt.
+- 243 bisherige protokollierte Kontrollen aus 6.10 und 6.11.1–3 (207 + 36, einschließlich Wiederholungsprüfungen). Keine Aussage über die Anzahl unabhängiger Testfälle im Gesamtprojekt.
+- Entwicklungsphase 6: 10 von 11 Teilphasen bereits freigegeben. Nach erfolgreicher 6.11-Abschlussprüfung und ausdrücklicher Gesamtfreigabe durch den Projektverantwortlichen ist die Entwicklungsphase mit 11/11 Teilphasen abgeschlossen.
+- Zusatzkosten der bisherigen Entwicklung laut Projektprotokoll: 0,00 EUR. Keine Hostingbuchung, kein produktiver Fernzugriff, keine Produktionsfreigabe.
+
+### Offene Produktionsabnahme
+
+Zielhost und Betriebskosten klären, private HTTPS-Bereitstellung und reale Zugriffsschutzmaßnahmen einschließlich Firewall, ACL und Rate-Limits prüfen, Dienst-/Timer- und Bootprüfung auf dem Zielhost durchführen, externe verschlüsselte Datensicherung mit Rücksicherung und Alarmierung testen, realen Mobilfunk-/Kameratest auf Samsung S23 Plus sowie manuelle Sichtprüfung durchführen. Datenschutz, Sicherheitsrisiken und Betriebsbedingungen abschließend bewerten. Produktionsfreigabe gesondert erteilen. Quellen auf GitHub ersetzen keine fachliche Datensicherung.
+
+### Prüfnachweise
+
+- `Pruefung_61012_61013_20261220_125607_577814.txt` – SHA-256 `5fb2c93a86506cfbed9f438266b40905b650c04e813be36cf58ef87eb8ef008e`
+- `Pruefung_6111_6113_20261220_131241_739720.txt` – SHA-256 `2f15ef7c4786369c02404686b4bd500bd82974c18d6f90485576aff75b97a77f`
+- Abschlussprüfbericht `Pruefung_6114_6115_20261220_131710_827039.txt` (lokal im Downloads-Ordner).
+
+Gesamtabschlussfreigabe Phase 6.11 und Entwicklungsphase 6 nach erfolgreicher GitHub-Sicherung ausstehend.
