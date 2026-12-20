@@ -1,0 +1,9 @@
+[Unit]
+Description=Konsistente Offline-Sicherung Einkaufsliste
+RequiresMountsFor=/srv/einkauf-backups
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/bin/sh /opt/einkaufsliste/deployment/backup_einkaufsliste.sh
+TimeoutStartSec=30min

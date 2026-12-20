@@ -1386,3 +1386,76 @@ Prüfnachweise (lokale Dateien im Downloads-Ordner):
 - `Pruefung_694_696_20261219_141955_579734.txt` – SHA-256: `7f95dce8471c479ce3c54ad2130138a8d47f90dc278eacccbceb34f34f0fbf6f`
 - `Pruefung_697_699_20261219_142416_476246.txt` – SHA-256: `3ffdfc53c114009fe77adae69d105bb69089d4e9308941ab77e997609fb9eba9`
 - `Pruefung_6910_6911_20261219_143836_174681.txt` – SHA-256: `e91f931b8dd172512413c95519c4e04e3e221004586ffb0f18d9f49c71da875d`
+
+## Phase 6.10 – Online-Bereitstellung (6.10.1 bis 6.10.3)
+
+Michael Schlicht hat Phase 6.9 unter den dokumentierten Einschränkungen insgesamt freigegeben.
+Abschlusscommit `f6f32e440e42fad5a91f8d26d431f17968a486cf`. Keine Produktionsfreigabe.
+
+- 6.10.1 – Bestand und Betriebsanforderungen geprüft. SQLite bleibt für den ersten Test erforderlich.
+- 6.10.2 – Isolierter Start über Waitress mit temporärem Datenordner und Migration auf leerer SQLite-Datenbank.
+- 6.10.3 – HTTP-Prüfung über 127.0.0.1 mit Startseite, Anmeldeformular, Cookie-Attributen, Cache-Schutz, Zugriffsumleitung, CSRF und Logout-Methode.
+
+Das Testprofil setzt Secure nur für diesen Lauf. TLS, eine angemeldete Sitzung über HTTPS und Fernzugriff sind offen.
+Für den Betrieb müssen Hauptdatenbank, Monatsbudget und Bondateien dauerhaft gespeichert und gemeinsam wiederherstellbar sein.
+Nächster Vorschlag: privaten Zugang und Registrierung festlegen, HTTPS und Wiederanlauf testen.
+Weiter offen sind reale Bons, Kamera am Samsung S23 Plus, manuelle Sichtprüfung und produktive Sicherheit.
+Lokaler Bericht `Pruefung_6101_6103_20261220_121622_534043.txt`. Freigabe 6.10.1 bis 6.10.3 ausstehend.
+
+## Phase 6.10 – Gesamtpaket 6.10.4 bis 6.10.6
+
+6.10.1 bis 6.10.3 von Michael Schlicht unter den dokumentierten Einschränkungen freigegeben.
+6.10.4: Betriebskonzept und Kostenvergleich in BETRIEBSKONZEPT_610.md. Keine Buchung.
+6.10.5: Persistenz der Hauptdatenbank, Budgetdatenbank und Muster-Bondatei nach getrenntem Prozessstart im temporären Speicher geprüft.
+6.10.6: Separates privates HTTPS-Profil serve_private.py mit Hostprüfung, Registrierungsblockade, CSRF, Login, Logout und Haushaltszugriff geprüft.
+Echter lokaler TLS-Test: bestanden (temporärer Testproxy).
+TLS des Zielhosts, privater Fernzugriff, Kontenverwaltung, Rate-Limits, Host-Firewall, Dauerbetrieb, Sicherung und Wiederanlauf bleiben offen.
+Keine Produktionsfreigabe. Prüfbericht Pruefung_6104_6106_20261220_122920_794716.txt. Freigabe 6.10.4 bis 6.10.6 ausstehend.
+
+## Phase 6.10 – Gesamtpaket 6.10.7 bis 6.10.9
+
+6.10.4 bis 6.10.6 von Michael Schlicht unter den dokumentierten Einschränkungen freigegeben.
+6.10.7: betrieb_610.py und systemd-Vorlagen für Dauerbetrieb und Neustart vorbereitet; isolierter Prozessabbruch und Wiederanlauf simuliert.
+6.10.8: Konsistente, geprüfte SQLite- und Bon-Sicherung, separate Wiederherstellung und Negativprüfungen. Timer- und Wartungsvorlagen vorbereitet. Archiv nicht selbst verschlüsselt, Produktions- und externe Sicherung offen.
+6.10.9: Privater Mobilzugang vorbereitet, lokale TLS-Verbindung, Cookie/CSRF-Login, Bonabruf und Logout mit Smartphone-User-Agent geprüft.
+Offen: Auswahl und Einrichtung des Zielhosts, echte systemd-Dienst-/Timer-Tests, verschlüsselte externe Sicherung, privates Netzwerk, physisches Smartphone, Mobilfunk, Kamera und reale Bons. Keine Produktionsfreigabe.
+Prüfbericht Pruefung_6107_6109_20261220_123851_909181.txt. Freigabe 6.10.7 bis 6.10.9 ausstehend.
+
+## Phase 6.10 – Gesamtpaket 6.10.10 und 6.10.11
+
+6.10.7 bis 6.10.9 von Michael Schlicht unter den dokumentierten Einschränkungen freigegeben.
+6.10.10: Lokaler Edge-Browsertest über isolierten TLS-Testproxy mit 360, 412 und 1366 Pixel Breite, Musterfoto mit echter OCR, PDF-Musterbon, Anmeldung und Abmeldung. 4 Screenshots aus Testdaten. Browser toleriert nur das temporäre Testzertifikat; separate HTTPS-Clients prüfen das Zertifikat.
+6.10.11: Zugriffsschutz, CSRF, Cookie- und HTTP-Header, Upload-Validierung, Fremdhaushaltszugriff und Originalbonabruf über HTTPS geprüft. 120 bestätigte Musterbons, 240 Positionen, Kontrollsumme 453,60 EUR. Sechs gleichzeitige Clients, 144 GET-Anfragen ohne HTTP-Fehler, sechs Schreibvorgänge, P95 2.108 s, Maximum 2.170 s, gesamte Lasttestlaufzeit inklusive Logins/Schreiben 60.585 s. Lokaler kleiner Testbestand; keine Aussage über Produktionskapazität.
+Offen: tatsächlicher Zielhost, realer VPN-/Mobilfunk-/Smartphone-/Kamera-Test, reale Bons und manuelle Sichtprüfung der Screenshots, produktive TLS-/Proxy-/Firewall-/ACL- und Rate-Limit-Prüfung, tatsächliche Dienst-/Timer- und externe verschlüsselte Backup-Tests. Keine Produktionsfreigabe.
+Prüfbericht Pruefung_61010_61011_20261220_124649_915163.txt. Freigabe 6.10.10 und 6.10.11 ausstehend.
+
+## Phase 6.10 – Abschluss der vorbereitenden Online-Bereitstellung
+
+Stand 20.12.2026. Michael Schlicht hat die Abschnitte 6.10.1 bis 6.10.11 unter den dokumentierten Einschränkungen freigegeben. Abschluss der Entwicklungsvorbereitung, keine produktive Online-Bereitstellung oder Produktionsfreigabe. Die Gesamtfreigabe dieser Phase folgt nach verifiziertem GitHub-Push gesondert.
+
+- 6.10.1–3: 14 Kontrollpunkte. Isolierter Waitress-Start, SQLite-Migration und Zugriffsschutz.
+- 6.10.4–6: 31 Kontrollpunkte. Betriebskonzept, Persistenz über Prozesse und privates HTTPS-Profil mit echtem lokalem TLS-Test.
+- 6.10.7–9: 27 Kontrollpunkte. Simulierter Wiederanlauf, gemeinsame Datensicherung und separate Wiederherstellung, Dienst- und Timer-Vorlagen, HTTPS-Mobilzugang getestet.
+- 6.10.10–11: 73 Kontrollpunkte. Edge-Ansichten bei 360, 412, 1366 Pixel Breite, synthetischer JPEG- und PDF-Bon, echte OCR, Sicherheitsprüfungen, 6 parallele Sitzungen mit 144 erfolgreichen HTTPS-GETs und 6 Schreibvorgängen. 120 bestätigte Musterbons, 240 Positionen, 453,60 EUR Kontrollsumme. P95 2,108 s, Maximum 2,170 s. Vier Screenshots, manuelle Sichtprüfung ausstehend.
+- Insgesamt 145 protokollierte Kontrollpunkte in vier Paketen. Zusatzkosten bis zum lokalen Testabschluss 0,00 EUR.
+- 6.10.12–13: Abschlussprüfung, Dokumentation, lokales Quellcodearchiv, Git-Commit und GitHub-Sicherung. Der tatsächliche Push wird im lokalen Abschlussprüfbericht bestätigt.
+
+### Offene Arbeiten vor der produktiven Nutzung
+
+- Zielhost auswählen und bereitstellen, Betriebssystem-/Paketkompatibilität, Tesseract und dauerhaften Speicher prüfen.
+- Privaten Zugang auf dem Zielhost konfigurieren; reale TLS-Kette, Proxy-Header, Firewall, Gerätezutritt, Kontoanlage, Rate-Limits und Sicherheit testen.
+- systemd-Dienst, Boot-Neustart und Backup-Timer auf dem tatsächlichen Host prüfen.
+- Verschlüsselte externe Sicherung, Wiederherstellung und Aufbewahrung im Betrieb prüfen; ZIP allein ist keine Verschlüsselung.
+- Samsung S23 Plus über Mobilfunk/VPN mit echter Kamera und realen Kassenbons testen; manuelle Bildschirmprüfung.
+- Erst nach diesen Nachweisen eine gesonderte Produktionsfreigabe erteilen. Keine Hostingbuchung und keine Internetfreigabe erfolgt.
+
+### Prüfnachweise
+
+Lokale Berichte im Downloads-Ordner (SHA-256):
+
+- `Pruefung_6101_6103_20261220_121622_534043.txt` – `35c320de056db10e7b234e68f4f4e7a0e2c519fc74e568167cbc181a0df343c8`
+- `Pruefung_6104_6106_20261220_122920_794716.txt` – `06e6a76afeff911d8c244ec41d2d70bfcbd6d25e25514264500b9c7b6c33a0d6`
+- `Pruefung_6107_6109_20261220_123851_909181.txt` – `40d5e6d99e1826fa25a71e73863e159382511d60db061f699fcfc95fe1199dc2`
+- `Pruefung_61010_61011_20261220_124649_915163.txt` – `027a18733b503ed0025024472ae8aea9473421e3e3282c7c76b81f9468702bda`
+
+Abschlussprüfbericht `Pruefung_61012_61013_20261220_125607_577814.txt`.

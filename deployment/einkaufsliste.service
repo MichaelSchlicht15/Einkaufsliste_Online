@@ -1,0 +1,25 @@
+[Unit]
+Description=Einkaufsliste Online (privates Profil)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=einkaufsliste
+Group=einkaufsliste
+WorkingDirectory=/opt/einkaufsliste
+EnvironmentFile=/etc/einkaufsliste.env
+ExecStart=/opt/einkaufsliste/.venv/bin/python -u /opt/einkaufsliste/betrieb_610.py serve --data /var/lib/einkaufsliste/data --port 8050
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/einkaufsliste/data
+
+[Install]
+WantedBy=multi-user.target
