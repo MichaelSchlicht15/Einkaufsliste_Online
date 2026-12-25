@@ -1783,3 +1783,9 @@ Zielhost und Betriebskosten klären, private HTTPS-Bereitstellung und reale Zugr
 - Abschlussprüfbericht `Pruefung_6114_6115_20261220_131710_827039.txt` (lokal im Downloads-Ordner).
 
 Gesamtabschlussfreigabe Phase 6.11 und Entwicklungsphase 6 nach erfolgreicher GitHub-Sicherung ausstehend.
+
+## Betriebsdokumentation Phase 11.7
+
+- [Betrieb und Datensicherung](docs/BETRIEB_DATENSICHERUNG_PHASE11.md)
+- [Notfall- und Wiederherstellungsanleitung](docs/NOTFALL_WIEDERHERSTELLUNG_PHASE11.md)
+- [Abschluss der Wiederherstellungspruefung](docs/ABSCHLUSS_PHASE11_7.md)
