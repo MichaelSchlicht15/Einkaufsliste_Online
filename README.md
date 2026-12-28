@@ -1513,3 +1513,14 @@ Gesamtabschlussfreigabe Phase 6.11 und Entwicklungsphase 6 nach erfolgreicher Gi
 - [Betrieb und Datensicherung](docs/BETRIEB_DATENSICHERUNG_PHASE11.md)
 - [Notfall- und Wiederherstellungsanleitung](docs/NOTFALL_WIEDERHERSTELLUNG_PHASE11.md)
 - [Abschluss der Wiederherstellungspruefung](docs/ABSCHLUSS_PHASE11_7.md)
+
+## Phase 12.8 - Betriebsabschluss
+
+Stand: 2026-12-28. Phase 12.7 wurde am 28.12.2026 freigegeben.
+Die technische Abschlusspruefung 12.8 wurde ausgefuehrt.
+Betrieb und Sicherungen: OK. 5 verschluesselte Tagesarchive
+stimmen mit dem Oracle-Bestand ueberein. Kostenanzeige 0,00 EUR und
+Free Tier ohne Upgrade durch den Betreiber manuell bestaetigt.
+Formelle Gesamtfreigabe der Phase 12 folgt separat.
+
+Details: [Abschluss Phase 12](docs/ABSCHLUSS_PHASE12.md).
