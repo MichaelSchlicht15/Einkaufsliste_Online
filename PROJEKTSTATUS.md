@@ -1812,3 +1812,12 @@ Details: [Abschlussbericht Phase 13.6](docs/ABSCHLUSS_PHASE_13_6.md).
 
 Naechste Schritte nach Gesamtfreigabe: Phase 13.7 (50 bereits
 freigegebene Standardkategorien), danach Phase 14 (Notfallplan).
+
+## Phase 13.7 - Standardkategorien
+
+Phase 13.6 vom Betreiber am 30.12.2026 einschliesslich Einschränkungen freigegeben.
+Phase 13.7: 50 Standardkategorien, additive Anlage je aktivem Haushalt,
+atomare Neuanlage sowie isolierte Tests. Produktivimport und Freigabe separat
+nachzuweisen. Keine zusätzlichen kostenpflichtigen Ressourcen.
+
+[Details Phase 13.7](docs/PHASE_13_7_STANDARDKATEGORIEN.md).

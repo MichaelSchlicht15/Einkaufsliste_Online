@@ -16,6 +16,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from extensions import db
+from services.standardkategorien import standardkategorien_ergaenzen
 
 from models import (
     Benutzer,
@@ -316,6 +317,9 @@ def haushalt_einrichten(
 
                     sitzung.add(mitgliedschaft)
                     sitzung.flush()
+                    standardkategorien_ergaenzen(
+                        sitzung.connection().exec_driver_sql, haushalt.id
+                    )
 
                     ergebnis = HaushaltEinrichtung(
                         zugriff=Haushaltszugriff(
