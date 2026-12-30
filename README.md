@@ -1524,3 +1524,15 @@ Free Tier ohne Upgrade durch den Betreiber manuell bestaetigt.
 Formelle Gesamtfreigabe der Phase 12 folgt separat.
 
 Details: [Abschluss Phase 12](docs/ABSCHLUSS_PHASE12.md).
+
+## Phase 13.6 - Free-Tier-Langzeitrisiken
+
+Stand 30.12.2026: Technische Abschlusspruefung und manuelle OCI-Pruefung
+abgeschlossen. 31/31 Selbsttests, 7/7 externe Archivabgleiche, GPG 2.4.9
+verfuegbar. Kostenanzeige Dezember: 0,00 EUR. Erhoehtes langfristiges
+Rueckforderungsrisiko bleibt bestehen. Formelle Betreiberfreigabe ausstehend.
+
+Details: [Abschlussbericht Phase 13.6](docs/ABSCHLUSS_PHASE_13_6.md).
+
+Naechste Schritte nach Gesamtfreigabe: Phase 13.7 (50 bereits
+freigegebene Standardkategorien), danach Phase 14 (Notfallplan).
