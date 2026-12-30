@@ -2,7 +2,7 @@
 
 Phase 13.6 wurde durch den Betreiber am 30.12.2026 freigegeben (einschliesslich der dokumentierten Einschränkungen).
 
-Status Phase 13.7: Implementierung, Produktivbereitstellung sowie technische und praktische Prüfungen am 30.12.2026 erfolgreich. Formelle Gesamtabschlussfreigabe nach Dokumentations- und GitHub-Abgleich separat. Keine zusätzlichen kostenpflichtigen Ressourcen eingerichtet.
+Status Phase 13.7: Implementierung, Produktivbereitstellung sowie technische und praktische Prüfungen am 30.12.2026 erfolgreich. Formelle Gesamtabschlussfreigabe am 30.12.2026 erteilt. Keine zusätzlichen kostenpflichtigen Ressourcen eingerichtet.
 
 ## Verhalten
 
@@ -80,3 +80,8 @@ Status Phase 13.7: Implementierung, Produktivbereitstellung sowie technische und
 Nach erfolgreichem GitHub-Abgleich ist die formelle Gesamtabschlussfreigabe
 durch den Betreiber einzuholen. Anschließend folgt wie geplant Phase 14:
 Notfall- und Wiederanlaufkonzept für den bestehenden kostenfreien Betrieb.
+
+
+## Formelle Gesamtfreigabe Phase 13.7
+
+Am 30.12.2026 durch den Betreiber einschließlich dokumentierter Einschränkungen erteilt.

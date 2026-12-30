@@ -1545,6 +1545,13 @@ Phase 13.7: 50 Standardkategorien je aktivem Haushalt produktiv bereitgestellt.
 Standardkategorien im Kontrollplan. Automatisierte Tests, produktive Sicherungen,
 Dienstprüfung und praktische Funktionstests erfolgreich am 30.12.2026.
 Keine zusätzlichen kostenpflichtigen Ressourcen eingerichtet.
-Formelle Gesamtabschlussfreigabe nach Dokumentations- und GitHub-Abgleich separat.
+Formelle Gesamtabschlussfreigabe am 30.12.2026 erteilt.
 
 [Details Phase 13.7](docs/PHASE_13_7_STANDARDKATEGORIEN.md).
+
+
+## Phase 14 - Notfall- und Wiederanlaufkonzept
+
+Phase 13.7 am 30.12.2026 formell freigegeben. Phase 14: Notfallplan, isolierte Wiederherstellung und Anwendungstest dokumentiert. Keine zusätzlichen kostenpflichtigen Ressourcen eingerichtet. Formelle Phase-14-Freigabe nach Abschlussprüfung separat.
+
+[Notfall- und Wiederanlaufkonzept](docs/PHASE_14_NOTFALL_UND_WIEDERANLAUF.md).
